@@ -1,158 +1,20 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="VYBE is an occasion-first fashion rental marketplace for complete looks, delivered across India.">
-    <meta name="theme-color" content="#f6f1e8">
-    <meta property="og:title" content="VYBE — rent the look, own the moment">
-    <meta property="og:description" content="Complete occasion-ready wardrobe rentals, built around your moment.">
-    <meta property="og:image" content="images/vybe-poster-web.jpg">
-    <title>VYBE — rent the look, own the moment</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131315'/%3E%3Cpath d='M12 32c9-20 19-20 28 0s19 20 12 0' fill='none' stroke='%23ed5d7b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#main">skip to the good part</a>
-
-    <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="VYBE home"><span>VYBE</span><i aria-hidden="true">∞</i></a>
-      <nav aria-label="Main navigation">
-        <a href="#discover">discover</a>
-        <a href="#how-it-works">how it works</a>
-        <a href="#story">our story</a>
-      </nav>
-      <button class="bag-button" id="openBag" type="button" aria-haspopup="dialog" aria-label="Open rental bag">
-        bag <span id="bagCount">0</span>
-      </button>
-    </header>
-
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">01 · rent for the moment</p>
-          <h1 id="hero-title">choose the look.<br><em>keep</em> the memory.</h1>
-          <p class="hero-text">Full occasion-ready wardrobes, without a cupboard full of one-time outfits.</p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#discover">explore looks <span aria-hidden="true">↘</span></a>
-            <button class="text-button" type="button" id="openHow">how VYBE works <span aria-hidden="true">→</span></button>
-          </div>
-          <p class="microcopy">clothing + accessories · delivered across India</p>
-        </div>
-        <div class="hero-art" aria-label="A layered VYBE illustration representing dinner dates, concerts, parties, trips and night outs">
-          <div class="hero-disc disc-one"></div><div class="hero-disc disc-two"></div><div class="hero-disc disc-three"></div>
-          <div class="moment-card date-card"><span>01</span><strong>dinner<br>date</strong><small>silk. candlelight. confidence.</small></div>
-          <div class="moment-card concert-card"><span>02</span><strong>concert<br>night</strong><small>all volume. no clutter.</small></div>
-          <div class="moment-card party-card"><span>03</span><strong>party<br>energy</strong><small>one night. one killer look.</small></div>
-          <svg class="infinity" viewBox="0 0 600 260" aria-hidden="true"><defs><linearGradient id="vybeGradient" x1="0" x2="1"><stop stop-color="#f37b54"/><stop offset=".45" stop-color="#e95888"/><stop offset="1" stop-color="#6756b5"/></linearGradient></defs><path d="M35,130 C110,25 195,25 300,130 S490,235 565,130 C490,25 405,25 300,130 S110,235 35,130Z" fill="none" stroke="url(#vybeGradient)" stroke-width="20" stroke-linecap="round"/></svg>
-          <p class="hero-mark">your moment,<br><b>your VYBE.</b></p>
-        </div>
-      </section>
-
-      <section class="intro-strip" aria-label="VYBE promise">
-        <p>fashion should <em>move</em> with you, not sit in your cupboard.</p>
-        <span>scroll to choose your moment ↓</span>
-      </section>
-
-      <section class="section discover" id="discover" aria-labelledby="discover-title">
-        <div class="section-heading">
-          <p class="eyebrow">02 · choose your moment</p>
-          <h2 id="discover-title">a full look,<br>already thought through.</h2>
-          <p>Start with an occasion. We turn it into a complete rental kit: outfit, accessories, and the details that finish the look.</p>
-        </div>
-        <div class="look-grid">
-          <article class="look-card look-date">
-            <div class="look-visual"><span>after<br>dark</span><i>✦</i></div>
-            <div class="look-meta"><p>date night kit</p><span>sleek · soft · certain</span></div>
-            <button class="add-kit" data-kit="Date Night Kit" type="button">add this kit <span>+</span></button>
-          </article>
-          <article class="look-card look-concert">
-            <div class="look-visual"><span>live<br>loud</span><i>♫</i></div>
-            <div class="look-meta"><p>concert kit</p><span>bold · breathable · ready</span></div>
-            <button class="add-kit" data-kit="Concert Kit" type="button">add this kit <span>+</span></button>
-          </article>
-          <article class="look-card look-party">
-            <div class="look-visual"><span>main<br>event</span><i>✷</i></div>
-            <div class="look-meta"><p>party kit</p><span>sparkle · photos · fun</span></div>
-            <button class="add-kit" data-kit="Party Kit" type="button">add this kit <span>+</span></button>
-          </article>
-          <article class="look-card look-trip">
-            <div class="look-visual"><span>out<br>there</span><i>↗</i></div>
-            <div class="look-meta"><p>trip kit</p><span>light · easy · moving</span></div>
-            <button class="add-kit" data-kit="Long Trip Kit" type="button">add this kit <span>+</span></button>
-          </article>
-        </div>
-      </section>
-
-      <section class="builder-section" id="build" aria-labelledby="builder-title">
-        <div class="builder-copy">
-          <p class="eyebrow">03 · build a rental bag</p>
-          <h2 id="builder-title">not sure where to begin?<br><em>tell us the plan.</em></h2>
-          <p>Choose your occasion and we will shape a wardrobe combination around it. One decision, everything covered.</p>
-        </div>
-        <form class="quick-builder" id="quickBuilder">
-          <label>the moment<select name="occasion" required><option value="">Choose one</option><option>Dinner date</option><option>Concert</option><option>Party</option><option>Wedding</option><option>Long trip</option><option>Night out</option></select></label>
-          <label>your size<select name="size" required><option value="">Choose one</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>Custom / not sure</option></select></label>
-          <label>the feel<select name="mood" required><option value="">Choose one</option><option>Minimal and sharp</option><option>Soft and romantic</option><option>Bold and loud</option><option>Comfort-first</option></select></label>
-          <button class="button button-light" type="submit">build my kit <span aria-hidden="true">→</span></button>
-        </form>
-      </section>
-
-      <section class="section process-section" id="how-it-works" aria-labelledby="process-title">
-        <div class="section-heading compact"><p class="eyebrow">04 · the VYBE way</p><h2 id="process-title">one look.<br>five easy moves.</h2></div>
-        <ol class="process-list">
-          <li><span class="process-icon">⌕</span><strong>discover</strong><p>Find a look you love.</p></li>
-          <li><span class="process-icon">⌁</span><strong>rent</strong><p>Choose it for your moment.</p></li>
-          <li><span class="process-icon">✦</span><strong>wear</strong><p>Make the memory.</p></li>
-          <li><span class="process-icon">□</span><strong>return</strong><p>Send it back with ease.</p></li>
-          <li><span class="process-icon gradient-icon">∞</span><strong>repeat</strong><p>New moment. New you.</p></li>
-        </ol>
-      </section>
-
-      <section class="story-section" id="story" aria-labelledby="story-title">
-        <div class="poster-wrap"><img src="images/vybe-poster-web.jpg" loading="lazy" alt="Original VYBE poster showing fashion looks for a dinner date, concert, party, long trip and night out."></div>
-        <div class="story-copy"><p class="eyebrow">05 · why VYBE</p><h2 id="story-title">the look should live<br><em>past one night.</em></h2><p>VYBE began with a simple thought: great fashion should not become a forgotten purchase after one occasion. Rent the version of you that fits the plan, then pass the possibility on.</p><p class="lesson"><b>lesson:</b> own less. show up more.</p><button class="button button-dark" id="storyToBag" type="button">start with a moment <span>→</span></button></div>
-      </section>
-
-      <section class="faq section" aria-labelledby="faq-title">
-        <div class="section-heading compact"><p class="eyebrow">06 · tiny details</p><h2 id="faq-title">good questions.</h2></div>
-        <div class="faq-list">
-          <details><summary>What comes in a VYBE kit?<span>+</span></summary><p>Your request can include clothing and accessories selected around your occasion and style direction.</p></details>
-          <details><summary>Can I add my own notes?<span>+</span></summary><p>Yes. Tell us the occasion, your size, style direction, and any detail you want considered in the rental request.</p></details>
-          <details><summary>How does delivery work?<span>+</span></summary><p>Choose delivery or pickup while requesting your kit. Availability and timing are confirmed with your request.</p></details>
-          <details><summary>What is the ₹1 payment screen?<span>+</span></summary><p>It is a small optional payment step for this VYBE prototype. Your rental request can continue even if you do not scan the code.</p></details>
-        </div>
-      </section>
-    </main>
-
-    <footer><a class="brand footer-brand" href="#top"><span>VYBE</span><i>∞</i></a><p>made w/ love, by shub &lt;3</p><a href="#top">back to top ↑</a></footer>
-
-    <dialog class="bag-dialog" id="bagDialog" aria-labelledby="bag-title">
-      <div class="dialog-head"><div><p class="eyebrow">your rental bag</p><h2 id="bag-title">the plan looks good.</h2></div><button class="icon-button close-dialog" type="button" aria-label="Close bag">×</button></div>
-      <div id="bagEmpty" class="bag-empty"><p>Nothing here yet.</p><button class="text-button close-dialog" type="button">explore looks →</button></div>
-      <div id="bagContent" hidden>
-        <div class="bag-items" id="bagItems"></div>
-        <div class="bag-option"><span>delivery preference</span><div class="segmented" role="group" aria-label="Delivery preference"><button class="selected" type="button" data-delivery="Delivery">delivery</button><button type="button" data-delivery="Pickup">pickup</button></div></div>
-        <button class="button button-dark full-button" id="beginCheckout" type="button">continue to checkout <span>→</span></button>
-      </div>
-    </dialog>
-
-    <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkout-title">
-      <button class="icon-button close-dialog" type="button" aria-label="Close checkout">×</button>
-      <div class="checkout-grid">
-        <section class="checkout-form-wrap"><p class="eyebrow">almost there</p><h2 id="checkout-title">where should your VYBE find you?</h2><form id="orderForm"><label>full name<input name="name" autocomplete="name" required placeholder="Your name"></label><label>email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>city<input name="city" autocomplete="address-level2" required placeholder="Your city"></label><label>rental note<textarea name="note" rows="3" placeholder="Date, preferences, anything we should know"></textarea></label><button class="button button-dark full-button" type="submit">continue to ₹1 screen <span>→</span></button></form></section>
-        <aside class="order-summary"><p class="eyebrow">rental request</p><div id="checkoutSummary"></div><p class="summary-note">Availability, duration, and the final rental details are confirmed after your request.</p></aside>
-      </div>
-    </dialog>
-
-    <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="payment-title">
-      <button class="icon-button close-dialog" type="button" aria-label="Close payment">×</button>
-      <div class="payment-content"><div><p class="eyebrow">a tiny VYBE thing</p><h2 id="payment-title">one rupee.<br><em>your call.</em></h2><p>This is an optional ₹1 prototype payment. Scan with any UPI app if you would like to; no verification is needed to continue your request.</p><div class="payment-actions"><button class="button button-dark" id="paidButton" type="button">i paid ₹1 <span>→</span></button><button class="text-button" id="skipPayment" type="button">continue without payment →</button></div></div><div class="qr-card"><p>VYBE / ₹1 access pass</p><div class="qr-window"><img src="images/vybe-upi-qr-source.jpg" alt="UPI payment QR code supplied by VYBE"></div><span>scan to pay with any UPI app</span></div></div>
-    </dialog>
-
-    <dialog class="success-dialog" id="successDialog" aria-labelledby="success-title"><button class="icon-button close-dialog" type="button" aria-label="Close confirmation">×</button><div class="success-mark">∞</div><p class="eyebrow">request confirmed</p><h2 id="success-title">your next look<br>is in motion.</h2><p id="successText">We have your request. Keep an eye on your email for the next step.</p><p class="request-id" id="requestId"></p><a class="text-button email-fallback" id="emailFallback" href="#">send request by email ↗</a><button class="button button-dark close-dialog" type="button">explore more <span>↗</span></button></dialog>
-
-    <div class="toast" role="status" id="toast" aria-live="polite"></div>
-    <script src="js/main.js"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VYBE - complete occasion wardrobes, rented for the moment."><meta name="theme-color" content="#f7f1e8"><title>VYBE - choose the look</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' rx='15' height='64' fill='%23131216'/%3E%3Cpath d='M9 32C16 15 25 15 32 32s16 17 23 0C48 15 39 15 32 32S16 49 9 32Z' fill='none' stroke='%23f26a50' stroke-width='5'/%3E%3Cpath d='M32 32c7-17 16-17 23 0' fill='none' stroke='%23745add' stroke-width='5'/%3E%3C/svg%3E"><link rel="stylesheet" href="css/style.css"></head>
+<body><a class="skip" href="#shop">skip to the collection</a><div class="announcement"><span>VYBE / RENT THE LOOK. RETURN THE CLOSET SPACE.</span><span>∞</span><span>DELIVERY + PICKUP REQUESTS ACROSS INDIA</span></div>
+<header class="nav" id="top"><a class="logo" href="#top" aria-label="VYBE home"><b>VYBE</b><span>∞</span></a><nav aria-label="Primary navigation"><a href="#shop">shop looks</a><a href="#poster-story">the VYBE way</a><a href="#how">how it works</a></nav><div class="nav-actions"><button class="search-button" id="openSearch" aria-label="Search the collection">⌕</button><button class="bag" id="openBag">bag <i id="bagCount">0</i></button></div></header>
+<main>
+<section class="poster-hero" id="poster-story" aria-labelledby="hero-title"><div class="poster-copy"><p class="kicker">01 · this is the VYBE</p><h1 id="hero-title">choose<br>the look.</h1><p class="poster-accent">as per <em>moment.</em></p><p class="intro">Your occasion has a dress code. Your wardrobe does not need to own it forever.</p><div class="hero-buttons"><a class="solid-button" href="#shop">find my look <span>↘</span></a><button class="line-button" id="spinPoster">make it move <span>∞</span></button></div><p class="scribble">#slay, sustainably.</p></div>
+<div class="poster-world" aria-label="VYBE poster-inspired occasion map"><div class="poster-glow one"></div><div class="poster-glow two"></div><svg class="poster-ribbon" viewBox="0 0 900 1040" aria-hidden="true"><defs><linearGradient id="ribbon" x1="0" x2="1"><stop stop-color="#3e49c8"/><stop offset=".45" stop-color="#8d43c9"/><stop offset=".72" stop-color="#f04388"/><stop offset="1" stop-color="#f26941"/></linearGradient></defs><path d="M760 35C307 99 847 265 486 350S97 559 552 621s275 254-228 340" fill="none" stroke="#f7f1e8" stroke-width="92"/><path d="M760 35C307 99 847 265 486 350S97 559 552 621s275 254-228 340" fill="none" stroke="url(#ribbon)" stroke-width="71"/><path d="M760 35C307 99 847 265 486 350S97 559 552 621s275 254-228 340" fill="none" stroke="#f7f1e8" stroke-width="6" opacity=".9"/></svg>
+<article class="moment moment-date"><span>⌖</span><h2>dinner date?</h2><p>quiet confidence.<br>all eyes, naturally.</p><button data-filter="date">shop date looks →</button></article><article class="moment moment-concert"><span>⌖</span><h2>concert?</h2><p>all volume.<br>no outfit repeat.</p><button data-filter="concert">shop concert looks →</button></article><article class="moment moment-party"><span>⌖</span><h2>party?</h2><p>one night.<br>one killer look.</p><button data-filter="party">shop party looks →</button></article><article class="moment moment-trip"><span>⌖</span><h2>long trip?</h2><p>comfortable. cool.<br>always on the go.</p><button data-filter="trip">shop trip looks →</button></article><article class="moment moment-night"><span>⌖</span><h2>night out?</h2><p>sharp. statement.<br>unforgettable.</p><button data-filter="night">shop night looks →</button></article>
+<div class="poster-figures" aria-hidden="true"><img class="figure date-figure" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=82" alt=""><img class="figure concert-figure" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=82" alt=""><img class="figure party-figure" src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=82" alt=""><img class="figure trip-figure" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=82" alt=""></div></div></section>
+<section class="statement"><p>fashion should <strong>move</strong> with you,<br>not sit in your cupboard.</p><span>VYBE lets the next version of you show up.</span></section>
+<section class="shop" id="shop" aria-labelledby="shop-title"><div class="section-intro"><div><p class="kicker">02 · build your wardrobe</p><h2 id="shop-title">more options.<br><em>less overthinking.</em></h2></div><p>Choose the plan. Pick a look. Add the full fit to your bag. Each card is a demo collection preview until VYBE launches its live inventory.</p></div><div class="filter-bar"><div class="filter-scroll" role="group" aria-label="Filter by occasion"><button class="filter active" data-occasion="all">all looks <small>50</small></button><button class="filter" data-occasion="date">date</button><button class="filter" data-occasion="concert">concert</button><button class="filter" data-occasion="party">party</button><button class="filter" data-occasion="trip">trip</button><button class="filter" data-occasion="night">night out</button></div><div class="gender-switch" role="group" aria-label="Filter by style track"><button class="gender active" data-gender="all">all</button><button class="gender" data-gender="women">women</button><button class="gender" data-gender="men">men</button></div></div><div class="catalogue-meta"><span id="resultCount">50 looks for every plan</span><button id="shuffleLooks" class="shuffle">↻ shuffle the VYBE</button></div><div class="product-grid" id="productGrid" aria-live="polite"></div><button class="show-more" id="showMore">show more looks <span>↓</span></button></section>
+<section class="style-finder" id="finder"><div class="finder-copy"><p class="kicker">03 · no idea is also an idea</p><h2>tell us the plan.<br><em>we'll build the fit.</em></h2><p>Start with a moment, then tell us the size and energy. A custom look request appears in your bag.</p></div><form id="builder"><label>the occasion<select name="occasion" required><option value="">choose one</option><option>date</option><option>concert</option><option>party</option><option>wedding</option><option>trip</option><option>night out</option></select></label><label>the size<select name="size" required><option value="">choose one</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>not sure yet</option></select></label><label>the energy<select name="energy" required><option value="">choose one</option><option>minimal + sharp</option><option>soft + romantic</option><option>loud + playful</option><option>comfort first</option></select></label><button class="light-button" type="submit">build my VYBE →</button></form></section>
+<section class="journey" id="how"><div class="journey-title"><p class="kicker">04 · the VYBE way</p><h2>the cycle is<br><em>the point.</em></h2></div><ol><li><i>⌕</i><b>discover</b><span>find looks you love.</span></li><li><i>⌁</i><b>rent</b><span>for the moment you need it.</span></li><li><i>✦</i><b>wear</b><span>own the memory.</span></li><li><i>□</i><b>return</b><span>easy, no cupboard guilt.</span></li><li><i>∞</i><b>repeat</b><span>new moment. new you.</span></li></ol></section>
+<section class="poster-note"><div class="mini-poster"><img src="images/vybe-poster-web.jpg" alt="Original VYBE poster"></div><div><p class="kicker">05 · made for the moment</p><h2>your wardrobe<br>can be <em>everywhere.</em></h2><p>VYBE is a system for people who want the right look for the right plan, without buying a new identity every time.</p><button class="love-button" id="loveButton">made w/ love, by shub &lt;3</button></div></section></main>
+<footer><a class="logo" href="#top"><b>VYBE</b><span>∞</span></a><button id="footerLove">made w/ love, by shub &lt;3</button><a href="#top">back to top ↑</a></footer>
+<dialog id="bagDialog" class="drawer"><div class="drawer-head"><div><p class="kicker">your VYBE bag</p><h2>looks,<br><em>lined up.</em></h2></div><button class="close" aria-label="Close bag">×</button></div><div id="emptyBag" class="empty"><p>your bag is waiting for a moment.</p><button class="link close">explore looks →</button></div><div id="bagContent" hidden><div id="bagItems"></div><div class="delivery"><span>how should it meet you?</span><div><button class="delivery-choice active" data-delivery="delivery">delivery</button><button class="delivery-choice" data-delivery="pickup">pickup</button></div></div><button id="checkout" class="solid-button wide">continue request →</button></div></dialog>
+<dialog id="quickView" class="quick-view"><button class="close" aria-label="Close product">×</button><div id="quickViewBody"></div></dialog><dialog id="checkoutDialog" class="checkout"><button class="close" aria-label="Close checkout">×</button><div><p class="kicker">one last thing</p><h2>where should<br><em>the look go?</em></h2><form id="requestForm"><label>name<input name="name" required placeholder="your name"></label><label>email<input name="email" type="email" required placeholder="you@example.com"></label><label>city<input name="city" required placeholder="your city"></label><label>anything else?<textarea name="note" placeholder="date, sizing notes, style requests"></textarea></label><button class="solid-button wide">continue to ₹1 screen →</button></form></div><aside><p class="kicker">your request</p><div id="orderSummary"></div><small>Availability and final rental details are confirmed after your request.</small></aside></dialog>
+<dialog id="paymentDialog" class="payment"><button class="close" aria-label="Close payment">×</button><div><p class="kicker">your call</p><h2>one rupee.<br><em>only if you want.</em></h2><p>Scan the supplied UPI code for the optional ₹1 prototype payment, or continue without payment.</p><button id="paid" class="solid-button">i paid ₹1 →</button><button id="skipPayment" class="link">continue without payment →</button></div><div class="qr"><p>VYBE / ₹1 access pass</p><img src="images/vybe-upi-qr-source.jpg" alt="UPI QR code supplied by VYBE"><small>scan to pay with any UPI app</small></div></dialog>
+<dialog id="successDialog" class="success"><button class="close" aria-label="Close confirmation">×</button><div class="infinity-mark">∞</div><p class="kicker">request confirmed</p><h2>your next look<br>is in motion.</h2><p id="successMessage">We have your request. We'll take it from here.</p><p id="requestId" class="request-id"></p><a id="emailBackup" class="link" href="#">send by email instead ↗</a><button class="solid-button close">explore more →</button></dialog>
+<dialog id="searchDialog" class="search-dialog"><button class="close" aria-label="Close search">×</button><p class="kicker">search the VYBE</p><label>what are you looking for?<input id="searchInput" placeholder="try: blazer, party, date..."></label><div id="searchResults"></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div><div id="heartLayer" aria-hidden="true"></div><script src="js/main.js"></script></body></html>

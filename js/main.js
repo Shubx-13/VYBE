@@ -1,104 +1,18 @@
-const $ = (selector, scope = document) => scope.querySelector(selector);
-const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-const bag = JSON.parse(localStorage.getItem('vybe-bag') || '[]');
-let delivery = localStorage.getItem('vybe-delivery') || 'Delivery';
-let formOrder = null;
-
-const dialogs = $$('.close-dialog');
-const bagDialog = $('#bagDialog');
-const checkoutDialog = $('#checkoutDialog');
-const paymentDialog = $('#paymentDialog');
-const successDialog = $('#successDialog');
-
-function toast(message) { const el = $('#toast'); el.textContent = message; el.classList.add('show'); window.setTimeout(() => el.classList.remove('show'), 2600); }
-function saveBag() { localStorage.setItem('vybe-bag', JSON.stringify(bag)); localStorage.setItem('vybe-delivery', delivery); }
-function renderBag() {
-  $('#bagCount').textContent = bag.length;
-  $('#bagEmpty').hidden = bag.length > 0;
-  $('#bagContent').hidden = bag.length === 0;
-  $('#bagItems').innerHTML = bag.map((item, index) => `<div class="bag-item"><div><p>${item.name}</p><span>${item.detail || 'complete look request'}</span></div><button class="remove-item" data-index="${index}" type="button">remove</button></div>`).join('');
-  $$('.remove-item').forEach(button => button.addEventListener('click', () => { bag.splice(Number(button.dataset.index), 1); saveBag(); renderBag(); }));
-  $$('.segmented button').forEach(button => button.classList.toggle('selected', button.dataset.delivery === delivery));
-}
-function addKit(name, detail = 'complete look request') { bag.push({ name, detail }); saveBag(); renderBag(); toast(`${name} added to your bag`); }
-function openDialog(dialog) { if (!dialog.open) dialog.showModal(); }
-function closeAllDialogs() { [bagDialog, checkoutDialog, paymentDialog, successDialog].forEach(dialog => { if (dialog.open) dialog.close(); }); }
-
-$('#openBag').addEventListener('click', () => { renderBag(); openDialog(bagDialog); });
-$('#storyToBag').addEventListener('click', () => document.querySelector('#discover').scrollIntoView({ behavior: 'smooth' }));
-$('#openHow').addEventListener('click', () => document.querySelector('#how-it-works').scrollIntoView({ behavior: 'smooth' }));
-$$('.add-kit').forEach(button => button.addEventListener('click', () => addKit(button.dataset.kit)));
-
-$('#quickBuilder').addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const occasion = data.get('occasion');
-  addKit(`${occasion} Custom Kit`, `${data.get('size')} · ${data.get('mood')}`);
-  event.currentTarget.reset();
-  window.setTimeout(() => openDialog(bagDialog), 220);
-});
-
-$$('.segmented button').forEach(button => button.addEventListener('click', () => { delivery = button.dataset.delivery; saveBag(); renderBag(); }));
-$('#beginCheckout').addEventListener('click', () => {
-  if (!bag.length) return;
-  $('#checkoutSummary').innerHTML = bag.map(item => `<p><b>${item.name}</b><br><small>${item.detail}</small></p>`).join('<hr>');
-  bagDialog.close(); openDialog(checkoutDialog);
-});
-
-$('#orderForm').addEventListener('submit', event => {
-  event.preventDefault();
-  formOrder = Object.fromEntries(new FormData(event.currentTarget));
-  checkoutDialog.close(); openDialog(paymentDialog);
-});
-
-async function sendRequest(request) {
-  try {
-    const response = await fetch('https://formsubmit.co/ajax/Shubhamsharma.x13@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        _subject: `VYBE rental request ${request.id}`,
-        name: request.name,
-        customer_email: request.email,
-        city: request.city,
-        delivery: request.delivery,
-        payment_selection: request.paymentChoice,
-        requested_kits: request.items.map(item => `${item.name} (${item.detail})`).join(', '),
-        note: request.note || 'None'
-      })
-    });
-    return response.ok;
-  } catch (error) {
-    return false;
-  }
-}
-async function completeOrder(paymentChoice) {
-  const id = `VYBE-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-  const request = { id, paymentChoice, delivery, items: [...bag], ...formOrder, created: new Date().toLocaleString('en-IN') };
-  localStorage.setItem('vybe-latest-request', JSON.stringify(request));
-  const emailBody = [
-    `VYBE rental request: ${id}`,
-    `Name: ${request.name}`,
-    `Customer email: ${request.email}`,
-    `City: ${request.city}`,
-    `Delivery: ${request.delivery}`,
-    `Payment selection: ${paymentChoice}`,
-    `Requested kit(s): ${request.items.map(item => `${item.name} (${item.detail})`).join(', ')}`,
-    `Note: ${request.note || 'None'}`
-  ].join('\n');
-  const mailto = `mailto:Shubhamsharma.x13@gmail.com?subject=${encodeURIComponent(`VYBE rental request ${id}`)}&body=${encodeURIComponent(emailBody)}`;
-  $('#successText').textContent = paymentChoice === '₹1 payment selected' ? 'Your request is confirmed. We will shape the next step around your moment.' : 'Your request is confirmed. You can still return to explore more looks.';
-  $('#requestId').textContent = `request ID · ${id}`;
-  $('#emailFallback').href = mailto;
-  paymentDialog.close(); openDialog(successDialog);
-  bag.length = 0; saveBag(); renderBag();
-  const delivered = await sendRequest(request);
-  if (!delivered) $('#successText').textContent += ' If email delivery is unavailable, use the email fallback below.';
-}
-$('#paidButton').addEventListener('click', () => completeOrder('₹1 payment selected'));
-$('#skipPayment').addEventListener('click', () => completeOrder('continued without payment'));
-
-dialogs.forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
-$$('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
-window.addEventListener('scroll', () => $('.site-header').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
-renderBag();
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
+const images={women:['https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=82'],men:['https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1506629905607-d405a608901d?auto=format&fit=crop&w=800&q=82','https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=800&q=82']};
+const templates={date:{women:['the midnight slip','rose hour set','black tie mini','candlelight satin','after eight'],men:['the black dinner suit','soft linen date','the wine bar shirt','midnight monochrome','city dinner edit']},concert:{women:['electric leather','festival silver','front row denim','the loud mini','backstage satin'],men:['the headliner jacket','live loud cargos','festival black','the vintage tee','encore overshirt']},party:{women:['pink flash dress','disco hour','the camera loves me','confetti slip','all eyes mini'],men:['the velvet night','party blazer edit','silver hour shirt','afterparty black','dance floor denim']},trip:{women:['airport cool','coastline set','the city walk','weekend linen','carry-on chic'],men:['the airport layer','weekend utility','coastal linen','the easy traveller','terminal black']},night:{women:['the power corset','night city suit','after dark leather','starlight set','the last call'],men:['the midnight blazer','city leather','the sharp set','late night knit','the statement shirt']}};
+const label={date:'dinner date',concert:'concert',party:'party',trip:'long trip',night:'night out'};
+const products=Object.entries(templates).flatMap(([occasion,groups])=>Object.entries(groups).flatMap(([gender,names])=>names.map((name,index)=>({id:`${occasion}-${gender}-${index}`,name,occasion,gender,image:images[gender][index],tag:label[occasion],detail:`${gender==='women'?'women’s':'men’s'} ${label[occasion]} look`}))));
+let bag=JSON.parse(localStorage.getItem('vybe-bag')||'[]'),delivery=localStorage.getItem('vybe-delivery')||'delivery',occasion='all',gender='all',visible=10,order=null;
+const dialogs=$$('dialog');function open(d){if(!d.open)d.showModal()}function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}function save(){localStorage.setItem('vybe-bag',JSON.stringify(bag));localStorage.setItem('vybe-delivery',delivery)}
+function filtered(){return products.filter(p=>(occasion==='all'||p.occasion===occasion)&&(gender==='all'||p.gender===gender))}function card(p){return `<article class="product"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name} VYBE demo look"><span class="tag">${p.tag}</span><button class="quick-add" data-add="${p.id}" aria-label="Add ${p.name} to bag">+</button></div><div class="product-info"><span>${p.gender}</span><button data-view="${p.id}">${p.name}</button><p>complete look · demo collection</p></div></article>`}
+function renderProducts(){const list=filtered();$('#resultCount').textContent=`${list.length} looks for every plan`;$('#productGrid').innerHTML=list.slice(0,visible).map(card).join('');$('#showMore').hidden=visible>=list.length;$$('[data-add]').forEach(b=>b.onclick=()=>add(products.find(p=>p.id===b.dataset.add)));$$('[data-view]').forEach(b=>b.onclick=()=>view(products.find(p=>p.id===b.dataset.view)))}
+function add(p){bag.push(p);save();renderBag();toast(`${p.name} added to your bag`)}function renderBag(){$('#bagCount').textContent=bag.length;$('#emptyBag').hidden=bag.length>0;$('#bagContent').hidden=!bag.length;$('#bagItems').innerHTML=bag.map((p,i)=>`<div class="bag-item"><div><b>${p.name}</b><span>${p.detail||'custom VYBE request'}</span></div><button class="remove" data-remove="${i}">remove</button></div>`).join('');$$('[data-remove]').forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.remove,1);save();renderBag()});$$('.delivery-choice').forEach(b=>b.classList.toggle('active',b.dataset.delivery===delivery))}
+function view(p){$('#quickViewBody').innerHTML=`<div class="quick-body"><img src="${p.image}" alt="${p.name} VYBE look"><div class="quick-copy"><p class="kicker">${p.tag} · ${p.gender}</p><h2>${p.name}</h2><p>This complete look is part of the VYBE demo collection. Add it to your bag and tell us the size, date, and details that make it yours.</p><p class="scribble">the look is waiting.</p><button class="solid-button" data-current="${p.id}">add full look →</button></div></div>`;open($('#quickView'));$('[data-current]').onclick=()=>{add(p);$('#quickView').close()}}
+function filter(value){occasion=value;visible=10;$$('.filter').forEach(b=>b.classList.toggle('active',b.dataset.occasion===value));renderProducts();$('#shop').scrollIntoView({behavior:'smooth'})}
+$$('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));$$('.filter').forEach(b=>b.onclick=()=>filter(b.dataset.occasion));$$('.gender').forEach(b=>b.onclick=()=>{gender=b.dataset.gender;visible=10;$$('.gender').forEach(x=>x.classList.toggle('active',x===b));renderProducts()});$('#showMore').onclick=()=>{visible+=10;renderProducts()};$('#shuffleLooks').onclick=()=>{products.sort(()=>Math.random()-.5);renderProducts();toast('the VYBE has been shuffled')};
+$('#openBag').onclick=()=>{renderBag();open($('#bagDialog'))};$$('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());dialogs.forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));$$('.delivery-choice').forEach(b=>b.onclick=()=>{delivery=b.dataset.delivery;save();renderBag()});
+$('#builder').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));add({name:`${d.occasion} custom VYBE`,detail:`${d.size} · ${d.energy}`});e.target.reset();open($('#bagDialog'))};$('#checkout').onclick=()=>{if(!bag.length)return;$('#orderSummary').innerHTML=bag.map(p=>`<div class="summary-item"><b>${p.name}</b><br><small>${p.detail||'complete VYBE look'}</small></div>`).join('');$('#bagDialog').close();open($('#checkoutDialog'))};$('#requestForm').onsubmit=e=>{e.preventDefault();order=Object.fromEntries(new FormData(e.target));$('#checkoutDialog').close();open($('#paymentDialog'))};
+async function finish(choice){const id=`VYBE-${Math.random().toString(36).slice(2,8).toUpperCase()}`,req={...order,id,choice,delivery,items:[...bag]},body=[`VYBE request ${id}`,`Name: ${req.name}`,`Email: ${req.email}`,`City: ${req.city}`,`Delivery: ${delivery}`,`Payment: ${choice}`,`Looks: ${bag.map(p=>p.name).join(', ')}`,`Note: ${req.note||'none'}`].join('\n');$('#paymentDialog').close();$('#requestId').textContent=`request ID · ${id}`;$('#emailBackup').href=`mailto:Shubhamsharma.x13@gmail.com?subject=${encodeURIComponent(`VYBE request ${id}`)}&body=${encodeURIComponent(body)}`;open($('#successDialog'));bag=[];save();renderBag();try{await fetch('https://formsubmit.co/ajax/Shubhamsharma.x13@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`VYBE request ${id}`,request:body})})}catch(e){$('#successMessage').textContent+=' Use the email backup if needed.'}}
+$('#paid').onclick=()=>finish('₹1 selected');$('#skipPayment').onclick=()=>finish('continued without payment');$('#openSearch').onclick=()=>{open($('#searchDialog'));setTimeout(()=>$('#searchInput').focus(),50)};$('#searchInput').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#searchResults').innerHTML=products.filter(p=>p.name.includes(q)||p.occasion.includes(q)||p.gender.includes(q)).slice(0,6).map(p=>`<div class="search-result"><span>${p.name} <small>· ${p.tag}</small></span><button data-search="${p.id}">add +</button></div>`).join('');$$('[data-search]').forEach(b=>b.onclick=()=>add(products.find(p=>p.id===b.dataset.search)))};
+function hearts(){for(let i=0;i<30;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','✦'][i%3];h.style.left=`${Math.random()*100}%`;h.style.setProperty('--x',`${(Math.random()-.5)*240}px`);h.style.animationDelay=`${Math.random()*.5}s`;$('#heartLayer').append(h);setTimeout(()=>h.remove(),3500)}}$('#loveButton').onclick=hearts;$('#footerLove').onclick=hearts;$('#spinPoster').onclick=()=>{$('.poster-world').classList.toggle('spinning');toast('a little movement never hurt')};let keys=[];window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='v'&&e.ctrlKey){e.preventDefault();open($('#bagDialog'))}keys.push(e.key.toLowerCase());keys=keys.slice(-5);if(keys.join('')==='vybe!'){document.body.classList.toggle('night-vybe');toast('night VYBE unlocked')}});window.addEventListener('scroll',()=>$('.nav').classList.toggle('scrolled',scrollY>10),{passive:true});renderProducts();renderBag();
