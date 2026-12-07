@@ -1,4 +1,4 @@
-/* VYBE Contact Form Handler — Formsubmit.co + Validation + Mailto Fallback */
+/* VYBE Contact Form Handler — Web3Forms/Formsubmit + Instant Gmail/Mailto Fallback */
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector("#contact-form");
     if (!form) return;
@@ -7,9 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const submitBtn = document.querySelector("#contact-submit");
     const honeyEl = form.querySelector('input[name="_honey"]');
 
-    function showStatus(message, type) {
-        statusEl.textContent = message;
+    /* Paste your free Web3Forms access key here if you want 1-click silent background email */
+    const WEB3FORMS_KEY = "";
+
+    function showStatus(html, type) {
+        statusEl.innerHTML = html;
         statusEl.className = `form-status is-visible ${type === "error" ? "is-error" : "is-success"}`;
+    }
+
+    function buildMailLinks(name, email, occasion, message) {
+        const subject = encodeURIComponent(`VYBE Inquiry from ${name} (${occasion})`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nOccasion: ${occasion}\n\nMessage:\n${message}`);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=Shubhamsharma.x13@gmail.com&su=${subject}&body=${body}`;
+        const mailtoUrl = `mailto:Shubhamsharma.x13@gmail.com?subject=${subject}&body=${body}`;
+        return { gmailUrl, mailtoUrl };
     }
 
     form.addEventListener("submit", async (e) => {
@@ -29,33 +40,61 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.disabled = true;
         submitBtn.textContent = "sending...";
 
-        try {
-            const res = await fetch("https://formsubmit.co/ajax/Shubhamsharma.x13@gmail.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    name,
-                    email,
-                    occasion,
-                    message,
-                    _subject: `VYBE inquiry from ${name} (${occasion})`
-                })
-            });
+        let delivered = false;
 
-            if (res.ok) {
-                showStatus("inquiry sent! shubham will reply on your email soon.", "success");
-                form.reset();
-            } else {
-                showStatus("couldn't reach the form relay right now — click the direct email button on the right.", "error");
+        if (WEB3FORMS_KEY) {
+            try {
+                const res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        name,
+                        email,
+                        occasion,
+                        message,
+                        subject: `VYBE inquiry from ${name} (${occasion})`
+                    })
+                });
+                if (res.ok) delivered = true;
+            } catch {
+                /* fall through to mail fallback */
             }
-        } catch {
-            showStatus("network blocked the form relay — use the direct email link on the right.", "error");
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "send inquiry →";
+        } else {
+            try {
+                const res = await fetch("https://formsubmit.co/ajax/Shubhamsharma.x13@gmail.com", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        occasion,
+                        message,
+                        _subject: `VYBE inquiry from ${name} (${occasion})`
+                    })
+                });
+                if (res.ok) delivered = true;
+            } catch {
+                /* Formsubmit unavailable or blocked — show instant pre-filled Gmail/Mailto dispatch */
+            }
         }
+
+        if (delivered) {
+            showStatus("inquiry sent! shubham will reply on your email soon.", "success");
+            form.reset();
+        } else {
+            const { gmailUrl, mailtoUrl } = buildMailLinks(name, email, occasion, message);
+            showStatus(
+                `inquiry ready for <strong>Shubhamsharma.x13@gmail.com</strong> — send with one click:<br>` +
+                `<span style="display:inline-flex;gap:10px;flex-wrap:wrap;margin-top:8px;">` +
+                `<a class="btn-primary" style="min-height:36px;padding:6px 14px;font-size:13px;" href="${gmailUrl}" target="_blank" rel="noopener noreferrer">send via gmail ↗</a>` +
+                `<a class="btn-ghost" style="min-height:36px;padding:6px 14px;font-size:13px;" href="${mailtoUrl}">open mail app ↗</a>` +
+                `</span>`,
+                "success"
+            );
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "send inquiry →";
     });
 });

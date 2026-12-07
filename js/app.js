@@ -388,7 +388,7 @@
         if (window.location.hostname.endsWith("github.io")) {
             const gc = document.createElement("script");
             gc.async = true;
-            gc.dataset.goatcounter = "https://vybe-shub.goatcounter.com/count";
+            gc.dataset.goatcounter = "https://shub.goatcounter.com/count";
             gc.src = "https://gc.zgo.at/count.js";
             document.head.appendChild(gc);
         }
