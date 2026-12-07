@@ -252,7 +252,7 @@ textarea:focus-visible,
     .site-header.nav-sidebar .header-actions { display: none; }
 }
 
-.floating-bag-corner {
+.bag-trigger.floating-bag-corner {
     position: fixed;
     top: 16px;
     right: 24px;
@@ -266,7 +266,12 @@ textarea:focus-visible,
     transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.floating-bag-corner.is-visible {
+.bag-trigger.floating-bag-corner:hover {
+    background: var(--accent);
+    color: #0b0b0d;
+}
+
+.bag-trigger.floating-bag-corner.is-visible {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
