@@ -85,39 +85,6 @@
     filter: drop-shadow(0 0 22px rgba(255, 50, 116, 0.45));
 }
 
-/* Headline parallax layer */
-.poster-headline-zone {
-    position: absolute;
-    left: 2.5%;
-    top: 14.4%;
-    width: 44%;
-    height: 22.5%;
-    z-index: 6;
-    transition: transform 0.22s ease-out;
-    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px));
-}
-
-.poster-slay-spark {
-    position: absolute;
-    left: 14%;
-    bottom: 6%;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: #0b0b0f;
-    color: #ffffff;
-    font-size: clamp(10px, 1.05vw, 12px);
-    font-weight: 700;
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-    pointer-events: none;
-}
-
-.poster-headline-zone:hover .poster-slay-spark {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 /* 5 Individual Transparent Woman Cutout Hover Layers (ZERO polygon/square slabs!) */
 .occasion-hotspot {
     position: absolute;
@@ -212,89 +179,6 @@
 .occ-night { --occ-color: #B757C2; }
 .occ-night .occasion-cutout-box { left: 60.71%; top: 53.75%; width: 16.70%; height: 22.14%; }
 .occ-night .occasion-pin-pulse { left: 87.1%; top: 68.8%; }
-
-/* Bottom-left Flip Manifesto — clean seamless surface until hovered/clicked */
-.poster-flip-zone {
-    position: absolute;
-    left: 1.4%;
-    top: 81.4%;
-    width: 35.8%;
-    height: 17.5%;
-    z-index: 9;
-    perspective: 900px;
-    cursor: pointer;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    text-align: left;
-}
-
-.poster-flip-inner {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.poster-flip-zone.is-flipped .poster-flip-inner {
-    transform: rotateY(180deg);
-}
-
-.poster-flip-front,
-.poster-flip-back {
-    display: block;
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    border-radius: 14px;
-}
-
-.flip-hint-pill {
-    position: absolute;
-    right: 10px;
-    bottom: 8px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #070707;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}
-
-.poster-flip-zone:hover .flip-hint-pill {
-    opacity: 1;
-}
-
-.poster-flip-back {
-    transform: rotateY(180deg);
-    background: #0e0e12;
-    color: #f6f0e6;
-    border: 2px solid var(--grad-pink);
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.poster-flip-back strong {
-    background: var(--vybe-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: clamp(11px, 1.25vw, 14px);
-    text-transform: lowercase;
-}
-
-.poster-flip-back p {
-    margin: 4px 0;
-    font-size: clamp(10px, 1.05vw, 12px);
-    line-height: 1.38;
-    color: #e6e0d6;
-}
 
 /* Bottom-right THE VYBE WAY 5 circular step rings — exact pixel centers on 1024x1536 poster */
 .vybe-way-hotspots {
