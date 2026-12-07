@@ -7,8 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const submitBtn = document.querySelector("#contact-submit");
     const honeyEl = form.querySelector('input[name="_honey"]');
 
-    /* Paste your free Web3Forms access key here if you want 1-click silent background email */
-    const WEB3FORMS_KEY = "";
+    /* Web3Forms access key for silent background delivery to Shubhamsharma.x13@gmail.com */
+    const WEB3FORMS_KEY = "f9a0605e-ece3-4ed1-bd63-421f9cc566a8";
 
     function showStatus(html, type) {
         statusEl.innerHTML = html;
@@ -56,7 +56,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         subject: `VYBE inquiry from ${name} (${occasion})`
                     })
                 });
-                if (res.ok) delivered = true;
+                const data = await res.json();
+                if (res.ok && data.success) delivered = true;
             } catch {
                 /* fall through to mail fallback */
             }
