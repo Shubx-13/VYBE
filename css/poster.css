@@ -1,10 +1,10 @@
 /* VYBE Interactive Poster Stage — Wide Option A Stage (Zero Side Rails, Real Individual Cutout Hover) */
 .poster-shell {
-    width: min(1190px, calc(100vw - 48px));
+    width: min(1130px, calc(100vw - 48px));
     position: relative;
     left: 50%;
     transform: translateX(-50%);
-    padding: 16px 0 36px;
+    padding: 14px 0 32px;
 }
 
 .poster-option-b {
@@ -133,7 +133,7 @@
     pointer-events: auto;
     cursor: pointer;
     will-change: transform;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .occasion-cutout-box img {
@@ -152,9 +152,9 @@
     border-radius: 50%;
     background: radial-gradient(closest-side, color-mix(in srgb, var(--occ-color, #FF3274), transparent 60%) 0%, color-mix(in srgb, var(--occ-color, #FF3274), transparent 84%) 56%, transparent 100%);
     opacity: 0;
-    transform: scale(0.94);
+    transform: scale(0.92);
     will-change: transform, opacity;
-    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: -1;
 }
@@ -162,43 +162,18 @@
 .occasion-hotspot:hover .occasion-cutout-box::before,
 .occasion-hotspot:focus-visible .occasion-cutout-box::before {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
 .occasion-hotspot:hover .occasion-cutout-box,
 .occasion-hotspot:focus-visible .occasion-cutout-box {
-    transform: translateY(-10px) scale(1.045);
+    transform: translateY(-10px) scale(1.045) rotate(-0.45deg);
     z-index: 12;
 }
 
 .occasion-hotspot:hover .occasion-cutout-box img,
 .occasion-hotspot:focus-visible .occasion-cutout-box img {
     opacity: 1;
-}
-
-.occasion-chip-float {
-    position: absolute;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #09090d;
-    color: #ffffff;
-    border: 1px solid var(--occ-color, #FF3274);
-    font-size: clamp(11px, 1.05vw, 12.5px);
-    font-weight: 700;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
-    will-change: transform, opacity;
-    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-    z-index: 15;
-}
-
-.occasion-hotspot:hover .occasion-chip-float,
-.occasion-hotspot:focus-visible .occasion-chip-float {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .occasion-pin-pulse {
@@ -221,27 +196,22 @@
 .occ-dinner { --occ-color: #FF3274; }
 .occ-dinner .occasion-cutout-box { left: 48.84%; top: 1.07%; width: 34.02%; height: 24.52%; }
 .occ-dinner .occasion-pin-pulse { left: 42.1%; top: 8.6%; }
-.occ-dinner .occasion-chip-float { left: 42%; top: 20.5%; }
 
 .occ-concert { --occ-color: #6739C0; }
 .occ-concert .occasion-cutout-box { left: 59.64%; top: 18.21%; width: 23.13%; height: 35.95%; }
 .occ-concert .occasion-pin-pulse { left: 89.1%; top: 31.6%; }
-.occ-concert .occasion-chip-float { right: 5%; top: 41.5%; }
 
 .occ-party { --occ-color: #FF7649; }
 .occ-party .occasion-cutout-box { left: 27.86%; top: 36.43%; width: 27.86%; height: 20.24%; }
 .occ-party .occasion-pin-pulse { left: 11.2%; top: 43.3%; }
-.occ-party .occasion-chip-float { left: 10.5%; top: 51%; }
 
 .occ-trip { --occ-color: #2c38c6; }
 .occ-trip .occasion-cutout-box { left: 13.57%; top: 52.62%; width: 22.05%; height: 27.86%; }
 .occ-trip .occasion-pin-pulse { left: 4.1%; top: 62.8%; }
-.occ-trip .occasion-chip-float { left: 4%; top: 72%; }
 
 .occ-night { --occ-color: #B757C2; }
 .occ-night .occasion-cutout-box { left: 60.71%; top: 53.75%; width: 16.70%; height: 22.14%; }
 .occ-night .occasion-pin-pulse { left: 87.1%; top: 68.8%; }
-.occ-night .occasion-chip-float { right: 4%; top: 76.5%; }
 
 /* Bottom-left Flip Manifesto — clean seamless surface until hovered/clicked */
 .poster-flip-zone {

@@ -27,26 +27,29 @@
     }
 
     function formatInr(num) {
-        return "₹" + Number(num).toLocaleString("en-IN");
+        const val = Number(num);
+        const decimals = val % 1 !== 0 ? 3 : 0;
+        return "₹" + val.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     }
 
     function getItemById(id) {
         return (window.VYBE_CATALOG || []).find((x) => x.id === id) || null;
     }
 
-    /* Whip-fast scroll to top bypassing CSS smooth lag */
-    function fastScrollToTop() {
+    /* Smooth configurable scroll to top (120ms crisp default, 520ms for infinity footer glide) */
+    function fastScrollToTop(duration = 120) {
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const startY = window.scrollY;
         if (reduced || startY <= 4) {
             window.scrollTo({ top: 0, behavior: "instant" });
             return;
         }
-        const duration = 120;
         const startTime = performance.now();
         function step(now) {
             const t = Math.min(1, (now - startTime) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
+            const eased = duration > 250
+                ? (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+                : (1 - Math.pow(1 - t, 3));
             window.scrollTo({ top: Math.round(startY * (1 - eased)), behavior: "instant" });
             if (t < 1) window.requestAnimationFrame(step);
         }
@@ -85,8 +88,8 @@
         toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 3400);
     }
 
-    /* GPU-smooth Canvas Heart Particle Engine (0 DOM nodes, zero lag even on rapid Spacebar taps) */
-    const MAX_HEART_PARTICLES = 480;
+    /* GPU-smooth Canvas Heart Particle Engine (0 DOM nodes, zero lag on tap or hold) */
+    const MAX_HEART_PARTICLES = 760;
     const HEART_COLORS = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#ff8ab8", "#f0eeee"];
     let heartCanvas = null;
     let heartCtx = null;
@@ -96,9 +99,19 @@
     let lastFrameTime = 0;
     let pendingWaveTimers = [];
     let spaceTapCount = 0;
+    let isSpaceHeld = false;
+    let nextHoldBurstAt = 0;
     let celebrationEndsAt = 0;
     let nextBurstAt = 0;
     let burstPatternIndex = 0;
+    let footerInfClicks = 0;
+    let passScrollTimer = 0;
+    let prankPassActive = false;
+    try {
+        prankPassActive = sessionStorage.getItem("vybe_prank_pass_v1") === "1";
+    } catch {
+        prankPassActive = false;
+    }
 
     function buildHeartSprites() {
         if (heartSprites) return heartSprites;
@@ -168,6 +181,13 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
 
+        /* Continuous Spacebar-held proliferation across entire viewport */
+        if (isSpaceHeld && now >= nextHoldBurstAt) {
+            nextHoldBurstAt = now + 85;
+            spawnHeartWave(10, 1.5, 95, 440, 10 + Math.random() * 80, 10 + Math.random() * 80);
+            spawnHeartWave(9, 1.65, 110, 500, 10 + Math.random() * 80, 10 + Math.random() * 80);
+        }
+
         /* Continuous 7s whole-screen normal bursts */
         if (celebrationEndsAt > now) {
             if (now >= nextBurstAt) {
@@ -218,7 +238,7 @@
         }
         heartParticles = nextList;
 
-        if (heartParticles.length > 0 || celebrationEndsAt > performance.now()) {
+        if (heartParticles.length > 0 || celebrationEndsAt > performance.now() || isSpaceHeld) {
             heartRafId = window.requestAnimationFrame(tickHearts);
         } else {
             heartCtx.clearRect(0, 0, w, h);
@@ -273,7 +293,7 @@
 
     /* Multi-wave progressive burst covering the entire screen */
     function launchMultiWaveHearts(compact = false) {
-        clearPendingWaveTimers();
+        if (!compact) clearPendingWaveTimers();
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced) {
             spawnHeartWave(16, 0.7, 100, 320, 50, 50);
@@ -501,32 +521,33 @@
             });
         }
 
-        /* ₹1 Launch Pass Celebration Modal triggered by bottom-left VyBE footer logo */
+        /* ₹0.001 Prank Launch Pass Modal (4-Color Gradient) triggered on 3rd footer infinity tap */
         if (!document.querySelector("#vybe-pass-modal")) {
             const modal = document.createElement("div");
-            modal.className = "pass-modal-backdrop";
+            modal.className = "pass-modal-backdrop is-pass-prank";
             modal.id = "vybe-pass-modal";
             modal.setAttribute("role", "dialog");
             modal.setAttribute("aria-modal", "true");
             modal.setAttribute("aria-labelledby", "pass-modal-title");
             modal.innerHTML = `
                 <div class="pass-modal-card">
-                    <p class="section-label">secret vybe pass unlocked</p>
-                    <h2 id="pass-modal-title" style="font-size:30px; text-transform:lowercase;">rent any look today for</h2>
-                    <div class="pass-price-pop">₹1</div>
-                    <p style="color:#c8c4c4; font-size:15px; margin:0 0 22px;">
-                        add any occasion kit, upper, lower, or accessory to your bag — your launch pass auto-applies at checkout.
+                    <button class="bag-close" id="close-pass-x" type="button" aria-label="close pass modal" style="position:absolute; top:14px; right:14px;">×</button>
+                    <p class="section-label">secret vybe prank unlocked</p>
+                    <h2 id="pass-modal-title" style="font-size:28px; text-transform:lowercase;">rent any look today for</h2>
+                    <div class="pass-price-pop">₹0.001</div>
+                    <p style="color:#c8c4c4; font-size:14.5px; margin:0 0 22px;">
+                        tapped infinity 3× — your launch discount just dropped from ₹1 all the way down to ₹0.001 at checkout.
                     </p>
                     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
                         <a class="btn-primary" href="${BASE}wardrobe/">shop wardrobe now →</a>
-                        <button class="btn-ghost" type="button" id="close-pass-modal">nice!</button>
+                        <button class="btn-ghost" type="button" id="close-pass-modal">nice prank!</button>
                     </div>
                 </div>
             `;
             document.body.appendChild(modal);
 
             modal.addEventListener("click", (e) => {
-                if (e.target === modal || e.target.id === "close-pass-modal") {
+                if (e.target === modal || e.target.id === "close-pass-modal" || e.target.id === "close-pass-x") {
                     modal.classList.remove("is-open");
                 }
             });
@@ -634,7 +655,7 @@
             listEl.appendChild(row);
         });
 
-        const payable = 1;
+        const payable = prankPassActive ? 0.001 : 1;
         const discount = Math.max(0, subtotal - payable);
         document.querySelector("#bag-subtotal").textContent = formatInr(subtotal);
         document.querySelector("#bag-discount").textContent = "-" + formatInr(discount);
@@ -673,12 +694,21 @@
                 }
                 return;
             }
-            /* Spacebar: taps 1-6 fire smooth whole-screen bursts; 7th tap triggers 7s love burst + Osho modal */
+            /* Spacebar: hold for continuous full-screen heart shower; discrete 7th tap triggers 7s love burst + Osho modal */
             if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 const tag = document.activeElement ? document.activeElement.tagName : "";
                 if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag)) {
                     e.preventDefault();
-                    fastScrollToTop();
+                    if (e.repeat) {
+                        if (!isSpaceHeld) {
+                            isSpaceHeld = true;
+                            nextHoldBurstAt = 0;
+                            startHeartLoop();
+                        }
+                        return;
+                    }
+                    isSpaceHeld = true;
+                    nextHoldBurstAt = performance.now() + 95;
                     spaceTapCount += 1;
                     if (spaceTapCount >= 7) {
                         spaceTapCount = 0;
@@ -688,6 +718,16 @@
                     }
                 }
             }
+        });
+
+        document.addEventListener("keyup", (e) => {
+            if (e.code === "Space") {
+                isSpaceHeld = false;
+            }
+        });
+
+        window.addEventListener("blur", () => {
+            isSpaceHeld = false;
         });
 
         /* Resume-style Right-Side Floating Navigation Dock on Scroll (>= 1101px) */
@@ -750,13 +790,29 @@
             });
         }
 
-        /* Footer VyBE logo ₹1 pass animation */
+        /* Footer Infinity Sign: clicks 1 & 2 smoothly glide to top; 3rd click unlocks ₹0.001 4-color gradient prank */
         const passBtn = document.querySelector("#vybe-pass-trigger");
         if (passBtn) {
             passBtn.addEventListener("click", () => {
-                const modal = document.querySelector("#vybe-pass-modal");
-                if (modal) modal.classList.add("is-open");
-                spawnHeartWave(32, 1.0, 120, 520, 50, 55);
+                passBtn.blur();
+                window.clearTimeout(passScrollTimer);
+                footerInfClicks += 1;
+                if (footerInfClicks % 3 === 0) {
+                    prankPassActive = true;
+                    try {
+                        sessionStorage.setItem("vybe_prank_pass_v1", "1");
+                    } catch {
+                        /* ignore storage errors */
+                    }
+                    renderBagUI();
+                    fastScrollToTop(520);
+                    const modal = document.querySelector("#vybe-pass-modal");
+                    if (modal) modal.classList.add("is-open");
+                    spawnHeartWave(32, 1.0, 120, 520, 50, 55);
+                } else {
+                    /* 220ms wait lets rapid 3-tap continuous clicks complete before scrolling footer away */
+                    passScrollTimer = window.setTimeout(() => fastScrollToTop(520), 220);
+                }
             });
         }
     });
