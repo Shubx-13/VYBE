@@ -183,12 +183,12 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
 
-        /* Option A: Gentle blooming proliferation field across entire screen while Space is held */
+        /* Option B showcase: Self-replicating heart colonies branching from existing hearts while Space is held */
         if (isSpaceHeld && madeWithLoveUnlocked && now >= nextHoldBurstAt) {
             holdTicks += 1;
-            nextHoldBurstAt = now + 95;
-            const qty = Math.min(26, 7 + Math.floor(holdTicks / 2));
-            spawnBloomField(qty);
+            nextHoldBurstAt = now + 110;
+            const qty = Math.min(28, 8 + Math.floor(holdTicks * 1.4));
+            spawnColonyStep(qty);
         }
 
         /* Continuous 7s whole-screen normal bursts */
@@ -248,7 +248,7 @@
         }
     }
 
-    /* Soft floating bloom field for held Spacebar (multiplying gently everywhere across screen) */
+    /* Option A: Soft floating bloom field for held Spacebar */
     function spawnBloomField(count) {
         ensureHeartCanvas();
         const w = window.innerWidth;
@@ -269,6 +269,45 @@
                 size: 16 + Math.random() * 28,
                 age: 0,
                 life: 2.1 + Math.random() * 0.85,
+                sprite: heartSprites[Math.floor(Math.random() * heartSprites.length)]
+            });
+        }
+        startHeartLoop();
+    }
+
+    /* Option B: Self-replicating colony proliferation budding daughter hearts around living hearts */
+    function spawnColonyStep(count) {
+        ensureHeartCanvas();
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (heartParticles.length < 6) {
+            spawnBloomField(Math.min(10, count));
+            return;
+        }
+        if (heartParticles.length + count > MAX_HEART_PARTICLES) {
+            heartParticles.splice(0, heartParticles.length + count - MAX_HEART_PARTICLES);
+        }
+        const liveCount = heartParticles.length;
+        for (let i = 0; i < count; i += 1) {
+            const parent = heartParticles[Math.floor(Math.random() * liveCount)];
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 28 + Math.random() * 78;
+            const dx = Math.cos(angle) * radius;
+            const dy = Math.sin(angle) * radius;
+            const cx = Math.max(24, Math.min(w - 24, parent.x + dx));
+            const cy = Math.max(24, Math.min(h - 24, parent.y + dy));
+            heartParticles.push({
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * (24 + Math.random() * 28),
+                vy: Math.sin(angle) * (24 + Math.random() * 28) - 10,
+                gravity: 0,
+                drag: 0.965,
+                rot: (Math.random() - 0.5) * 0.6,
+                vrot: (Math.random() - 0.5) * 1.1,
+                size: 15 + Math.random() * 27,
+                age: 0,
+                life: 2.0 + Math.random() * 0.9,
                 sprite: heartSprites[Math.floor(Math.random() * heartSprites.length)]
             });
         }
