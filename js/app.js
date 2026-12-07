@@ -89,7 +89,7 @@
     }
 
     /* GPU-smooth Canvas Heart Particle Engine (0 DOM nodes, zero lag on tap or hold) */
-    const MAX_HEART_PARTICLES = 760;
+    const MAX_HEART_PARTICLES = 900;
     const HEART_COLORS = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#ff8ab8", "#f0eeee"];
     let heartCanvas = null;
     let heartCtx = null;
@@ -98,8 +98,10 @@
     let heartRafId = 0;
     let lastFrameTime = 0;
     let pendingWaveTimers = [];
+    let madeWithLoveUnlocked = false;
     let spaceTapCount = 0;
     let isSpaceHeld = false;
+    let holdTicks = 0;
     let nextHoldBurstAt = 0;
     let celebrationEndsAt = 0;
     let nextBurstAt = 0;
@@ -181,11 +183,12 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
 
-        /* Continuous Spacebar-held proliferation across entire viewport */
-        if (isSpaceHeld && now >= nextHoldBurstAt) {
-            nextHoldBurstAt = now + 85;
-            spawnHeartWave(10, 1.5, 95, 440, 10 + Math.random() * 80, 10 + Math.random() * 80);
-            spawnHeartWave(9, 1.65, 110, 500, 10 + Math.random() * 80, 10 + Math.random() * 80);
+        /* Option A: Gentle blooming proliferation field across entire screen while Space is held */
+        if (isSpaceHeld && madeWithLoveUnlocked && now >= nextHoldBurstAt) {
+            holdTicks += 1;
+            nextHoldBurstAt = now + 95;
+            const qty = Math.min(26, 7 + Math.floor(holdTicks / 2));
+            spawnBloomField(qty);
         }
 
         /* Continuous 7s whole-screen normal bursts */
@@ -243,6 +246,33 @@
         } else {
             heartCtx.clearRect(0, 0, w, h);
         }
+    }
+
+    /* Soft floating bloom field for held Spacebar (multiplying gently everywhere across screen) */
+    function spawnBloomField(count) {
+        ensureHeartCanvas();
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (heartParticles.length + count > MAX_HEART_PARTICLES) {
+            heartParticles.splice(0, heartParticles.length + count - MAX_HEART_PARTICLES);
+        }
+        for (let i = 0; i < count; i += 1) {
+            heartParticles.push({
+                x: (0.04 + Math.random() * 0.92) * w,
+                y: (0.05 + Math.random() * 0.90) * h,
+                vx: (Math.random() - 0.5) * 30,
+                vy: -12 - Math.random() * 28,
+                gravity: 0,
+                drag: 0.992,
+                rot: (Math.random() - 0.5) * 0.6,
+                vrot: (Math.random() - 0.5) * 0.9,
+                size: 16 + Math.random() * 28,
+                age: 0,
+                life: 2.1 + Math.random() * 0.85,
+                sprite: heartSprites[Math.floor(Math.random() * heartSprites.length)]
+            });
+        }
+        startHeartLoop();
     }
 
     /* Single heart wave emitter backed by pooled canvas particles */
@@ -449,7 +479,7 @@
                                 <div class="qr-panel">
                                     <p><strong>scan to pay with any upi app</strong></p>
                                     <img src="${BASE}images/qr-upi.webp?v=20261207f" alt="Shubham Sharma UPI QR code for checkout" decoding="async">
-                                    <p>Shubham Sharma · GPay / PhonePe / Paytm</p>
+                                    <p>pay from any upi app :)</p>
                                 </div>
 
                                 <div class="form-status" id="checkout-error" role="alert"></div>
@@ -732,21 +762,23 @@
                 }
                 return;
             }
-            /* Spacebar: hold for continuous full-screen heart shower; discrete 7th tap triggers 7s love burst + Osho modal */
-            if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            /* Spacebar: locked until user clicks "made w/ love, by shub <3"; after unlock, tap 1-6 cascades, tap 7 Osho, hold blooms */
+            if (madeWithLoveUnlocked && e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 const tag = document.activeElement ? document.activeElement.tagName : "";
                 if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag)) {
                     e.preventDefault();
                     if (e.repeat) {
                         if (!isSpaceHeld) {
                             isSpaceHeld = true;
+                            holdTicks = 0;
                             nextHoldBurstAt = 0;
                             startHeartLoop();
                         }
                         return;
                     }
                     isSpaceHeld = true;
-                    nextHoldBurstAt = performance.now() + 95;
+                    holdTicks = 0;
+                    nextHoldBurstAt = performance.now() + 140;
                     spaceTapCount += 1;
                     if (spaceTapCount >= 7) {
                         spaceTapCount = 0;
@@ -761,11 +793,13 @@
         document.addEventListener("keyup", (e) => {
             if (e.code === "Space") {
                 isSpaceHeld = false;
+                holdTicks = 0;
             }
         });
 
         window.addEventListener("blur", () => {
             isSpaceHeld = false;
+            holdTicks = 0;
         });
 
         /* Resume-style Right-Side Floating Navigation Dock on Scroll (>= 1101px) */
@@ -817,11 +851,12 @@
             });
         }
 
-        /* Made w/ love multi-wave hearts + fast scroll (resets 7-tap Spacebar counter cleanly) */
+        /* Made w/ love multi-wave hearts + fast scroll (unlocks Spacebar heart mode cleanly) */
         const loveBtn = document.querySelector("#love-easter-egg");
         if (loveBtn) {
             loveBtn.addEventListener("click", () => {
                 loveBtn.blur();
+                madeWithLoveUnlocked = true;
                 spaceTapCount = 0;
                 launchMultiWaveHearts(false);
                 fastScrollToTop();
