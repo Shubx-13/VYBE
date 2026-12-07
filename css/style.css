@@ -1465,8 +1465,14 @@ h1, h2, h3 {
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 165;
+    z-index: 158;
     pointer-events: none;
+}
+
+.pass-modal-backdrop.is-osho {
+    z-index: 162;
+    background: rgba(4, 4, 8, 0.42);
+    backdrop-filter: none;
 }
 
 .osho-quote-text {

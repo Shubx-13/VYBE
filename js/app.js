@@ -90,19 +90,19 @@
         if (heartSprites) return heartSprites;
         heartSprites = HEART_COLORS.map((hex) => {
             const c = document.createElement("canvas");
-            c.width = 76;
-            c.height = 76;
+            c.width = 128;
+            c.height = 128;
             const g = c.getContext("2d");
-            g.translate(38, 40);
+            g.translate(64, 66);
             g.shadowColor = hex;
-            g.shadowBlur = 12;
+            g.shadowBlur = 5;
             g.fillStyle = hex;
             g.beginPath();
-            g.moveTo(0, 18);
-            g.bezierCurveTo(-24, 2, -26, -18, -11, -20);
-            g.bezierCurveTo(-2, -21, 0, -11, 0, -9);
-            g.bezierCurveTo(0, -11, 2, -21, 11, -20);
-            g.bezierCurveTo(26, -18, 24, 2, 0, 18);
+            g.moveTo(0, 32);
+            g.bezierCurveTo(-42, 4, -46, -30, -19, -34);
+            g.bezierCurveTo(-4, -36, 0, -18, 0, -14);
+            g.bezierCurveTo(0, -18, 4, -36, 19, -34);
+            g.bezierCurveTo(46, -30, 42, 4, 0, 32);
             g.closePath();
             g.fill();
             return c;
@@ -154,7 +154,7 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
 
-        /* Continuous 30s Lovely Mode auto-choreography */
+        /* Continuous 30s normal full-screen bursts */
         if (celebrationEndsAt > now) {
             const noteEl = document.querySelector("#osho-timer-note");
             if (noteEl) {
@@ -162,18 +162,17 @@
                 noteEl.textContent = `30s love burst · ${secsLeft}s remaining ♥`;
             }
             if (now >= nextBurstAt) {
-                nextBurstAt = now + 420;
-                const mode = burstPatternIndex % 4;
+                nextBurstAt = now + 880;
+                const mode = burstPatternIndex % 3;
                 burstPatternIndex += 1;
                 if (mode === 0) {
-                    spawnHeartWave(42, 1.35, 160, 560, 50, 50);
+                    spawnHeartWave(52, 1.35, 160, 860, 50, 50);
                 } else if (mode === 1) {
-                    spawnHeartWave(26, 1.65, 180, 520, 22, 62);
-                    spawnHeartWave(26, 1.65, 180, 520, 78, 62);
-                } else if (mode === 2) {
-                    spawnHeartWave(34, 2.0, 140, 620, 35 + Math.random() * 30, 36 + Math.random() * 28);
+                    spawnHeartWave(34, 1.45, 140, 720, 18 + Math.random() * 22, 22 + Math.random() * 52);
+                    spawnHeartWave(34, 1.45, 140, 720, 60 + Math.random() * 22, 22 + Math.random() * 52);
                 } else {
-                    spawnHeartWave(30, 2.35, 120, 580, 50, 72);
+                    spawnHeartWave(38, 1.55, 150, 780, 22 + Math.random() * 56, 20 + Math.random() * 24);
+                    spawnHeartWave(38, 1.55, 150, 780, 22 + Math.random() * 56, 58 + Math.random() * 24);
                 }
             }
         } else if (celebrationEndsAt !== 0) {
@@ -197,14 +196,14 @@
             p.y += p.vy * dt;
             p.rot += p.vrot * dt;
 
-            const alpha = prog < 0.14 ? (prog / 0.14) : Math.max(0, 1 - Math.pow((prog - 0.14) / 0.86, 1.6));
-            const scale = (0.38 + Math.min(1, prog * 2.2) * 0.85) * (p.size / 42);
+            const alpha = prog < 0.14 ? (prog / 0.14) : Math.max(0, 1 - Math.pow((prog - 0.14) / 0.86, 1.7));
+            const scale = (0.3 + Math.min(1, prog * 2.1) * 0.92) * (p.size / 64);
 
             heartCtx.save();
-            heartCtx.globalAlpha = alpha * 0.94;
+            heartCtx.globalAlpha = alpha * 0.95;
             heartCtx.translate(p.x, p.y);
             heartCtx.rotate(p.rot);
-            heartCtx.drawImage(p.sprite, -38 * scale, -38 * scale, 76 * scale, 76 * scale);
+            heartCtx.drawImage(p.sprite, -64 * scale, -64 * scale, 128 * scale, 128 * scale);
             heartCtx.restore();
 
             nextList.push(p);
@@ -232,19 +231,19 @@
         }
 
         for (let i = 0; i < count; i += 1) {
-            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.52;
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.48;
             const targetDist = minDist + Math.random() * (maxDist - minDist);
-            const speed = (targetDist / durationSec) * (1.55 + Math.random() * 0.45);
+            const speed = (targetDist / durationSec) * (2.25 + Math.random() * 0.5);
             heartParticles.push({
-                x: ox + (Math.random() - 0.5) * (w * 0.06),
-                y: oy + (Math.random() - 0.5) * (h * 0.06),
+                x: ox + (Math.random() - 0.5) * (w * 0.08),
+                y: oy + (Math.random() - 0.5) * (h * 0.08),
                 vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - 35,
-                gravity: 65 + Math.random() * 60,
-                drag: 0.962,
-                rot: (Math.random() - 0.5) * 0.6,
-                vrot: (Math.random() - 0.5) * 2.4,
-                size: 16 + Math.random() * 28,
+                vy: Math.sin(angle) * speed,
+                gravity: 0,
+                drag: 0.942,
+                rot: (Math.random() - 0.5) * 0.5,
+                vrot: (Math.random() - 0.5) * 2.2,
+                size: 16 + Math.random() * 26,
                 age: 0,
                 life: durationSec * (0.88 + Math.random() * 0.28),
                 sprite: heartSprites[(i + Math.floor(Math.random() * 3)) % heartSprites.length]
@@ -275,7 +274,7 @@
         pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(50, 2.55, 140, 850, 50, 44), 760));
     }
 
-    /* Secret 7th Spacebar Tap: 30s continuous burst + Osho quotation modal */
+    /* Secret 7th Spacebar Tap: 30s normal full-screen bursts + Osho quotation modal */
     function startThirtySecondLoveMode() {
         clearPendingWaveTimers();
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -287,10 +286,23 @@
             return;
         }
         celebrationEndsAt = performance.now() + 30000;
-        nextBurstAt = performance.now() + 380;
+        nextBurstAt = performance.now() + 850;
         burstPatternIndex = 1;
-        spawnHeartWave(78, 1.0, 140, 720, 50, 50);
+        spawnHeartWave(64, 1.15, 160, 880, 50, 50);
         startHeartLoop();
+    }
+
+    /* Smooth closing of Osho modal: stops further recurring bursts, lets active hearts fade, and fires one final pop */
+    function closeOshoModalWithFinale() {
+        const oshoModal = document.querySelector("#osho-quote-modal");
+        if (oshoModal) oshoModal.classList.remove("is-open");
+        if (celebrationEndsAt > 0) {
+            celebrationEndsAt = 0;
+            clearPendingWaveTimers();
+            const noteEl = document.querySelector("#osho-timer-note");
+            if (noteEl) noteEl.textContent = "keep creating · press made w/ love anytime ♥";
+            spawnHeartWave(58, 1.35, 170, 900, 50, 50);
+        }
     }
 
     /* Public Bag API */
@@ -506,13 +518,14 @@
         /* Osho Quotation Modal triggered on 7th Spacebar love tap */
         if (!document.querySelector("#osho-quote-modal")) {
             const oshoModal = document.createElement("div");
-            oshoModal.className = "pass-modal-backdrop";
+            oshoModal.className = "pass-modal-backdrop is-osho";
             oshoModal.id = "osho-quote-modal";
             oshoModal.setAttribute("role", "dialog");
             oshoModal.setAttribute("aria-modal", "true");
             oshoModal.setAttribute("aria-labelledby", "osho-modal-title");
             oshoModal.innerHTML = `
                 <div class="pass-modal-card">
+                    <button class="bag-close" id="close-osho-x" type="button" aria-label="close quote" style="position:absolute; top:14px; right:14px;">×</button>
                     <p class="section-label">vybe · 7× love mode</p>
                     <h2 id="osho-modal-title" class="osho-quote-text">“life begins when fear ends.”</h2>
                     <p class="osho-author">— osho</p>
@@ -525,8 +538,8 @@
             document.body.appendChild(oshoModal);
 
             oshoModal.addEventListener("click", (e) => {
-                if (e.target === oshoModal || e.target.id === "close-osho-modal") {
-                    oshoModal.classList.remove("is-open");
+                if (e.target === oshoModal || e.target.id === "close-osho-modal" || e.target.id === "close-osho-x") {
+                    closeOshoModalWithFinale();
                 }
             });
         }
@@ -625,7 +638,9 @@
                 const passModal = document.querySelector("#vybe-pass-modal");
                 if (passModal) passModal.classList.remove("is-open");
                 const oshoModal = document.querySelector("#osho-quote-modal");
-                if (oshoModal) oshoModal.classList.remove("is-open");
+                if (oshoModal && oshoModal.classList.contains("is-open")) {
+                    closeOshoModalWithFinale();
+                }
                 return;
             }
             /* Spacebar: taps 1-6 fire smooth canvas bursts; 7th tap triggers 30s continuous burst + Osho modal */
