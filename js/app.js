@@ -71,48 +71,226 @@
         toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 2200);
     }
 
-    /* Single heart wave helper with optional emitter origin (%) */
-    function spawnHeartWave(count, durationSec, minDist, maxDist, originX = 50, originY = 50) {
-        const burst = document.createElement("div");
-        const heartColors = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#ff8ab8", "#f0eeee"];
-        burst.className = "heart-burst";
+    /* GPU-smooth Canvas Heart Particle Engine (0 DOM nodes, zero lag even on rapid Spacebar taps) */
+    const MAX_HEART_PARTICLES = 480;
+    const HEART_COLORS = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#ff8ab8", "#f0eeee"];
+    let heartCanvas = null;
+    let heartCtx = null;
+    let heartSprites = null;
+    let heartParticles = [];
+    let heartRafId = 0;
+    let lastFrameTime = 0;
+    let pendingWaveTimers = [];
+    let spaceTapCount = 0;
+    let celebrationEndsAt = 0;
+    let nextBurstAt = 0;
+    let burstPatternIndex = 0;
 
-        for (let i = 0; i < count; i += 1) {
-            const heart = document.createElement("span");
-            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.48;
-            const distance = minDist + Math.random() * (maxDist - minDist);
-            heart.className = "heart-particle";
-            heart.textContent = "♥";
-            heart.style.setProperty("--origin-x", `${originX + (Math.random() - 0.5) * 10}%`);
-            heart.style.setProperty("--origin-y", `${originY + (Math.random() - 0.5) * 10}%`);
-            heart.style.setProperty("--heart-color", heartColors[i % heartColors.length]);
-            heart.style.setProperty("--heart-size", `${14 + Math.random() * 30}px`);
-            heart.style.setProperty("--heart-x", `${Math.cos(angle) * distance}px`);
-            heart.style.setProperty("--heart-y", `${Math.sin(angle) * distance}px`);
-            heart.style.setProperty("--heart-rotate", `${-180 + Math.random() * 360}deg`);
-            heart.style.setProperty("--heart-dur", `${durationSec}s`);
-            heart.style.animationDelay = `${Math.random() * 0.14}s`;
-            burst.appendChild(heart);
-        }
-
-        document.body.appendChild(burst);
-        window.setTimeout(() => burst.remove(), Math.round((durationSec + 0.4) * 1000));
+    function buildHeartSprites() {
+        if (heartSprites) return heartSprites;
+        heartSprites = HEART_COLORS.map((hex) => {
+            const c = document.createElement("canvas");
+            c.width = 76;
+            c.height = 76;
+            const g = c.getContext("2d");
+            g.translate(38, 40);
+            g.shadowColor = hex;
+            g.shadowBlur = 12;
+            g.fillStyle = hex;
+            g.beginPath();
+            g.moveTo(0, 18);
+            g.bezierCurveTo(-24, 2, -26, -18, -11, -20);
+            g.bezierCurveTo(-2, -21, 0, -11, 0, -9);
+            g.bezierCurveTo(0, -11, 2, -21, 11, -20);
+            g.bezierCurveTo(26, -18, 24, 2, 0, 18);
+            g.closePath();
+            g.fill();
+            return c;
+        });
+        return heartSprites;
     }
 
-    /* Dopamine multi-wave celebration: Wave 1 hyper-fast -> Wave 4 dreamy slow cascade */
-    function launchMultiWaveHearts() {
+    function ensureHeartCanvas() {
+        if (!heartCanvas) {
+            heartCanvas = document.createElement("canvas");
+            heartCanvas.id = "vybe-heart-canvas";
+            heartCanvas.className = "heart-canvas";
+            heartCanvas.setAttribute("aria-hidden", "true");
+            document.body.appendChild(heartCanvas);
+            heartCtx = heartCanvas.getContext("2d");
+            window.addEventListener("resize", resizeHeartCanvas, { passive: true });
+        }
+        resizeHeartCanvas();
+        buildHeartSprites();
+    }
+
+    function resizeHeartCanvas() {
+        if (!heartCanvas || !heartCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (heartCanvas.width !== Math.round(w * dpr) || heartCanvas.height !== Math.round(h * dpr)) {
+            heartCanvas.width = Math.round(w * dpr);
+            heartCanvas.height = Math.round(h * dpr);
+            heartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+    }
+
+    function clearPendingWaveTimers() {
+        pendingWaveTimers.forEach((id) => window.clearTimeout(id));
+        pendingWaveTimers = [];
+    }
+
+    function startHeartLoop() {
+        if (heartRafId) return;
+        lastFrameTime = performance.now();
+        heartRafId = window.requestAnimationFrame(tickHearts);
+    }
+
+    function tickHearts(now) {
+        heartRafId = 0;
+        const dt = Math.min(0.05, Math.max(0.008, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        /* Continuous 30s Lovely Mode auto-choreography */
+        if (celebrationEndsAt > now) {
+            const noteEl = document.querySelector("#osho-timer-note");
+            if (noteEl) {
+                const secsLeft = Math.max(1, Math.ceil((celebrationEndsAt - now) / 1000));
+                noteEl.textContent = `30s love burst · ${secsLeft}s remaining ♥`;
+            }
+            if (now >= nextBurstAt) {
+                nextBurstAt = now + 420;
+                const mode = burstPatternIndex % 4;
+                burstPatternIndex += 1;
+                if (mode === 0) {
+                    spawnHeartWave(42, 1.35, 160, 560, 50, 50);
+                } else if (mode === 1) {
+                    spawnHeartWave(26, 1.65, 180, 520, 22, 62);
+                    spawnHeartWave(26, 1.65, 180, 520, 78, 62);
+                } else if (mode === 2) {
+                    spawnHeartWave(34, 2.0, 140, 620, 35 + Math.random() * 30, 36 + Math.random() * 28);
+                } else {
+                    spawnHeartWave(30, 2.35, 120, 580, 50, 72);
+                }
+            }
+        } else if (celebrationEndsAt !== 0) {
+            celebrationEndsAt = 0;
+            const noteEl = document.querySelector("#osho-timer-note");
+            if (noteEl) noteEl.textContent = "keep creating · press made w/ love anytime ♥";
+        }
+
+        heartCtx.clearRect(0, 0, w, h);
+
+        const nextList = [];
+        for (let i = 0; i < heartParticles.length; i += 1) {
+            const p = heartParticles[i];
+            p.age += dt;
+            if (p.age >= p.life) continue;
+
+            const prog = p.age / p.life;
+            p.vx *= Math.pow(p.drag, dt * 60);
+            p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.gravity * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vrot * dt;
+
+            const alpha = prog < 0.14 ? (prog / 0.14) : Math.max(0, 1 - Math.pow((prog - 0.14) / 0.86, 1.6));
+            const scale = (0.38 + Math.min(1, prog * 2.2) * 0.85) * (p.size / 42);
+
+            heartCtx.save();
+            heartCtx.globalAlpha = alpha * 0.94;
+            heartCtx.translate(p.x, p.y);
+            heartCtx.rotate(p.rot);
+            heartCtx.drawImage(p.sprite, -38 * scale, -38 * scale, 76 * scale, 76 * scale);
+            heartCtx.restore();
+
+            nextList.push(p);
+        }
+        heartParticles = nextList;
+
+        if (heartParticles.length > 0 || celebrationEndsAt > performance.now()) {
+            heartRafId = window.requestAnimationFrame(tickHearts);
+        } else {
+            heartCtx.clearRect(0, 0, w, h);
+        }
+    }
+
+    /* Single heart wave emitter backed by pooled canvas particles */
+    function spawnHeartWave(count, durationSec, minDist, maxDist, originXPct = 50, originYPct = 50) {
+        ensureHeartCanvas();
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ox = (originXPct / 100) * w;
+        const oy = (originYPct / 100) * h;
+
+        if (heartParticles.length + count > MAX_HEART_PARTICLES) {
+            const overflow = heartParticles.length + count - MAX_HEART_PARTICLES;
+            heartParticles.splice(0, overflow);
+        }
+
+        for (let i = 0; i < count; i += 1) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.52;
+            const targetDist = minDist + Math.random() * (maxDist - minDist);
+            const speed = (targetDist / durationSec) * (1.55 + Math.random() * 0.45);
+            heartParticles.push({
+                x: ox + (Math.random() - 0.5) * (w * 0.06),
+                y: oy + (Math.random() - 0.5) * (h * 0.06),
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 35,
+                gravity: 65 + Math.random() * 60,
+                drag: 0.962,
+                rot: (Math.random() - 0.5) * 0.6,
+                vrot: (Math.random() - 0.5) * 2.4,
+                size: 16 + Math.random() * 28,
+                age: 0,
+                life: durationSec * (0.88 + Math.random() * 0.28),
+                sprite: heartSprites[(i + Math.floor(Math.random() * 3)) % heartSprites.length]
+            });
+        }
+        startHeartLoop();
+    }
+
+    /* Multi-wave progressive burst: Wave 1 hyper-fast -> Wave 4 gentle linger */
+    function launchMultiWaveHearts(compact = false) {
+        clearPendingWaveTimers();
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced) {
-            spawnHeartWave(16, 0.5, 100, 340);
+            spawnHeartWave(16, 0.7, 100, 320, 50, 50);
             return;
         }
-        spawnHeartWave(75, 0.65, 90, 680, 50, 52);
-        window.setTimeout(() => {
-            spawnHeartWave(38, 1.15, 120, 740, 32, 56);
-            spawnHeartWave(38, 1.15, 120, 740, 68, 56);
-        }, 160);
-        window.setTimeout(() => spawnHeartWave(68, 1.8, 140, 820, 50, 48), 440);
-        window.setTimeout(() => spawnHeartWave(58, 2.65, 150, 860, 50, 44), 780);
+        if (compact) {
+            spawnHeartWave(48, 0.7, 120, 600, 50, 52);
+            pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(40, 1.3, 140, 720, 50, 48), 150));
+            return;
+        }
+        spawnHeartWave(70, 0.7, 110, 680, 50, 52);
+        pendingWaveTimers.push(window.setTimeout(() => {
+            spawnHeartWave(34, 1.2, 130, 740, 32, 56);
+            spawnHeartWave(34, 1.2, 130, 740, 68, 56);
+        }, 160));
+        pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(60, 1.85, 140, 820, 50, 48), 420));
+        pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(50, 2.55, 140, 850, 50, 44), 760));
+    }
+
+    /* Secret 7th Spacebar Tap: 30s continuous burst + Osho quotation modal */
+    function startThirtySecondLoveMode() {
+        clearPendingWaveTimers();
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const oshoModal = document.querySelector("#osho-quote-modal");
+        if (oshoModal) oshoModal.classList.add("is-open");
+
+        if (reduced) {
+            spawnHeartWave(18, 0.9, 100, 360, 50, 50);
+            return;
+        }
+        celebrationEndsAt = performance.now() + 30000;
+        nextBurstAt = performance.now() + 380;
+        burstPatternIndex = 1;
+        spawnHeartWave(78, 1.0, 140, 720, 50, 50);
+        startHeartLoop();
     }
 
     /* Public Bag API */
@@ -324,6 +502,34 @@
                 }
             });
         }
+
+        /* Osho Quotation Modal triggered on 7th Spacebar love tap */
+        if (!document.querySelector("#osho-quote-modal")) {
+            const oshoModal = document.createElement("div");
+            oshoModal.className = "pass-modal-backdrop";
+            oshoModal.id = "osho-quote-modal";
+            oshoModal.setAttribute("role", "dialog");
+            oshoModal.setAttribute("aria-modal", "true");
+            oshoModal.setAttribute("aria-labelledby", "osho-modal-title");
+            oshoModal.innerHTML = `
+                <div class="pass-modal-card">
+                    <p class="section-label">vybe · 7× love mode</p>
+                    <h2 id="osho-modal-title" class="osho-quote-text">“life begins when fear ends.”</h2>
+                    <p class="osho-author">— osho</p>
+                    <p class="osho-timer-note" id="osho-timer-note">30s love burst · 30s remaining ♥</p>
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button class="btn-primary" type="button" id="close-osho-modal">keep moving ♥</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(oshoModal);
+
+            oshoModal.addEventListener("click", (e) => {
+                if (e.target === oshoModal || e.target.id === "close-osho-modal") {
+                    oshoModal.classList.remove("is-open");
+                }
+            });
+        }
     }
 
     function updateHeaderCounts(totalItems) {
@@ -418,15 +624,23 @@
                 window.VybeBag.close();
                 const passModal = document.querySelector("#vybe-pass-modal");
                 if (passModal) passModal.classList.remove("is-open");
+                const oshoModal = document.querySelector("#osho-quote-modal");
+                if (oshoModal) oshoModal.classList.remove("is-open");
                 return;
             }
-            /* Spacebar replays the multi-wave heart burst + fast scroll to top when not typing */
+            /* Spacebar: taps 1-6 fire smooth canvas bursts; 7th tap triggers 30s continuous burst + Osho modal */
             if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 const tag = document.activeElement ? document.activeElement.tagName : "";
                 if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag)) {
                     e.preventDefault();
-                    launchMultiWaveHearts();
                     fastScrollToTop();
+                    spaceTapCount += 1;
+                    if (spaceTapCount >= 7) {
+                        spaceTapCount = 0;
+                        startThirtySecondLoveMode();
+                    } else {
+                        launchMultiWaveHearts(true);
+                    }
                 }
             }
         });
@@ -466,12 +680,13 @@
             });
         }
 
-        /* Made w/ love multi-wave hearts + fast scroll */
+        /* Made w/ love multi-wave hearts + fast scroll (resets 7-tap Spacebar counter cleanly) */
         const loveBtn = document.querySelector("#love-easter-egg");
         if (loveBtn) {
             loveBtn.addEventListener("click", () => {
                 loveBtn.blur();
-                launchMultiWaveHearts();
+                spaceTapCount = 0;
+                launchMultiWaveHearts(false);
                 fastScrollToTop();
             });
         }
