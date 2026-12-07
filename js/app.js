@@ -504,18 +504,18 @@
                 }
 
                 const bag = loadBag();
-                const itemsSummary = bag.map((entry) => {
+                const totalQty = bag.reduce((sum, entry) => sum + entry.qty, 0);
+                const itemsSummary = bag.map((entry, idx) => {
                     const item = getItemById(entry.id);
                     return item
-                        ? `${item.name} (${item.occasion}) x${entry.qty} — ${formatInr(item.price * entry.qty)}`
-                        : `${entry.id} x${entry.qty}`;
+                        ? `${idx + 1}. ${item.name} × ${entry.qty} (${formatInr(item.price * entry.qty)})`
+                        : `${idx + 1}. ${entry.id} × ${entry.qty}`;
                 }).join("\n");
                 const subtotal = bag.reduce((sum, entry) => {
                     const item = getItemById(entry.id);
                     return sum + (item ? item.price * entry.qty : 0);
                 }, 0);
                 const payable = prankPassActive ? 0.001 : 1;
-                const discount = Math.max(0, subtotal - payable);
                 const orderId = "VYBE-" + Math.floor(1000 + Math.random() * 9000);
 
                 placeBtn.disabled = true;
@@ -526,22 +526,16 @@
                     headers: { "Content-Type": "application/json", "Accept": "application/json" },
                     body: JSON.stringify({
                         access_key: CHECKOUT_WEB3FORMS_KEY,
-                        subject: `VYBE Order ${orderId} — ${name} (${formatInr(payable)})`,
-                        name,
-                        email,
-                        phone,
-                        delivery_address: addr,
-                        order_id: orderId,
-                        pass_tier: prankPassActive ? "₹0.001 prank pass" : "₹1 launch pass",
-                        rental_subtotal: formatInr(subtotal),
-                        launch_discount: "-" + formatInr(discount),
-                        payable_total: formatInr(payable),
-                        items_ordered: itemsSummary || "(empty)",
-                        message:
-                            `Order Reference: ${orderId}\n` +
-                            `Customer: ${name}\nPhone: ${phone}\nEmail: ${email}\nDelivery Address: ${addr}\n\n` +
-                            `Items Ordered:\n${itemsSummary}\n\n` +
-                            `Subtotal: ${formatInr(subtotal)}\nDiscount: -${formatInr(discount)}\nPayable Total: ${formatInr(payable)}`
+                        subject: `VYBE Order — ${name} (${formatInr(payable)})`,
+                        "Full Name": name,
+                        "Phone Number": phone,
+                        "Email Address": email,
+                        "Delivery Address": addr,
+                        "Amount Paid": formatInr(payable),
+                        "Total Amount": formatInr(subtotal),
+                        "Payable Amount": formatInr(payable),
+                        "How Many Items Ordered": `${totalQty} ${totalQty === 1 ? "item" : "items"}`,
+                        "Items Ordered": itemsSummary || "(none)"
                     })
                 }).catch(() => null);
 
@@ -583,16 +577,15 @@
                     <p style="color:#c8c4c4; font-size:14.5px; margin:0 0 22px;">
                         tapped infinity 3× — your launch discount just dropped from ₹1 all the way down to ₹0.001 at checkout.
                     </p>
-                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <div style="display:flex; justify-content:center;">
                         <a class="btn-primary" href="${BASE}wardrobe/">shop wardrobe now →</a>
-                        <button class="btn-ghost" type="button" id="close-pass-modal">nice prank!</button>
                     </div>
                 </div>
             `;
             document.body.appendChild(modal);
 
             modal.addEventListener("click", (e) => {
-                if (e.target === modal || e.target.id === "close-pass-modal" || e.target.id === "close-pass-x") {
+                if (e.target === modal || e.target.id === "close-pass-x") {
                     modal.classList.remove("is-open");
                 }
             });
@@ -835,27 +828,40 @@
             });
         }
 
-        /* Footer Infinity Sign: clicks 1 & 2 smoothly glide to top; 3rd click unlocks ₹0.001 4-color gradient prank */
+        /* Footer Infinity Sign:
+           First 3 taps: stay anchored at footer until 3rd tap unlocks ₹0.001 4-color gradient popup.
+           Subsequent loops: tap 1 & 2 scroll smoothly to top; tap 3 scrolls to top + opens popup. */
         const passBtn = document.querySelector("#vybe-pass-trigger");
         if (passBtn) {
             passBtn.addEventListener("click", () => {
                 passBtn.blur();
                 window.clearTimeout(passScrollTimer);
                 footerInfClicks += 1;
-                if (footerInfClicks % 3 === 0) {
-                    prankPassActive = true;
-                    try {
-                        sessionStorage.setItem("vybe_prank_pass_v1", "1");
-                    } catch {
-                        /* ignore storage errors */
+
+                if (!prankPassActive) {
+                    if (footerInfClicks >= 3) {
+                        footerInfClicks = 0;
+                        prankPassActive = true;
+                        try {
+                            sessionStorage.setItem("vybe_prank_pass_v1", "1");
+                        } catch {
+                            /* ignore storage errors */
+                        }
+                        renderBagUI();
+                        const modal = document.querySelector("#vybe-pass-modal");
+                        if (modal) modal.classList.add("is-open");
+                        spawnHeartWave(32, 1.0, 120, 520, 50, 55);
                     }
-                    renderBagUI();
+                    return;
+                }
+
+                if (footerInfClicks % 3 === 0) {
+                    footerInfClicks = 0;
                     fastScrollToTop(520);
                     const modal = document.querySelector("#vybe-pass-modal");
                     if (modal) modal.classList.add("is-open");
                     spawnHeartWave(32, 1.0, 120, 520, 50, 55);
                 } else {
-                    /* 220ms wait lets rapid 3-tap continuous clicks complete before scrolling footer away */
                     passScrollTimer = window.setTimeout(() => fastScrollToTop(520), 220);
                 }
             });
