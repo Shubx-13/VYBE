@@ -16,7 +16,7 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3200,
-        image: "images/poster/cutout-dinner.png",
+        image: "images/poster/cutout-dinner.webp",
         accent: "#FF3274",
         isCutout: true,
         desc: "slit black satin dress, delicate pendant, metallic clutch & minimalist heels."
@@ -120,7 +120,7 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3600,
-        image: "images/poster/cutout-concert.png",
+        image: "images/poster/cutout-concert.webp",
         accent: "#6739C0",
         isCutout: true,
         desc: "embroidered moto leather jacket, cropped rib tank, chained cargo shorts & boots."
@@ -224,7 +224,7 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3400,
-        image: "images/poster/cutout-party.png",
+        image: "images/poster/cutout-party.webp",
         accent: "#FF7649",
         isCutout: true,
         desc: "shimmering rose-pink sequin mini dress, crystal hoops & metallic clutch."
@@ -328,7 +328,7 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 2600,
-        image: "images/poster/cutout-trip.png",
+        image: "images/poster/cutout-trip.webp",
         accent: "#2c38c6",
         isCutout: true,
         desc: "sand linen overshirt, crisp tee, utility cargos, travel backpack & aviators."
@@ -432,7 +432,7 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3900,
-        image: "images/poster/cutout-night.png",
+        image: "images/poster/cutout-night.webp",
         accent: "#B757C2",
         isCutout: true,
         desc: "sharp noir blazer, hook-eye corset, glossy faux-leather pants & chain bag."

@@ -53,9 +53,9 @@
         window.requestAnimationFrame(step);
     }
 
-    /* Toast feedback */
+    /* Toast feedback with optional instant View Bag trigger */
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, includeBagButton = false) {
         let el = document.querySelector("#vybe-toast");
         if (!el) {
             el = document.createElement("div");
@@ -65,10 +65,24 @@
             el.setAttribute("aria-live", "polite");
             document.body.appendChild(el);
         }
-        el.textContent = msg;
+        el.innerHTML = "";
+        const txt = document.createElement("span");
+        txt.textContent = msg;
+        el.appendChild(txt);
+        if (includeBagButton) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "toast-view-bag-btn";
+            btn.textContent = "view bag →";
+            btn.addEventListener("click", () => {
+                el.classList.remove("is-visible");
+                window.VybeBag.open();
+            });
+            el.appendChild(btn);
+        }
         el.classList.add("is-visible");
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 2200);
+        toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 3400);
     }
 
     /* GPU-smooth Canvas Heart Particle Engine (0 DOM nodes, zero lag even on rapid Spacebar taps) */
@@ -154,31 +168,25 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
 
-        /* Continuous 30s normal full-screen bursts */
+        /* Continuous 7s whole-screen normal bursts */
         if (celebrationEndsAt > now) {
-            const noteEl = document.querySelector("#osho-timer-note");
-            if (noteEl) {
-                const secsLeft = Math.max(1, Math.ceil((celebrationEndsAt - now) / 1000));
-                noteEl.textContent = `30s love burst · ${secsLeft}s remaining ♥`;
-            }
             if (now >= nextBurstAt) {
-                nextBurstAt = now + 880;
+                nextBurstAt = now + 720;
                 const mode = burstPatternIndex % 3;
                 burstPatternIndex += 1;
                 if (mode === 0) {
-                    spawnHeartWave(52, 1.35, 160, 860, 50, 50);
+                    spawnHeartWave(32, 1.35, 160, 720, 20, 26);
+                    spawnHeartWave(32, 1.35, 160, 720, 80, 74);
                 } else if (mode === 1) {
-                    spawnHeartWave(34, 1.45, 140, 720, 18 + Math.random() * 22, 22 + Math.random() * 52);
-                    spawnHeartWave(34, 1.45, 140, 720, 60 + Math.random() * 22, 22 + Math.random() * 52);
+                    spawnHeartWave(32, 1.4, 160, 720, 80, 24);
+                    spawnHeartWave(32, 1.4, 160, 720, 20, 76);
                 } else {
-                    spawnHeartWave(38, 1.55, 150, 780, 22 + Math.random() * 56, 20 + Math.random() * 24);
-                    spawnHeartWave(38, 1.55, 150, 780, 22 + Math.random() * 56, 58 + Math.random() * 24);
+                    spawnHeartWave(44, 1.45, 180, 920, 50, 50);
+                    spawnHeartWave(24, 1.4, 120, 560, 14 + Math.random() * 72, 14 + Math.random() * 72);
                 }
             }
         } else if (celebrationEndsAt !== 0) {
             celebrationEndsAt = 0;
-            const noteEl = document.querySelector("#osho-timer-note");
-            if (noteEl) noteEl.textContent = "keep creating · press made w/ love anytime ♥";
         }
 
         heartCtx.clearRect(0, 0, w, h);
@@ -252,7 +260,18 @@
         startHeartLoop();
     }
 
-    /* Multi-wave progressive burst: Wave 1 hyper-fast -> Wave 4 gentle linger */
+    /* Full-screen multi-point wave cascade spreading across entire screen */
+    function fireFullScreenWaves(wave1 = 44, wave2 = 34) {
+        spawnHeartWave(wave1, 0.78, 130, 860, 50, 50);
+        spawnHeartWave(24, 0.85, 110, 640, 18, 24);
+        spawnHeartWave(24, 0.85, 110, 640, 82, 76);
+        pendingWaveTimers.push(window.setTimeout(() => {
+            spawnHeartWave(wave2, 1.25, 140, 760, 82, 24);
+            spawnHeartWave(wave2, 1.25, 140, 760, 18, 76);
+        }, 160));
+    }
+
+    /* Multi-wave progressive burst covering the entire screen */
     function launchMultiWaveHearts(compact = false) {
         clearPendingWaveTimers();
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -261,21 +280,21 @@
             return;
         }
         if (compact) {
-            spawnHeartWave(48, 0.7, 120, 600, 50, 52);
-            pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(40, 1.3, 140, 720, 50, 48), 150));
+            fireFullScreenWaves(38, 26);
             return;
         }
-        spawnHeartWave(70, 0.7, 110, 680, 50, 52);
+        fireFullScreenWaves(54, 34);
         pendingWaveTimers.push(window.setTimeout(() => {
-            spawnHeartWave(34, 1.2, 130, 740, 32, 56);
-            spawnHeartWave(34, 1.2, 130, 740, 68, 56);
-        }, 160));
-        pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(60, 1.85, 140, 820, 50, 48), 420));
-        pendingWaveTimers.push(window.setTimeout(() => spawnHeartWave(50, 2.55, 140, 850, 50, 44), 760));
+            spawnHeartWave(48, 1.85, 160, 880, 50, 50);
+        }, 420));
+        pendingWaveTimers.push(window.setTimeout(() => {
+            spawnHeartWave(26, 2.35, 140, 780, 28, 38);
+            spawnHeartWave(26, 2.35, 140, 780, 72, 62);
+        }, 740));
     }
 
-    /* Secret 7th Spacebar Tap: 30s normal full-screen bursts + Osho quotation modal */
-    function startThirtySecondLoveMode() {
+    /* Secret 7th Spacebar Tap: 7s full-screen bursts + single-line Osho modal */
+    function startSevenSecondLoveMode() {
         clearPendingWaveTimers();
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const oshoModal = document.querySelector("#osho-quote-modal");
@@ -285,10 +304,10 @@
             spawnHeartWave(18, 0.9, 100, 360, 50, 50);
             return;
         }
-        celebrationEndsAt = performance.now() + 30000;
-        nextBurstAt = performance.now() + 850;
+        celebrationEndsAt = performance.now() + 7000;
+        nextBurstAt = performance.now() + 680;
         burstPatternIndex = 1;
-        spawnHeartWave(64, 1.15, 160, 880, 50, 50);
+        fireFullScreenWaves(52, 34);
         startHeartLoop();
     }
 
@@ -299,9 +318,7 @@
         if (celebrationEndsAt > 0) {
             celebrationEndsAt = 0;
             clearPendingWaveTimers();
-            const noteEl = document.querySelector("#osho-timer-note");
-            if (noteEl) noteEl.textContent = "keep creating · press made w/ love anytime ♥";
-            spawnHeartWave(58, 1.35, 170, 900, 50, 50);
+            fireFullScreenWaves(44, 28);
         }
     }
 
@@ -319,7 +336,7 @@
             }
             saveBag(bag);
             renderBagUI();
-            showToast(`added "${item.name}" to your vybe bag`);
+            showToast(`added "${item.name}" to your vybe bag`, true);
         },
         updateQty(id, delta) {
             const bag = loadBag();
@@ -410,7 +427,7 @@
 
                                 <div class="qr-panel">
                                     <p><strong>scan to pay with any upi app</strong></p>
-                                    <img src="${BASE}images/qr-upi.jpg" alt="Shubham Sharma UPI QR code for checkout">
+                                    <img src="${BASE}images/qr-upi.webp" alt="Shubham Sharma UPI QR code for checkout" decoding="async">
                                     <p>Shubham Sharma · GPay / PhonePe / Paytm</p>
                                 </div>
 
@@ -515,7 +532,7 @@
             });
         }
 
-        /* Osho Quotation Modal triggered on 7th Spacebar love tap */
+        /* Osho Quotation Modal triggered on 7th Spacebar love tap (clean single-line, zero timer) */
         if (!document.querySelector("#osho-quote-modal")) {
             const oshoModal = document.createElement("div");
             oshoModal.className = "pass-modal-backdrop is-osho";
@@ -526,10 +543,9 @@
             oshoModal.innerHTML = `
                 <div class="pass-modal-card">
                     <button class="bag-close" id="close-osho-x" type="button" aria-label="close quote" style="position:absolute; top:14px; right:14px;">×</button>
-                    <p class="section-label">vybe · 7× love mode</p>
-                    <h2 id="osho-modal-title" class="osho-quote-text">“life begins when fear ends.”</h2>
+                    <p class="section-label">vybe · note to self</p>
+                    <h2 id="osho-modal-title" class="osho-quote-text">“life begins, when fear ends.”</h2>
                     <p class="osho-author">— osho</p>
-                    <p class="osho-timer-note" id="osho-timer-note">30s love burst · 30s remaining ♥</p>
                     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
                         <button class="btn-primary" type="button" id="close-osho-modal">keep moving ♥</button>
                     </div>
@@ -643,7 +659,7 @@
                 }
                 return;
             }
-            /* Spacebar: taps 1-6 fire smooth canvas bursts; 7th tap triggers 30s continuous burst + Osho modal */
+            /* Spacebar: taps 1-6 fire smooth whole-screen bursts; 7th tap triggers 7s love burst + Osho modal */
             if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 const tag = document.activeElement ? document.activeElement.tagName : "";
                 if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag)) {
@@ -652,13 +668,25 @@
                     spaceTapCount += 1;
                     if (spaceTapCount >= 7) {
                         spaceTapCount = 0;
-                        startThirtySecondLoveMode();
+                        startSevenSecondLoveMode();
                     } else {
                         launchMultiWaveHearts(true);
                     }
                 }
             }
         });
+
+        /* Resume-style Right-Side Floating Navigation Dock on Scroll (>= 1101px) */
+        const siteHeader = document.querySelector(".site-header");
+        if (siteHeader) {
+            const syncSidebarNav = () => {
+                const docked = window.innerWidth >= 1101 && window.scrollY > 140;
+                siteHeader.classList.toggle("nav-sidebar", docked);
+            };
+            syncSidebarNav();
+            window.addEventListener("scroll", syncSidebarNav, { passive: true });
+            window.addEventListener("resize", syncSidebarNav, { passive: true });
+        }
 
         /* Mobile menu toggle */
         const menuToggle = document.querySelector("#menu-toggle");
