@@ -1,30 +1,26 @@
-# VYBE
+# VYBE — choose the look. as per moment.
 
-VYBE is an occasion-first fashion rental marketplace concept. It helps a customer choose a complete clothing and accessories kit for moments such as a dinner date, concert, party, long trip, wedding, or night out.
+An everyday fashion-rental marketplace concept and interactive web project by **Shubham Sharma** (Roll No. `26121224`, IIMB BBA DBE ’29).
 
-## Features
+> *"Fashion should move with you, not sit in your cupboard."*
 
-- Poster-inspired live HTML/CSS home experience
-- Occasion kits and custom kit builder
-- Persistent rental bag using browser storage
-- Delivery or pickup preference
-- Checkout-style rental request form
-- Supplied UPI QR presented as an optional ₹1 payment screen
-- Request confirmation with email delivery through FormSubmit and a visible mail-client fallback
-- Responsive design, keyboard navigation, reduced-motion support, semantic structure, and no build step
+## Live Site
+- **Live Website:** [https://shubx-13.github.io/VYBE/](https://shubx-13.github.io/VYBE/)
+- **Source Repository:** [https://github.com/Shubx-13/VYBE](https://github.com/Shubx-13/VYBE)
 
-## Technology
+## What's Inside
+- **00 · Interactive Poster Homepage (`index.html`):** Rebuilt directly from the VYBE Canva startup poster (`1024 × 1536`) with animated SVG S-curve ribbon shimmer, mouse parallax, hover-lifted occasion hotspots (`Dinner Date`, `Concert`, `Party`, `Long Trip`, `Night Out`), 3D flip-card philosophy quote, interactive 5-step `THE VYBE WAY` explorer, and a responsive mobile reflow.
+- **01 · Wardrobe & Occasion Kits (`wardrobe.html`):** 45 curated rental pieces across all 5 occasions — Women's featured looks and Men's options spanning Full Kits, Uppers, Lowers, Belts, and Accessories with search and multi-chip filters.
+- **Bag & UPI QR Checkout Drawer (`js/app.js`):** Live `localStorage` bag counter, automatic **VYBE Launch Pass** discount calculation, delivery form validation, UPI QR display, and animated order confirmation.
+- **02 · Story & Philosophy (`about.html`):** Problem / System / Belief narrative, `Discover → Rent → Wear → Return → Repeat` walkthrough, interactive flip card, and Canva/Google Drive provenance links.
+- **03 · Contact (`contact.html`):** Custom styling inquiry form with validation, spam honeypot, and `Formsubmit.co` / `mailto:` integration.
+- **Portfolio Signature Easter Egg:** Clicking `made w/ love, by shub <3` in the footer launches a 38-heart burst (`♥`) and scrolls smoothly back to the top.
 
-Plain HTML, CSS, and JavaScript. Built for GitHub Pages.
+## Stack & Tools
+- **Frontend:** Semantic HTML5, CSS3 (custom properties, responsive grid, `prefers-reduced-motion` support), Vanilla JavaScript (ES6)
+- **Typography:** Google Fonts (`Inter`, `Newsreader`, `Oswald`, `Caveat`)
+- **Design & Assets:** Canva, Google Drive
+- **Hosting:** GitHub Pages (`main` branch, root `/`)
 
-## Run locally
-
-Open `index.html` in a browser.
-
-## Deployment
-
-Push this folder to a public GitHub repository, then enable **Settings → Pages → Deploy from a branch → main → /(root)**.
-
-## One-time form activation
-
-The first completed rental request sends a FormSubmit activation email to the VYBE inbox. Open that email and activate the form once; later requests will then be delivered automatically. The confirmation screen also provides a mail-client fallback.
+---
+*made w/ love, by shub <3*

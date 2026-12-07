@@ -1,20 +1,284 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VYBE - complete occasion wardrobes, rented for the moment."><meta name="theme-color" content="#f7f1e8"><title>VYBE - choose the look</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' rx='15' height='64' fill='%23131216'/%3E%3Cpath d='M9 32C16 15 25 15 32 32s16 17 23 0C48 15 39 15 32 32S16 49 9 32Z' fill='none' stroke='%23f26a50' stroke-width='5'/%3E%3Cpath d='M32 32c7-17 16-17 23 0' fill='none' stroke='%23745add' stroke-width='5'/%3E%3C/svg%3E"><link rel="stylesheet" href="css/style.css"></head>
-<body><a class="skip" href="#shop">skip to the collection</a><div class="announcement"><span>VYBE / RENT THE LOOK. RETURN THE CLOSET SPACE.</span><span>∞</span><span>DELIVERY + PICKUP REQUESTS ACROSS INDIA</span></div>
-<header class="nav" id="top"><a class="logo" href="#top" aria-label="VYBE home"><b>VYBE</b><span>∞</span></a><nav aria-label="Primary navigation"><a href="#shop">shop looks</a><a href="#poster-story">the VYBE way</a><a href="#how">how it works</a></nav><div class="nav-actions"><button class="search-button" id="openSearch" aria-label="Search the collection">⌕</button><button class="bag" id="openBag">bag <i id="bagCount">0</i></button></div></header>
-<main>
-<section class="poster-hero" id="poster-story" aria-labelledby="hero-title"><div class="poster-copy"><p class="kicker">01 · this is the VYBE</p><h1 id="hero-title">choose<br>the look.</h1><p class="poster-accent">as per <em>moment.</em></p><p class="intro">Your occasion has a dress code. Your wardrobe does not need to own it forever.</p><div class="hero-buttons"><a class="solid-button" href="#shop">find my look <span>↘</span></a><button class="line-button" id="spinPoster">make it move <span>∞</span></button></div><p class="scribble">#slay, sustainably.</p></div>
-<div class="poster-world" aria-label="VYBE poster-inspired occasion map"><div class="poster-glow one"></div><div class="poster-glow two"></div><svg class="poster-ribbon" viewBox="0 0 900 1040" aria-hidden="true"><defs><linearGradient id="ribbon" x1="0" x2="1"><stop stop-color="#3e49c8"/><stop offset=".45" stop-color="#8d43c9"/><stop offset=".72" stop-color="#f04388"/><stop offset="1" stop-color="#f26941"/></linearGradient></defs><path d="M760 35C307 99 847 265 486 350S97 559 552 621s275 254-228 340" fill="none" stroke="#f7f1e8" stroke-width="92"/><path d="M760 35C307 99 847 265 486 350S97 559 552 621s275 254-228 340" fill="none" stroke="url(#ribbon)" stroke-width="71"/><path d="M760 35C307 99 847 265 486 350S97 559 552 621s275 254-228 340" fill="none" stroke="#f7f1e8" stroke-width="6" opacity=".9"/></svg>
-<article class="moment moment-date"><span>⌖</span><h2>dinner date?</h2><p>quiet confidence.<br>all eyes, naturally.</p><button data-filter="date">shop date looks →</button></article><article class="moment moment-concert"><span>⌖</span><h2>concert?</h2><p>all volume.<br>no outfit repeat.</p><button data-filter="concert">shop concert looks →</button></article><article class="moment moment-party"><span>⌖</span><h2>party?</h2><p>one night.<br>one killer look.</p><button data-filter="party">shop party looks →</button></article><article class="moment moment-trip"><span>⌖</span><h2>long trip?</h2><p>comfortable. cool.<br>always on the go.</p><button data-filter="trip">shop trip looks →</button></article><article class="moment moment-night"><span>⌖</span><h2>night out?</h2><p>sharp. statement.<br>unforgettable.</p><button data-filter="night">shop night looks →</button></article>
-<div class="poster-figures" aria-hidden="true"><img class="figure date-figure" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=82" alt=""><img class="figure concert-figure" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=82" alt=""><img class="figure party-figure" src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=82" alt=""><img class="figure trip-figure" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=82" alt=""></div></div></section>
-<section class="statement"><p>fashion should <strong>move</strong> with you,<br>not sit in your cupboard.</p><span>VYBE lets the next version of you show up.</span></section>
-<section class="shop" id="shop" aria-labelledby="shop-title"><div class="section-intro"><div><p class="kicker">02 · build your wardrobe</p><h2 id="shop-title">more options.<br><em>less overthinking.</em></h2></div><p>Choose the plan. Pick a look. Add the full fit to your bag. Each card is a demo collection preview until VYBE launches its live inventory.</p></div><div class="filter-bar"><div class="filter-scroll" role="group" aria-label="Filter by occasion"><button class="filter active" data-occasion="all">all looks <small>50</small></button><button class="filter" data-occasion="date">date</button><button class="filter" data-occasion="concert">concert</button><button class="filter" data-occasion="party">party</button><button class="filter" data-occasion="trip">trip</button><button class="filter" data-occasion="night">night out</button></div><div class="gender-switch" role="group" aria-label="Filter by style track"><button class="gender active" data-gender="all">all</button><button class="gender" data-gender="women">women</button><button class="gender" data-gender="men">men</button></div></div><div class="catalogue-meta"><span id="resultCount">50 looks for every plan</span><button id="shuffleLooks" class="shuffle">↻ shuffle the VYBE</button></div><div class="product-grid" id="productGrid" aria-live="polite"></div><button class="show-more" id="showMore">show more looks <span>↓</span></button></section>
-<section class="style-finder" id="finder"><div class="finder-copy"><p class="kicker">03 · no idea is also an idea</p><h2>tell us the plan.<br><em>we'll build the fit.</em></h2><p>Start with a moment, then tell us the size and energy. A custom look request appears in your bag.</p></div><form id="builder"><label>the occasion<select name="occasion" required><option value="">choose one</option><option>date</option><option>concert</option><option>party</option><option>wedding</option><option>trip</option><option>night out</option></select></label><label>the size<select name="size" required><option value="">choose one</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>not sure yet</option></select></label><label>the energy<select name="energy" required><option value="">choose one</option><option>minimal + sharp</option><option>soft + romantic</option><option>loud + playful</option><option>comfort first</option></select></label><button class="light-button" type="submit">build my VYBE →</button></form></section>
-<section class="journey" id="how"><div class="journey-title"><p class="kicker">04 · the VYBE way</p><h2>the cycle is<br><em>the point.</em></h2></div><ol><li><i>⌕</i><b>discover</b><span>find looks you love.</span></li><li><i>⌁</i><b>rent</b><span>for the moment you need it.</span></li><li><i>✦</i><b>wear</b><span>own the memory.</span></li><li><i>□</i><b>return</b><span>easy, no cupboard guilt.</span></li><li><i>∞</i><b>repeat</b><span>new moment. new you.</span></li></ol></section>
-<section class="poster-note"><div class="mini-poster"><img src="images/vybe-poster-web.jpg" alt="Original VYBE poster"></div><div><p class="kicker">05 · made for the moment</p><h2>your wardrobe<br>can be <em>everywhere.</em></h2><p>VYBE is a system for people who want the right look for the right plan, without buying a new identity every time.</p><button class="love-button" id="loveButton">made w/ love, by shub &lt;3</button></div></section></main>
-<footer><a class="logo" href="#top"><b>VYBE</b><span>∞</span></a><button id="footerLove">made w/ love, by shub &lt;3</button><a href="#top">back to top ↑</a></footer>
-<dialog id="bagDialog" class="drawer"><div class="drawer-head"><div><p class="kicker">your VYBE bag</p><h2>looks,<br><em>lined up.</em></h2></div><button class="close" aria-label="Close bag">×</button></div><div id="emptyBag" class="empty"><p>your bag is waiting for a moment.</p><button class="link close">explore looks →</button></div><div id="bagContent" hidden><div id="bagItems"></div><div class="delivery"><span>how should it meet you?</span><div><button class="delivery-choice active" data-delivery="delivery">delivery</button><button class="delivery-choice" data-delivery="pickup">pickup</button></div></div><button id="checkout" class="solid-button wide">continue request →</button></div></dialog>
-<dialog id="quickView" class="quick-view"><button class="close" aria-label="Close product">×</button><div id="quickViewBody"></div></dialog><dialog id="checkoutDialog" class="checkout"><button class="close" aria-label="Close checkout">×</button><div><p class="kicker">one last thing</p><h2>where should<br><em>the look go?</em></h2><form id="requestForm"><label>name<input name="name" required placeholder="your name"></label><label>email<input name="email" type="email" required placeholder="you@example.com"></label><label>city<input name="city" required placeholder="your city"></label><label>anything else?<textarea name="note" placeholder="date, sizing notes, style requests"></textarea></label><button class="solid-button wide">continue to ₹1 screen →</button></form></div><aside><p class="kicker">your request</p><div id="orderSummary"></div><small>Availability and final rental details are confirmed after your request.</small></aside></dialog>
-<dialog id="paymentDialog" class="payment"><button class="close" aria-label="Close payment">×</button><div><p class="kicker">your call</p><h2>one rupee.<br><em>only if you want.</em></h2><p>Scan the supplied UPI code for the optional ₹1 prototype payment, or continue without payment.</p><button id="paid" class="solid-button">i paid ₹1 →</button><button id="skipPayment" class="link">continue without payment →</button></div><div class="qr"><p>VYBE / ₹1 access pass</p><img src="images/vybe-upi-qr-source.jpg" alt="UPI QR code supplied by VYBE"><small>scan to pay with any UPI app</small></div></dialog>
-<dialog id="successDialog" class="success"><button class="close" aria-label="Close confirmation">×</button><div class="infinity-mark">∞</div><p class="kicker">request confirmed</p><h2>your next look<br>is in motion.</h2><p id="successMessage">We have your request. We'll take it from here.</p><p id="requestId" class="request-id"></p><a id="emailBackup" class="link" href="#">send by email instead ↗</a><button class="solid-button close">explore more →</button></dialog>
-<dialog id="searchDialog" class="search-dialog"><button class="close" aria-label="Close search">×</button><p class="kicker">search the VYBE</p><label>what are you looking for?<input id="searchInput" placeholder="try: blazer, party, date..."></label><div id="searchResults"></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div><div id="heartLayer" aria-hidden="true"></div><script src="js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYBE · choose the look. as per moment.</title>
+    <meta name="description" content="VYBE is an everyday fashion-rental marketplace. Fashion should move with you, not sit in your cupboard. Discover, rent, wear, return, repeat.">
+    <meta property="og:title" content="VYBE — choose the look. as per moment.">
+    <meta property="og:description" content="Rent curated clothes and accessories for dinner dates, concerts, parties, trips, and nights out.">
+    <meta property="og:image" content="images/poster-preview.jpg">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/poster.css">
+    <script src="js/catalog-data.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/poster.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand-link" href="index.html" aria-label="VYBE home">
+            <img class="brand-logo" src="images/vybe-logo.png" alt="VYBE logo">
+            <span>
+                <span class="brand-text">vybe</span>
+                <span class="brand-sub">· keep your style moving</span>
+            </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+            <a href="index.html" class="is-active">00 · poster</a>
+            <a href="wardrobe.html">01 · wardrobe</a>
+            <a href="about.html">02 · story</a>
+            <a href="contact.html">03 · contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="bag-trigger" type="button" data-open-bag aria-label="open your vybe bag">
+                <span>bag</span>
+                <span class="bag-count" data-bag-count>0</span>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="toggle navigation menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="poster-shell" aria-label="Interactive VYBE poster">
+            <h1 class="sr-only">VYBE — Choose the look. As per moment.</h1>
+
+            <!-- Desktop / Tablet: 100% faithful live-layered interactive poster -->
+            <div class="poster-frame">
+                <div class="poster-stage" id="poster-stage">
+                    <img class="poster-base-img" src="images/poster/poster-clean-base.jpg" alt="VYBE poster featuring Dinner Date, Concert, Party, Long Trip, and Night Out fashion rental looks">
+
+                    <!-- Animated S-curve ribbon shimmer overlay -->
+                    <svg class="poster-ribbon-svg" viewBox="0 0 1024 1536" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="vybeRibbonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f4592f"/>
+                                <stop offset="35%" stop-color="#f14a7d"/>
+                                <stop offset="70%" stop-color="#6d20c6"/>
+                                <stop offset="100%" stop-color="#2c38c6"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="ribbon-glow-path" d="M 902,192 C 835,280 510,330 475,455 C 445,565 765,610 812,735 C 845,830 510,855 435,935 C 365,1010 515,1145 730,1152 C 860,1156 912,1080 875,975"/>
+                    </svg>
+
+                    <!-- Top-left VyBE brand block hotspot -->
+                    <a class="poster-brand-hotspot" href="about.html" aria-label="VyBE brand story and philosophy"></a>
+
+                    <!-- Left Hero Headline & #Slay! parallax layer -->
+                    <div class="poster-headline-zone" aria-hidden="true">
+                        <span class="poster-slay-spark">45+ curated looks · click any moment →</span>
+                    </div>
+
+                    <!-- 5 Interactive Occasion Hotspots -->
+                    <a class="occasion-hotspot occ-dinner" href="wardrobe.html?occasion=dinner-date" aria-label="Dinner Date — explore Dinner Date wardrobe kits">
+                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                        <span class="occasion-chip-float">dinner date kits →</span>
+                    </a>
+
+                    <a class="occasion-hotspot occ-concert" href="wardrobe.html?occasion=concert" aria-label="Concert — explore Concert wardrobe kits">
+                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                        <span class="occasion-chip-float">concert kits →</span>
+                    </a>
+
+                    <a class="occasion-hotspot occ-party" href="wardrobe.html?occasion=party" aria-label="Party — explore Party wardrobe kits">
+                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                        <span class="occasion-chip-float">party kits →</span>
+                    </a>
+
+                    <a class="occasion-hotspot occ-trip" href="wardrobe.html?occasion=long-trip" aria-label="Long Trip — explore Long Trip wardrobe kits">
+                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                        <span class="occasion-chip-float">long trip kits →</span>
+                    </a>
+
+                    <a class="occasion-hotspot occ-night" href="wardrobe.html?occasion=night-out" aria-label="Night Out — explore Night Out wardrobe kits">
+                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                        <span class="occasion-chip-float">night out kits →</span>
+                    </a>
+
+                    <!-- Bottom-left Flip Manifesto -->
+                    <button class="poster-flip-zone" id="poster-flip-quote" type="button" aria-pressed="false" aria-label="Flip poster manifesto quote to read VYBE philosophy">
+                        <span class="poster-flip-inner">
+                            <span class="poster-flip-front">
+                                <span class="flip-hint-pill">tap to flip ↻</span>
+                            </span>
+                            <span class="poster-flip-back">
+                                <strong>think. create. innovate.</strong>
+                                <p>people buy outfits for one occasion, wear them once, and let them sit in cupboards.</p>
+                                <p style="color:#ff9770;">vybe keeps your style moving → tap again</p>
+                            </span>
+                        </span>
+                    </button>
+
+                    <!-- Bottom-right THE VYBE WAY 5 interactive step rings -->
+                    <div class="vybe-way-hotspots" role="group" aria-label="The VYBE Way 5 steps">
+                        <button class="way-step-btn" type="button" data-step="discover" aria-label="Step 1: Discover"></button>
+                        <button class="way-step-btn" type="button" data-step="rent" aria-label="Step 2: Rent"></button>
+                        <button class="way-step-btn" type="button" data-step="wear" aria-label="Step 3: Wear"></button>
+                        <button class="way-step-btn" type="button" data-step="return" aria-label="Step 4: Return"></button>
+                        <button class="way-step-btn" type="button" data-step="repeat" aria-label="Step 5: Repeat"></button>
+                    </div>
+                    <div class="way-live-caption" id="way-live-caption" aria-live="polite">hover or tap any step above ↑</div>
+
+                    <!-- Clean replacement CTA where App Store / Google Play badges were removed -->
+                    <div class="poster-wardrobe-cta">
+                        <a class="poster-cta-main" href="wardrobe.html">explore wardrobe →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Reflow: Preserves poster aesthetics & readable 360px flow -->
+            <div class="poster-mobile-flow">
+                <div class="mobile-poster-top">
+                    <img src="images/vybe-logo.png" alt="VYBE logo">
+                    <span style="font-size:12px; color:#d0cac2;">as per moment</span>
+                </div>
+
+                <div class="mobile-poster-headline">
+                    <p class="m-kicker">CHOOSE</p>
+                    <p class="m-big">THE LOOK.</p>
+                    <p class="m-moment"><span style="color:#f4592f;">AS PER</span> <span style="color:#6d20c6;">MOMENT.</span></p>
+                    <p class="m-slay">#Slay!</p>
+                </div>
+
+                <div class="mobile-occasion-rail">
+                    <a class="mobile-occ-card" href="wardrobe.html?occasion=dinner-date" style="--occ-color:#f14a7d;">
+                        <img src="images/poster/scene-dinner-date.jpg" alt="Dinner Date outfit look">
+                        <div>
+                            <h3>DINNER DATE ?</h3>
+                            <p>We have your back for your Premium drip !</p>
+                            <span>open dinner kits →</span>
+                        </div>
+                    </a>
+
+                    <a class="mobile-occ-card" href="wardrobe.html?occasion=concert" style="--occ-color:#2c38c6;">
+                        <img src="images/poster/scene-concert.jpg" alt="Concert outfit look">
+                        <div>
+                            <h3>CONCERT ?</h3>
+                            <p>Just have the perfect attire!</p>
+                            <span>open concert kits →</span>
+                        </div>
+                    </a>
+
+                    <a class="mobile-occ-card" href="wardrobe.html?occasion=party" style="--occ-color:#f4592f;">
+                        <img src="images/poster/scene-party.jpg" alt="Party outfit look">
+                        <div>
+                            <h3>PARTY ?</h3>
+                            <p>One night. One killer look</p>
+                            <span>open party kits →</span>
+                        </div>
+                    </a>
+
+                    <a class="mobile-occ-card" href="wardrobe.html?occasion=long-trip" style="--occ-color:#2c38c6;">
+                        <img src="images/poster/scene-long-trip.jpg" alt="Long Trip outfit look">
+                        <div>
+                            <h3>LONG TRIP?</h3>
+                            <p>Comfortable. Cool. Always on the go.</p>
+                            <span>open trip kits →</span>
+                        </div>
+                    </a>
+
+                    <a class="mobile-occ-card" href="wardrobe.html?occasion=night-out" style="--occ-color:#f14a7d;">
+                        <img src="images/poster/scene-night-out.jpg" alt="Night Out outfit look">
+                        <div>
+                            <h3>NIGHT OUT?</h3>
+                            <p>Sharp. Statement. Unforgettable.</p>
+                            <span>open night kits →</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="mobile-poster-bottom">
+                    <div class="mobile-quote-box">
+                        FASHION SHOULD <span style="color:#2c38c6;">MOVE</span> WITH YOU, NOT SIT IN YOUR CUPBOARD.
+                    </div>
+                    <div class="mobile-way-pills">
+                        <span>1 · discover</span>
+                        <span>2 · rent</span>
+                        <span>3 · wear</span>
+                        <span>4 · return</span>
+                        <span>5 · repeat ∞</span>
+                    </div>
+                    <a class="btn-primary" href="wardrobe.html">explore full wardrobe →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Occasion Launch Grid below Poster -->
+        <section class="page-section reveal-unit">
+            <p class="section-label">01 · pick your moment</p>
+            <h2 class="section-heading">five occasions, women's &amp; men's kits ready to rent.</h2>
+            <p class="lead-copy">
+                explore curated full kits, uppers, lowers, belts, and accessories across every moment — built for effortless styling without buying once-worn clothes.
+            </p>
+
+            <div class="moment-grid">
+                <a class="moment-card" href="wardrobe.html?occasion=dinner-date" style="--moment-color:#f14a7d;">
+                    <div class="moment-card-media">
+                        <img src="images/poster/scene-dinner-date.jpg" alt="Dinner Date curated look" loading="lazy">
+                    </div>
+                    <div class="moment-card-body">
+                        <span class="moment-pill">dinner date ?</span>
+                        <h3>candlelight &amp; satin</h3>
+                        <p>9 women's &amp; men's pieces</p>
+                    </div>
+                </a>
+
+                <a class="moment-card" href="wardrobe.html?occasion=concert" style="--moment-color:#2c38c6;">
+                    <div class="moment-card-media">
+                        <img src="images/poster/scene-concert.jpg" alt="Concert curated look" loading="lazy">
+                    </div>
+                    <div class="moment-card-body">
+                        <span class="moment-pill">concert ?</span>
+                        <h3>moto &amp; cargos</h3>
+                        <p>9 women's &amp; men's pieces</p>
+                    </div>
+                </a>
+
+                <a class="moment-card" href="wardrobe.html?occasion=party" style="--moment-color:#f4592f;">
+                    <div class="moment-card-media">
+                        <img src="images/poster/scene-party.jpg" alt="Party curated look" loading="lazy">
+                    </div>
+                    <div class="moment-card-body">
+                        <span class="moment-pill">party ?</span>
+                        <h3>sequins &amp; shimmer</h3>
+                        <p>9 women's &amp; men's pieces</p>
+                    </div>
+                </a>
+
+                <a class="moment-card" href="wardrobe.html?occasion=long-trip" style="--moment-color:#2c38c6;">
+                    <div class="moment-card-media">
+                        <img src="images/poster/scene-long-trip.jpg" alt="Long Trip curated look" loading="lazy">
+                    </div>
+                    <div class="moment-card-body">
+                        <span class="moment-pill">long trip?</span>
+                        <h3>linen &amp; utility</h3>
+                        <p>9 women's &amp; men's pieces</p>
+                    </div>
+                </a>
+
+                <a class="moment-card" href="wardrobe.html?occasion=night-out" style="--moment-color:#f14a7d;">
+                    <div class="moment-card-media">
+                        <img src="images/poster/scene-night-out.jpg" alt="Night Out curated look" loading="lazy">
+                    </div>
+                    <div class="moment-card-body">
+                        <span class="moment-pill">night out?</span>
+                        <h3>blazer &amp; skyline</h3>
+                        <p>9 women's &amp; men's pieces</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-meta">vybe · shubham sharma · roll 26121224</p>
+        <button class="footer-signature" id="love-easter-egg" type="button">made w/ love, by shub &lt;3</button>
+        <a class="back-to-top" href="#top" id="back-to-top">back to top ↑</a>
+    </footer>
+</body>
+</html>

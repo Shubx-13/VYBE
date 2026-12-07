@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wardrobe &amp; kits · VYBE</title>
+    <meta name="description" content="Explore VYBE occasion kits, uppers, lowers, belts, and accessories for women and men. Rent by the day, check out via UPI QR.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/catalog-data.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/wardrobe.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand-link" href="index.html" aria-label="VYBE home">
+            <img class="brand-logo" src="images/vybe-logo.png" alt="VYBE logo">
+            <span>
+                <span class="brand-text">vybe</span>
+                <span class="brand-sub">· keep your style moving</span>
+            </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+            <a href="index.html">00 · poster</a>
+            <a href="wardrobe.html" class="is-active">01 · wardrobe</a>
+            <a href="about.html">02 · story</a>
+            <a href="contact.html">03 · contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="bag-trigger" type="button" data-open-bag aria-label="open your vybe bag">
+                <span>bag</span>
+                <span class="bag-count" data-bag-count>0</span>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="toggle navigation menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-section no-border">
+            <p class="section-label">01 · wardrobe &amp; occasion kits</p>
+            <h1 class="page-title">choose your moment, build your bag.</h1>
+            <p class="lead-copy">
+                curated rental wardrobes across five moments — featured women's kits paired with men's tailoring, uppers, lowers, belts, and accessories.
+            </p>
+
+            <div class="wardrobe-toolbar" aria-label="Wardrobe filters">
+                <div class="toolbar-row">
+                    <div class="filter-group" role="group" aria-label="Filter by occasion">
+                        <span class="filter-label">moment:</span>
+                        <button class="chip chip-occasion is-active" type="button" data-occasion="all">all</button>
+                        <button class="chip chip-occasion" type="button" data-occasion="dinner-date">dinner date</button>
+                        <button class="chip chip-occasion" type="button" data-occasion="concert">concert</button>
+                        <button class="chip chip-occasion" type="button" data-occasion="party">party</button>
+                        <button class="chip chip-occasion" type="button" data-occasion="long-trip">long trip</button>
+                        <button class="chip chip-occasion" type="button" data-occasion="night-out">night out</button>
+                    </div>
+
+                    <div class="search-box">
+                        <label class="sr-only" for="wardrobe-search">search wardrobe</label>
+                        <input id="wardrobe-search" type="search" placeholder="search satin, jacket, cargo, belt...">
+                    </div>
+                </div>
+
+                <div class="toolbar-row">
+                    <div class="filter-group" role="group" aria-label="Filter by gender">
+                        <span class="filter-label">wardrobe:</span>
+                        <button class="chip is-active" type="button" data-gender="all">all</button>
+                        <button class="chip" type="button" data-gender="women">women (featured)</button>
+                        <button class="chip" type="button" data-gender="men">men</button>
+                    </div>
+
+                    <div class="filter-group" role="group" aria-label="Filter by garment category">
+                        <span class="filter-label">piece:</span>
+                        <button class="chip is-active" type="button" data-category="all">all pieces</button>
+                        <button class="chip" type="button" data-category="full-kits">full kits</button>
+                        <button class="chip" type="button" data-category="uppers">uppers</button>
+                        <button class="chip" type="button" data-category="lowers">lowers</button>
+                        <button class="chip" type="button" data-category="belts">belts</button>
+                        <button class="chip" type="button" data-category="accessories">accessories</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-meta">
+                <span id="occasion-tagline">all 5 moments · women's featured looks + men's collection</span>
+                <span id="results-count">showing 45 pieces</span>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-meta">vybe · shubham sharma · roll 26121224</p>
+        <button class="footer-signature" id="love-easter-egg" type="button">made w/ love, by shub &lt;3</button>
+        <a class="back-to-top" href="#top" id="back-to-top">back to top ↑</a>
+    </footer>
+</body>
+</html>

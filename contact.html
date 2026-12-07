@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact &amp; styling inquiry · VYBE</title>
+    <meta name="description" content="Contact VYBE for custom occasion styling requests, sizing questions, or feedback.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/catalog-data.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/contact.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand-link" href="index.html" aria-label="VYBE home">
+            <img class="brand-logo" src="images/vybe-logo.png" alt="VYBE logo">
+            <span>
+                <span class="brand-text">vybe</span>
+                <span class="brand-sub">· keep your style moving</span>
+            </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+            <a href="index.html">00 · poster</a>
+            <a href="wardrobe.html">01 · wardrobe</a>
+            <a href="about.html">02 · story</a>
+            <a href="contact.html" class="is-active">03 · contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="bag-trigger" type="button" data-open-bag aria-label="open your vybe bag">
+                <span>bag</span>
+                <span class="bag-count" data-bag-count>0</span>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="toggle navigation menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-section no-border">
+            <p class="section-label">03 · contact</p>
+            <h1 class="page-title">want a custom moment look?</h1>
+            <p class="lead-copy">
+                ask about sizing, custom occasion bundles, or share feedback on the vybe concept directly with shubham.
+            </p>
+
+            <div class="contact-layout">
+                <div class="card-panel">
+                    <form class="form-grid" id="contact-form" novalidate>
+                        <!-- Spam honeypot -->
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">
+
+                        <div class="field">
+                            <label for="c-name">your name</label>
+                            <input id="c-name" name="name" type="text" placeholder="e.g. aanya verma" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="c-email">your email</label>
+                            <input id="c-email" name="email" type="email" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="c-occasion">occasion</label>
+                            <select id="c-occasion" name="occasion">
+                                <option value="dinner-date">dinner date ?</option>
+                                <option value="concert">concert ?</option>
+                                <option value="party">party ?</option>
+                                <option value="long-trip">long trip?</option>
+                                <option value="night-out">night out?</option>
+                                <option value="general">general inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="c-message">look notes or message</label>
+                            <textarea id="c-message" name="message" placeholder="tell us what you're dressing for, preferred sizes, or questions..." required></textarea>
+                        </div>
+
+                        <button class="btn-primary" id="contact-submit" type="submit">send inquiry →</button>
+                        <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <aside class="card-panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+                    <div>
+                        <p class="section-label">direct reach</p>
+                        <h2 style="font-size:28px; text-transform:lowercase; margin-bottom:12px;">shubham sharma</h2>
+                        <p style="color:#c8c4c4; font-size:15px;">
+                            founder &amp; owner of vybe · iimb bba dbe ’29 · roll no. 26121224.
+                        </p>
+                    </div>
+
+                    <div style="display:grid; gap:10px;">
+                        <a class="btn-primary" href="mailto:Shubhamsharma.x13@gmail.com?subject=VYBE%20Inquiry">email Shubhamsharma.x13@gmail.com ↗</a>
+                        <a class="btn-ghost" href="wardrobe.html">browse 45+ wardrobe pieces →</a>
+                        <a class="btn-ghost" href="about.html">read the vybe story →</a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-meta">vybe · shubham sharma · roll 26121224</p>
+        <button class="footer-signature" id="love-easter-egg" type="button">made w/ love, by shub &lt;3</button>
+        <a class="back-to-top" href="#top" id="back-to-top">back to top ↑</a>
+    </footer>
+</body>
+</html>

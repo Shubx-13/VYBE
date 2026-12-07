@@ -1,0 +1,533 @@
+/* VYBE Interactive Poster Stage — 100% faithful composition + layered motion */
+.poster-shell {
+    padding: 28px 0 42px;
+}
+
+.poster-frame {
+    position: relative;
+    width: min(900px, 100%);
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+    background: var(--cream);
+}
+
+.poster-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1024 / 1536;
+    background: var(--cream);
+    overflow: hidden;
+    user-select: none;
+}
+
+.poster-base-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 0.25s ease-out;
+}
+
+/* Flowing S-curve animated shimmer overlay */
+.poster-ribbon-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ribbon-glow-path {
+    fill: none;
+    stroke: url(#vybeRibbonGlow);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 240 1600;
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+    filter: blur(2px);
+    animation: ribbonFlow 5.5s linear infinite;
+}
+
+@keyframes ribbonFlow {
+    from { stroke-dashoffset: 1840; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* Individual interactive layer hotspots aligned to 1024x1536 Canva coords */
+.poster-brand-hotspot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 47%;
+    height: 13.8%;
+    z-index: 6;
+    border-bottom-right-radius: 44% 80%;
+    transition: box-shadow 0.28s ease;
+}
+
+.poster-brand-hotspot:hover {
+    box-shadow: inset 0 0 40px rgba(241, 74, 125, 0.3);
+}
+
+/* Headline parallax layer */
+.poster-headline-zone {
+    position: absolute;
+    left: 2.5%;
+    top: 14.4%;
+    width: 44%;
+    height: 22.5%;
+    z-index: 6;
+    border-radius: 14px;
+    transition: transform 0.22s ease-out;
+    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px));
+}
+
+.poster-slay-spark {
+    position: absolute;
+    left: 14%;
+    bottom: 6%;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(241, 74, 125, 0.14);
+    border: 1px solid rgba(241, 74, 125, 0.45);
+    color: #c22258;
+    font-size: clamp(10px, 1.05vw, 12px);
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    pointer-events: none;
+}
+
+.poster-headline-zone:hover .poster-slay-spark {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 5 Occasion Cutout Hotspots (each lifts & glows independently on hover) */
+.occasion-hotspot {
+    position: absolute;
+    z-index: 7;
+    display: block;
+    text-decoration: none;
+    border-radius: 22px;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+}
+
+.occasion-hotspot::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    border-radius: 24px;
+    border: 2px solid transparent;
+    background: transparent;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.occasion-hotspot:hover,
+.occasion-hotspot:focus-visible {
+    transform: translateY(-7px) scale(1.03);
+    z-index: 12;
+}
+
+.occasion-hotspot:hover::before,
+.occasion-hotspot:focus-visible::before {
+    border-color: var(--occ-color, var(--coral));
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.22),
+        0 0 28px color-mix(in srgb, var(--occ-color, var(--coral)), transparent 55%);
+    background: color-mix(in srgb, var(--occ-color, var(--coral)), transparent 93%);
+}
+
+.occasion-chip-float {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translate(-50%, 8px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #070707;
+    color: #ffffff;
+    border: 1px solid var(--occ-color, var(--accent));
+    font-size: clamp(11px, 1.15vw, 13px);
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    pointer-events: none;
+}
+
+.occasion-hotspot:hover .occasion-chip-float,
+.occasion-hotspot:focus-visible .occasion-chip-float {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Pin pulse dot on each occasion */
+.occasion-pin-pulse {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--occ-color, var(--coral)), transparent 70%);
+    animation: pinPulse 2.2s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pinPulse {
+    0% { transform: scale(0.8); opacity: 0.9; }
+    100% { transform: scale(2.3); opacity: 0; }
+}
+
+/* Exact coordinate boxes matching DAHTFhtfzDY (1024 x 1536) */
+.occ-dinner { left: 40.5%; top: 1%; width: 47.5%; height: 25.5%; --occ-color: #f14a7d; }
+.occ-dinner .occasion-pin-pulse { left: 4%; top: 28%; }
+
+.occ-concert { left: 50%; top: 18%; width: 48%; height: 36.5%; --occ-color: #2c38c6; }
+.occ-concert .occasion-pin-pulse { right: 14%; top: 38%; }
+
+.occ-party { left: 9.5%; top: 34.5%; width: 52.5%; height: 22.5%; --occ-color: #f4592f; }
+.occ-party .occasion-pin-pulse { left: 2%; top: 23%; }
+
+.occ-trip { left: 3%; top: 52%; width: 40%; height: 28%; --occ-color: #2c38c6; }
+.occ-trip .occasion-pin-pulse { left: 2%; top: 35%; }
+
+.occ-night { left: 50%; top: 51%; width: 49%; height: 25.5%; --occ-color: #f14a7d; }
+.occ-night .occasion-pin-pulse { right: 18%; top: 68%; }
+
+/* Bottom-left Flip Manifesto over "FASHION SHOULD MOVE WITH YOU..." */
+.poster-flip-zone {
+    position: absolute;
+    left: 1.4%;
+    top: 81.4%;
+    width: 35.8%;
+    height: 17.5%;
+    z-index: 9;
+    perspective: 900px;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.poster-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-flip-zone.is-flipped .poster-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.poster-flip-front,
+.poster-flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+}
+
+.poster-flip-front {
+    border: 2px dashed transparent;
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.poster-flip-zone:hover .poster-flip-front {
+    border-color: rgba(44, 56, 198, 0.45);
+    background: rgba(44, 56, 198, 0.04);
+}
+
+.flip-hint-pill {
+    position: absolute;
+    right: 6px;
+    bottom: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #070707;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.poster-flip-zone:hover .flip-hint-pill {
+    opacity: 1;
+}
+
+.poster-flip-back {
+    transform: rotateY(180deg);
+    background: #0e0e12;
+    color: #f6f0e6;
+    border: 2px solid var(--accent);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.poster-flip-back strong {
+    color: var(--accent);
+    font-size: clamp(11px, 1.25vw, 14px);
+    text-transform: lowercase;
+}
+
+.poster-flip-back p {
+    margin: 4px 0;
+    font-size: clamp(10px, 1.05vw, 12px);
+    line-height: 1.38;
+    color: #e6e0d6;
+}
+
+/* Bottom-right THE VYBE WAY interactive 5 circles */
+.vybe-way-hotspots {
+    position: absolute;
+    left: 46%;
+    top: 80.2%;
+    width: 53%;
+    height: 11%;
+    z-index: 8;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5%;
+    align-items: center;
+}
+
+.way-step-btn {
+    height: 100%;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.way-step-btn:hover,
+.way-step-btn.is-active {
+    background: rgba(244, 89, 47, 0.08);
+    border-color: rgba(244, 89, 47, 0.65);
+    transform: translateY(-3px);
+}
+
+.way-live-caption {
+    position: absolute;
+    left: 46.5%;
+    top: 90.2%;
+    width: 52%;
+    z-index: 8;
+    text-align: center;
+    font-size: clamp(10px, 1.1vw, 12px);
+    font-weight: 600;
+    color: #2d2620;
+    min-height: 18px;
+}
+
+/* Replacement CTA where App Store / Google Play badges were removed */
+.poster-wardrobe-cta {
+    position: absolute;
+    left: 55.8%;
+    top: 92.6%;
+    width: 40%;
+    height: 5.2%;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.poster-cta-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #070707;
+    color: var(--cream);
+    border: 2px solid #070707;
+    font-family: "Oswald", "Inter", sans-serif;
+    font-size: clamp(13px, 1.65vw, 19px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.poster-cta-main:hover {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: #ffffff;
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Mobile Poster Card Flow (replaces tiny coordinates <= 760px cleanly) */
+.poster-mobile-flow {
+    display: none;
+    background: var(--cream);
+    color: #111111;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.mobile-poster-top {
+    background: #000000;
+    color: #ffffff;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom-right-radius: 42px;
+}
+
+.mobile-poster-top img {
+    height: 44px;
+    width: auto;
+}
+
+.mobile-poster-headline {
+    padding: 20px 20px 10px;
+}
+
+.mobile-poster-headline .m-kicker {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.mobile-poster-headline .m-big {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 0.96;
+}
+
+.mobile-poster-headline .m-moment {
+    margin: 4px 0 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.mobile-poster-headline .m-slay {
+    margin: 2px 0 0;
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--pink);
+}
+
+.mobile-occasion-rail {
+    position: relative;
+    padding: 12px 18px 18px 26px;
+    display: grid;
+    gap: 14px;
+}
+
+.mobile-occasion-rail::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 22px;
+    bottom: 22px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--vybe-gradient);
+}
+
+.mobile-occ-card {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    background: #fffaf2;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    text-decoration: none;
+    color: #111111;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-occ-card img {
+    width: 92px;
+    height: 104px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 10px;
+}
+
+.mobile-occ-card h3 {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 20px;
+    color: var(--occ-color, #111);
+}
+
+.mobile-occ-card p {
+    margin: 4px 0 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #36322d;
+}
+
+.mobile-occ-card span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #070707;
+}
+
+.mobile-poster-bottom {
+    padding: 16px 20px 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: grid;
+    gap: 14px;
+}
+
+.mobile-quote-box {
+    font-family: "Oswald", sans-serif;
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.mobile-way-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mobile-way-pills span {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    .poster-frame { display: none; }
+    .poster-mobile-flow { display: block; }
+}
