@@ -1,4 +1,4 @@
-/* VYBE Wardrobe Explorer — Occasion, Gender & Category Filters */
+/* VYBE Wardrobe Explorer — 100% Women's Occasion & Category Filters */
 document.addEventListener("DOMContentLoaded", () => {
     const gridEl = document.querySelector("#catalog-grid");
     if (!gridEl || !window.VYBE_CATALOG) return;
@@ -9,13 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const state = {
         occasion: validOccasions.has(params.get("occasion")) ? params.get("occasion") : "all",
-        gender: params.get("gender") === "men" ? "men" : (params.get("gender") === "women" ? "women" : "all"),
         category: "all",
         query: ""
     };
 
     const occBtns = document.querySelectorAll("[data-occasion]");
-    const genderBtns = document.querySelectorAll("[data-gender]");
     const catBtns = document.querySelectorAll("[data-category]");
     const searchInput = document.querySelector("#wardrobe-search");
     const countLabel = document.querySelector("#results-count");
@@ -31,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function syncActiveChips() {
         occBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.occasion === state.occasion));
-        genderBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.gender === state.gender));
         catBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.category === state.category));
     }
 
@@ -39,14 +36,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const q = state.query.trim().toLowerCase();
         const filtered = window.VYBE_CATALOG.filter((item) => {
             if (state.occasion !== "all" && item.occasion !== state.occasion) return false;
-            if (state.gender !== "all" && item.gender !== state.gender) return false;
             if (state.category !== "all" && item.category !== state.category) return false;
             if (q && !(item.name + " " + item.desc + " " + item.category).toLowerCase().includes(q)) return false;
             return true;
         });
 
         filtered.sort((a, b) => {
-            if (a.gender !== b.gender) return a.gender === "women" ? -1 : 1;
+            if (a.isCutout && !b.isCutout) return -1;
+            if (!a.isCutout && b.isCutout) return 1;
             if (a.category === "full-kits" && b.category !== "full-kits") return -1;
             if (b.category === "full-kits" && a.category !== "full-kits") return 1;
             return 0;
@@ -56,22 +53,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (occasionNote) {
             occasionNote.textContent = occMeta
                 ? `${occMeta.label} — ${occMeta.tagline}`
-                : "all 5 moments · women's featured looks + men's collection";
+                : "all 5 moments · curated women's wardrobe";
         }
         if (countLabel) {
-            countLabel.textContent = `showing ${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"}`;
+            countLabel.textContent = `showing ${filtered.length} ${filtered.length === 1 ? "look" : "looks"}`;
         }
 
         if (filtered.length === 0) {
             gridEl.innerHTML = `<div class="card-panel" style="grid-column: 1 / -1; text-align:center;">
-                <p>no items matched that filter combination.</p>
+                <p>no looks matched that filter combination.</p>
                 <button class="btn-ghost" type="button" id="reset-filters-btn">reset filters</button>
             </div>`;
             const resetBtn = document.querySelector("#reset-filters-btn");
             if (resetBtn) {
                 resetBtn.addEventListener("click", () => {
                     state.occasion = "all";
-                    state.gender = "all";
                     state.category = "all";
                     state.query = "";
                     if (searchInput) searchInput.value = "";
@@ -94,17 +90,19 @@ document.addEventListener("DOMContentLoaded", () => {
             if (item.image && item.isCutout) {
                 mediaHtml = `<div class="spotlight-stage"><img class="spotlight-cutout" src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async"></div>`;
             } else if (item.image) {
-                mediaHtml = `<img src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async">`;
+                mediaHtml = `<img class="product-photo" src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async">`;
             } else {
                 mediaHtml = `<div class="product-svg-stage">${window.renderGarmentSvg(item.art, accentColor)}</div>`;
             }
+
+            const catLabel = item.category === "uppers" ? "dresses & tops" : item.category.replace("-", " ");
 
             card.innerHTML = `
                 <div class="product-media">
                     ${mediaHtml}
                     <div class="product-badges">
-                        <span class="badge-tag ${item.gender === "women" ? "badge-gender-w" : "badge-gender-m"}">${item.gender}</span>
-                        <span class="badge-tag">${item.category.replace("-", " ")}</span>
+                        <span class="badge-tag badge-gender-w">women</span>
+                        <span class="badge-tag">${catLabel}</span>
                     </div>
                 </div>
                 <div class="product-body">
@@ -136,14 +134,6 @@ document.addEventListener("DOMContentLoaded", () => {
     occBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
             state.occasion = btn.dataset.occasion;
-            syncActiveChips();
-            renderGrid();
-        });
-    });
-
-    genderBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            state.gender = btn.dataset.gender;
             syncActiveChips();
             renderGrid();
         });

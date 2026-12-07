@@ -612,11 +612,12 @@
                 ? `<img src="${BASE}${item.image}" alt="${item.name}">`
                 : `<div class="product-svg-stage" style="padding:6px;">${window.renderGarmentSvg(item.art, item.accent)}</div>`;
 
+            const catLabel = item.category === "uppers" ? "dresses & tops" : item.category.replace("-", " ");
             row.innerHTML = `
                 <div class="bag-item-thumb">${thumb}</div>
                 <div class="bag-item-info">
                     <h4>${item.name}</h4>
-                    <p>${item.gender} · ${formatInr(item.price)}/day</p>
+                    <p>${catLabel} · ${formatInr(item.price)}/day</p>
                     <div class="bag-qty-row">
                         <button class="qty-btn" type="button" data-qty="-1" aria-label="decrease quantity">−</button>
                         <span>${entry.qty}</span>

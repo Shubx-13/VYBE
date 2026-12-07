@@ -9,12 +9,12 @@ An everyday fashion-rental marketplace concept and interactive web project by **
 - **Source Repository:** [https://github.com/Shubx-13/VYBE](https://github.com/Shubx-13/VYBE)
 
 ## What's Inside
-- **00 · Interactive Poster Homepage (`./`):** Rebuilt directly from the VYBE Canva startup poster (`1024 × 1536`) with animated SVG S-curve ribbon shimmer, mouse parallax, organic silhouette cutout hover glow (no square borders), 3D flip-card philosophy quote, interactive 5-step `THE VYBE WAY` explorer, isolated woman spotlight cards, and a responsive mobile reflow.
-- **01 · Wardrobe & Occasion Kits (`wardrobe/`):** 45 curated rental pieces across all 5 occasions — Women's featured looks and Men's options spanning Full Kits, Uppers, Lowers, Belts, and Accessories with search and multi-chip filters.
+- **01 · Interactive Poster Homepage (`./`):** Built around the VYBE Canva startup poster with animated SVG S-curve ribbon shimmer, mouse parallax, organic cutout hover aura glow, 3D flip-card philosophy quote, interactive 5-step `THE VYBE WAY` explorer, isolated woman spotlight cards, and responsive mobile reflow.
+- **02 · Wardrobe & Occasion Kits (`wardrobe/`):** 45 curated women's rental looks across all 5 occasions — Full Kits paired with Dresses & Tops, Lowers, Belts, and Accessories with editorial lookbook photography, live search, and chip filters.
 - **Bag & UPI QR Checkout Drawer (`js/app.js`):** Live `localStorage` bag counter, automatic **VYBE Launch Pass** discount calculation, delivery form validation, UPI QR display, and animated order confirmation.
-- **02 · Story & Philosophy (`story/`):** Founder spotlight matching `Shubx-13/Resume` (curved frame hover + quote card), Problem / System / Belief narrative, `Discover → Rent → Wear → Return → Repeat` walkthrough, interactive flip card, and Canva/Google Drive provenance links.
-- **03 · Contact (`contact/`):** Custom styling inquiry form with validation, spam honeypot, Web3Forms delivery, and Gmail/`mailto:` backup.
-- **Portfolio Signature Easter Eggs:** Clicking the footer `vybe` logo triggers the ₹1 launch pass celebration; clicking `made w/ love, by shub <3` (or pressing `Space`) triggers 4 slowing waves of hearts and fast-scrolls to the top.
+- **03 · Story & Philosophy (`story/`):** Founder spotlight matching `Shubx-13/Resume` (curved frame hover + quote card linking to Resume), Problem / System / Belief narrative, `Discover → Rent → Wear → Return → Repeat` walkthrough, interactive flip card, and View Project PDF / View Original Poster / Google Drive provenance links.
+- **04 · Contact (`contact/`):** Custom styling inquiry form with validation, spam honeypot, Web3Forms delivery, Gmail/`mailto:` backup, and clickable Resume profile header.
+- **Portfolio Signature Easter Eggs:** Clicking the footer `VyBE` badge triggers the ₹1 launch pass celebration; clicking `made w/ love, by shub <3` triggers GPU-smooth full-screen heart cascades and fast-scrolls to top (plus Spacebar replay & 7th-tap Osho mode).
 
 ## Stack & Tools
 - **Frontend:** Semantic HTML5, CSS3 (custom properties, responsive grid, `prefers-reduced-motion` support), Vanilla JavaScript (ES6)
