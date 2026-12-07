@@ -448,7 +448,7 @@
 
                                 <div class="qr-panel">
                                     <p><strong>scan to pay with any upi app</strong></p>
-                                    <img src="${BASE}images/qr-upi.webp" alt="Shubham Sharma UPI QR code for checkout" decoding="async">
+                                    <img src="${BASE}images/qr-upi.webp?v=20261207f" alt="Shubham Sharma UPI QR code for checkout" decoding="async">
                                     <p>Shubham Sharma · GPay / PhonePe / Paytm</p>
                                 </div>
 

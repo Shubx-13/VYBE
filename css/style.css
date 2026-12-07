@@ -1384,10 +1384,10 @@ h1, h2, h3 {
 }
 
 .qr-panel img {
-    width: min(220px, 70%);
+    width: min(224px, 74%);
     margin: 10px auto;
-    border-radius: 12px;
-    border: 2px solid #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .qr-panel p {
