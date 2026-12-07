@@ -383,14 +383,5 @@
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
         }
-
-        /* Silent background visitor analytics (GoatCounter) on live GitHub Pages */
-        if (window.location.hostname.endsWith("github.io")) {
-            const gc = document.createElement("script");
-            gc.async = true;
-            gc.dataset.goatcounter = "https://shub.goatcounter.com/count";
-            gc.src = "https://gc.zgo.at/count.js";
-            document.head.appendChild(gc);
-        }
     });
 })();
