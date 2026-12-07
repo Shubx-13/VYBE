@@ -18,10 +18,10 @@
 
     /* Exact 4-stop Canva logo gradient */
     --vybe-gradient: linear-gradient(90deg, #FF3274 0%, #FF7649 35%, #B757C2 68%, #6739C0 100%);
-    --content-width: 1180px;
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
+    --content-width: 1060px;
+    --radius-sm: 9px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
 }
 
 *, *::before, *::after {
@@ -41,8 +41,8 @@ body {
         url("../images/milky-way.webp") center / cover fixed no-repeat,
         var(--ink);
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 14.5px;
+    line-height: 1.6;
 }
 
 img {
@@ -95,7 +95,7 @@ textarea:focus-visible,
     justify-content: space-between;
     gap: 18px;
     width: 100%;
-    padding: 12px max(24px, calc((100vw - var(--content-width)) / 2));
+    padding: 10px max(24px, calc((100vw - var(--content-width)) / 2));
     background: rgba(9, 9, 12, 0.92);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
@@ -113,16 +113,16 @@ textarea:focus-visible,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 7px 19px 7px 14px;
+    padding: 6px 17px 6px 12px;
     background: #000000;
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px 6px 28px 8px;
+    border-radius: 14px 6px 26px 8px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .brand-poster-pill img {
-    height: 36px;
+    height: 32px;
     width: auto;
     display: block;
     object-fit: contain;
@@ -147,7 +147,7 @@ textarea:focus-visible,
 }
 
 .brand-infinity-og {
-    height: 18px;
+    height: 16px;
     width: auto;
     object-fit: contain;
     filter: drop-shadow(0 0 8px rgba(255, 50, 116, 0.35));
@@ -161,7 +161,7 @@ textarea:focus-visible,
 .brand-sub {
     display: block;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 400;
     line-height: 1.1;
 }
@@ -169,13 +169,13 @@ textarea:focus-visible,
 .site-nav {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 22px;
 }
 
 .site-nav a {
     position: relative;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     text-decoration: none;
     text-transform: lowercase;
     padding: 6px 2px;
@@ -297,14 +297,14 @@ textarea:focus-visible,
 .bag-trigger {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 16px;
+    gap: 7px;
+    min-height: 39px;
+    padding: 7px 14px;
     color: var(--paper);
     background: rgba(255, 50, 116, 0.12);
     border: 1px solid rgba(255, 118, 73, 0.55);
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     text-transform: lowercase;
@@ -322,13 +322,13 @@ textarea:focus-visible,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 22px;
-    height: 22px;
+    min-width: 20px;
+    height: 20px;
     padding: 0 6px;
     border-radius: 999px;
     background: var(--vybe-gradient);
     color: #ffffff;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
 }
 
@@ -353,7 +353,7 @@ main {
 }
 
 .page-section {
-    padding: 64px 0;
+    padding: 52px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -380,12 +380,12 @@ h1, h2, h3 {
 }
 
 .page-title {
-    font-size: clamp(38px, 5vw, 64px);
+    font-size: clamp(34px, 4.4vw, 56px);
     text-transform: lowercase;
 }
 
 .section-heading {
-    font-size: clamp(30px, 3.8vw, 48px);
+    font-size: clamp(26px, 3.4vw, 42px);
     text-transform: lowercase;
 }
 
@@ -399,10 +399,10 @@ h1, h2, h3 {
 }
 
 .lead-copy {
-    max-width: 680px;
-    margin-top: 14px;
+    max-width: 620px;
+    margin-top: 12px;
     color: #c8c4c4;
-    font-size: 17px;
+    font-size: 15.5px;
 }
 
 /* Shared Buttons & Pills */
@@ -411,13 +411,13 @@ h1, h2, h3 {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
-    padding: 12px 22px;
+    min-height: 41px;
+    padding: 10px 19px;
     color: #0b0b0e;
     background: var(--accent);
     border: 0;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     text-transform: lowercase;
@@ -437,13 +437,13 @@ h1, h2, h3 {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
-    padding: 12px 20px;
+    min-height: 41px;
+    padding: 10px 18px;
     color: var(--paper);
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--line);
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     text-decoration: none;
     text-transform: lowercase;
@@ -543,12 +543,12 @@ h1, h2, h3 {
 }
 
 .moment-card-body {
-    padding: 14px 15px 16px;
+    padding: 12px 13px 14px;
 }
 
 .moment-pill {
     display: inline-block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -556,27 +556,27 @@ h1, h2, h3 {
 }
 
 .moment-card-body h3 {
-    margin-top: 6px;
+    margin-top: 5px;
     font-family: "Inter", sans-serif;
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 600;
     text-transform: lowercase;
 }
 
 .moment-card-body p {
-    margin: 6px 0 0;
+    margin: 5px 0 0;
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 1.42;
 }
 
 /* Wardrobe Page */
 .wardrobe-toolbar {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-top: 28px;
-    padding: 20px;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 17px;
     background: rgba(20, 20, 23, 0.92);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -607,13 +607,13 @@ h1, h2, h3 {
 }
 
 .chip {
-    min-height: 40px;
-    padding: 8px 15px;
+    min-height: 36px;
+    padding: 7px 13px;
     color: #d6d2d2;
     background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     text-transform: lowercase;
     cursor: pointer;
@@ -646,13 +646,13 @@ h1, h2, h3 {
 
 .search-box input {
     width: 100%;
-    min-height: 42px;
-    padding: 9px 14px;
+    min-height: 38px;
+    padding: 8px 13px;
     color: var(--paper);
     background: var(--ink);
     border: 1px solid var(--line);
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .search-box input::placeholder {
@@ -736,7 +736,7 @@ h1, h2, h3 {
     right: 10px;
     z-index: 4;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 6px;
     pointer-events: none;
 }
@@ -744,7 +744,7 @@ h1, h2, h3 {
 .badge-tag {
     padding: 4px 9px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: lowercase;
@@ -767,11 +767,11 @@ h1, h2, h3 {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 15px 16px 16px;
+    padding: 13px 14px 14px;
 }
 
 .product-occasion-line {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -779,9 +779,9 @@ h1, h2, h3 {
 }
 
 .product-title {
-    margin: 5px 0 0;
+    margin: 4px 0 0;
     font-family: "Inter", sans-serif;
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 600;
     line-height: 1.3;
     color: var(--paper);
@@ -789,10 +789,10 @@ h1, h2, h3 {
 }
 
 .product-desc {
-    margin: 7px 0 14px;
+    margin: 6px 0 12px;
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 1.42;
     flex: 1;
 }
 
@@ -801,30 +801,30 @@ h1, h2, h3 {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .product-price {
-    font-size: 17px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--paper);
 }
 
 .product-price small {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 400;
 }
 
 .add-bag-btn {
-    min-height: 40px;
-    padding: 8px 14px;
+    min-height: 36px;
+    padding: 7px 13px;
     color: var(--accent);
     background: rgba(232, 106, 51, 0.1);
     border: 1px solid rgba(232, 106, 51, 0.55);
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: lowercase;
     cursor: pointer;
@@ -927,17 +927,17 @@ h1, h2, h3 {
 .hero-quote {
     position: absolute;
     right: -10px;
-    bottom: -24px;
+    bottom: -20px;
     z-index: 3;
-    width: min(390px, 38vw);
-    padding: 22px 26px;
+    width: min(350px, 34vw);
+    padding: 18px 22px;
     color: var(--paper);
     background: rgba(24, 24, 24, 0.98);
     border: 1px solid var(--accent);
-    border-radius: 22px 22px 4px 22px;
+    border-radius: 20px 20px 4px 20px;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48);
     font-family: "Newsreader", Georgia, serif;
-    font-size: clamp(19px, 1.65vw, 24px);
+    font-size: clamp(17px, 1.48vw, 21.5px);
     line-height: 1.22;
 }
 
@@ -964,7 +964,7 @@ h1, h2, h3 {
 }
 
 .psb-card {
-    padding: 24px;
+    padding: 21px;
     background: rgba(20, 20, 23, 0.92);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
@@ -972,24 +972,24 @@ h1, h2, h3 {
 
 .psb-card span {
     display: inline-block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     color: var(--accent);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: lowercase;
 }
 
 .psb-card h3 {
-    font-size: 26px;
-    margin-bottom: 10px;
+    font-size: 23px;
+    margin-bottom: 8px;
     text-transform: lowercase;
 }
 
 .psb-card p {
     margin: 0;
     color: #cfcbcb;
-    font-size: 15px;
+    font-size: 13.5px;
 }
 
 .way-grid {
@@ -1053,11 +1053,11 @@ h1, h2, h3 {
 
 .provenance-grid {
     display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: 288px minmax(0, 1fr);
+    gap: 24px;
     align-items: center;
-    margin-top: 28px;
-    padding: 24px;
+    margin-top: 24px;
+    padding: 21px;
     background: rgba(20, 20, 23, 0.92);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -1116,14 +1116,14 @@ h1, h2, h3 {
 /* Contact Page */
 .contact-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
     align-items: start;
-    gap: 28px;
-    margin-top: 28px;
+    gap: 24px;
+    margin-top: 24px;
 }
 
 .card-panel {
-    padding: 28px;
+    padding: 24px;
     background: rgba(20, 20, 23, 0.92);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -1131,14 +1131,14 @@ h1, h2, h3 {
 
 .form-grid {
     display: grid;
-    gap: 16px;
+    gap: 14px;
 }
 
 .field label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     color: #dad6d6;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     text-transform: lowercase;
 }
@@ -1443,11 +1443,11 @@ h1, h2, h3 {
     align-items: center;
     gap: 16px;
     width: min(var(--content-width), calc(100% - 48px));
-    margin: 44px auto 0;
-    padding: 32px 0 42px;
+    margin: 36px auto 0;
+    padding: 26px 0 36px;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12.5px;
 }
 
 .footer-vybe-btn {
@@ -1483,7 +1483,7 @@ h1, h2, h3 {
 }
 
 .footer-vybe-badge img {
-    height: 22px;
+    height: 20px;
     width: auto;
     display: block;
     object-fit: contain;
@@ -1494,18 +1494,18 @@ h1, h2, h3 {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 22px;
-    padding: 30px;
+    gap: 18px;
+    padding: 26px;
 }
 
 .contact-direct-head {
-    padding-bottom: 20px;
+    padding-bottom: 18px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .contact-name-heading {
-    margin: 6px 0 0;
-    font-size: clamp(28px, 3vw, 36px);
+    margin: 5px 0 0;
+    font-size: clamp(25px, 2.7vw, 32px);
     text-transform: lowercase;
 }
 
@@ -1545,7 +1545,7 @@ h1, h2, h3 {
     border: 0;
     cursor: pointer;
     font-family: "Caveat", cursive;
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 600;
     letter-spacing: 0.01em;
     color: #ff684b;

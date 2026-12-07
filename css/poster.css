@@ -1,10 +1,10 @@
 /* VYBE Interactive Poster Stage — Wide Option A Stage (Zero Side Rails, Real Individual Cutout Hover) */
 .poster-shell {
-    width: min(1340px, calc(100vw - 48px));
+    width: min(1190px, calc(100vw - 48px));
     position: relative;
     left: 50%;
     transform: translateX(-50%);
-    padding: 20px 0 44px;
+    padding: 16px 0 36px;
 }
 
 .poster-option-b {
@@ -132,7 +132,8 @@
     position: absolute;
     pointer-events: auto;
     cursor: pointer;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
+    will-change: transform;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .occasion-cutout-box img {
@@ -140,36 +141,33 @@
     height: 100%;
     object-fit: contain;
     display: block;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    opacity: 1;
     pointer-events: none;
 }
 
 .occasion-cutout-box::before {
     content: "";
     position: absolute;
-    inset: -12%;
+    inset: -18%;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--occ-color, #FF3274), transparent 46%) 0%, transparent 70%);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--occ-color, #FF3274), transparent 60%) 0%, color-mix(in srgb, var(--occ-color, #FF3274), transparent 84%) 56%, transparent 100%);
     opacity: 0;
-    transform: scale(0.84);
-    transition: opacity 0.36s ease, transform 0.36s ease;
+    transform: scale(0.94);
+    will-change: transform, opacity;
+    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
+    z-index: -1;
 }
 
 .occasion-hotspot:hover .occasion-cutout-box::before,
 .occasion-hotspot:focus-visible .occasion-cutout-box::before {
-    opacity: 0.9;
-    transform: scale(1.06);
+    opacity: 1;
+    transform: scale(1.04);
 }
 
 .occasion-hotspot:hover .occasion-cutout-box,
 .occasion-hotspot:focus-visible .occasion-cutout-box {
-    transform: translateY(-12px) scale(1.05);
-    filter:
-        drop-shadow(0 0 12px color-mix(in srgb, var(--occ-color, #FF3274), transparent 10%))
-        drop-shadow(0 0 28px color-mix(in srgb, var(--occ-color, #FF3274), transparent 28%))
-        drop-shadow(0 20px 30px rgba(0, 0, 0, 0.42));
+    transform: translateY(-10px) scale(1.045);
     z-index: 12;
 }
 
@@ -185,13 +183,14 @@
     background: #09090d;
     color: #ffffff;
     border: 1px solid var(--occ-color, #FF3274);
-    font-size: clamp(11px, 1.1vw, 13px);
+    font-size: clamp(11px, 1.05vw, 12.5px);
     font-weight: 700;
     white-space: nowrap;
     opacity: 0;
-    transform: translateY(6px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
-    transition: opacity 0.22s ease, transform 0.22s ease;
+    transform: translateY(4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+    will-change: transform, opacity;
+    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: 15;
 }

@@ -101,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="product-media">
                     ${mediaHtml}
                     <div class="product-badges">
-                        <span class="badge-tag badge-gender-w">women</span>
                         <span class="badge-tag">${catLabel}</span>
                     </div>
                 </div>
