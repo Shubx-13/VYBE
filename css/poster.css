@@ -1,16 +1,41 @@
-/* VYBE Interactive Poster Stage — 100% faithful composition + layered motion */
+/* VYBE Interactive Poster Stage — Option B Framing + Zero Square Hover Boxes */
 .poster-shell {
-    padding: 28px 0 42px;
+    padding: 24px 0 42px;
+}
+
+.poster-option-b {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 16px;
+    width: min(1140px, 100%);
+    margin: 0 auto;
+}
+
+.poster-side-rail {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(240, 238, 238, 0.36);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.poster-side-rail.left {
+    transform: rotate(180deg);
 }
 
 .poster-frame {
     position: relative;
-    width: min(900px, 100%);
+    width: 100%;
     margin: 0 auto;
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
     box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.65),
+        0 30px 90px rgba(0, 0, 0, 0.7),
         0 0 0 1px rgba(255, 255, 255, 0.12);
     background: var(--cream);
 }
@@ -31,10 +56,9 @@
     height: 100%;
     object-fit: cover;
     pointer-events: none;
-    transition: transform 0.25s ease-out;
 }
 
-/* Flowing S-curve animated shimmer overlay */
+/* Flowing S-curve animated 4-color Canva gradient shimmer */
 .poster-ribbon-svg {
     position: absolute;
     inset: 0;
@@ -47,13 +71,13 @@
 .ribbon-glow-path {
     fill: none;
     stroke: url(#vybeRibbonGlow);
-    stroke-width: 10;
+    stroke-width: 12;
     stroke-linecap: round;
-    stroke-dasharray: 240 1600;
+    stroke-dasharray: 280 1560;
     stroke-dashoffset: 0;
-    opacity: 0.65;
-    filter: blur(2px);
-    animation: ribbonFlow 5.5s linear infinite;
+    opacity: 0.72;
+    filter: blur(2.5px);
+    animation: ribbonFlow 5s linear infinite;
 }
 
 @keyframes ribbonFlow {
@@ -61,7 +85,7 @@
     to { stroke-dashoffset: 0; }
 }
 
-/* Individual interactive layer hotspots aligned to 1024x1536 Canva coords */
+/* Top-left VyBE block hotspot — subtle glow only, no box border */
 .poster-brand-hotspot {
     position: absolute;
     left: 0;
@@ -70,11 +94,11 @@
     height: 13.8%;
     z-index: 6;
     border-bottom-right-radius: 44% 80%;
-    transition: box-shadow 0.28s ease;
+    transition: filter 0.3s ease;
 }
 
 .poster-brand-hotspot:hover {
-    box-shadow: inset 0 0 40px rgba(241, 74, 125, 0.3);
+    filter: drop-shadow(0 0 22px rgba(255, 50, 116, 0.45));
 }
 
 /* Headline parallax layer */
@@ -85,7 +109,6 @@
     width: 44%;
     height: 22.5%;
     z-index: 6;
-    border-radius: 14px;
     transition: transform 0.22s ease-out;
     transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px));
 }
@@ -94,11 +117,10 @@
     position: absolute;
     left: 14%;
     bottom: 6%;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(241, 74, 125, 0.14);
-    border: 1px solid rgba(241, 74, 125, 0.45);
-    color: #c22258;
+    background: #0b0b0f;
+    color: #ffffff;
     font-size: clamp(10px, 1.05vw, 12px);
     font-weight: 700;
     opacity: 0;
@@ -112,100 +134,136 @@
     transform: translateY(0);
 }
 
-/* 5 Occasion Cutout Hotspots (each lifts & glows independently on hover) */
+/* 5 Occasion Cutouts — TRUE ELEMENT INDIVIDUALITY (ZERO square/rectangle boxes!) */
 .occasion-hotspot {
     position: absolute;
+    inset: 0;
     z-index: 7;
     display: block;
     text-decoration: none;
-    border-radius: 22px;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+    pointer-events: none;
 }
 
-.occasion-hotspot::before {
-    content: "";
+/* Only the clipped organic silhouette receives pointer events, lift & glow */
+.cutout-lift-wrap {
     position: absolute;
-    inset: 4%;
-    border-radius: 24px;
-    border: 2px solid transparent;
-    background: transparent;
-    transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    inset: 0;
+    pointer-events: none;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
 }
 
-.occasion-hotspot:hover,
-.occasion-hotspot:focus-visible {
-    transform: translateY(-7px) scale(1.03);
+.cutout-lift-clip {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.cutout-lift-clip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+}
+
+.occasion-hotspot:hover .cutout-lift-wrap,
+.occasion-hotspot:focus-visible .cutout-lift-wrap {
+    transform: translateY(-9px) scale(1.032);
+    filter:
+        drop-shadow(0 0 18px color-mix(in srgb, var(--occ-color, #FF3274), transparent 28%))
+        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.28));
     z-index: 12;
 }
 
-.occasion-hotspot:hover::before,
-.occasion-hotspot:focus-visible::before {
-    border-color: var(--occ-color, var(--coral));
-    box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.22),
-        0 0 28px color-mix(in srgb, var(--occ-color, var(--coral)), transparent 55%);
-    background: color-mix(in srgb, var(--occ-color, var(--coral)), transparent 93%);
+.occasion-hotspot:hover .cutout-lift-clip img,
+.occasion-hotspot:focus-visible .cutout-lift-clip img {
+    opacity: 1;
 }
 
 .occasion-chip-float {
     position: absolute;
-    left: 50%;
-    bottom: 8px;
-    transform: translate(-50%, 8px);
     padding: 6px 14px;
     border-radius: 999px;
-    background: #070707;
+    background: #09090d;
     color: #ffffff;
-    border: 1px solid var(--occ-color, var(--accent));
-    font-size: clamp(11px, 1.15vw, 13px);
+    border: 1px solid var(--occ-color, #FF3274);
+    font-size: clamp(11px, 1.1vw, 13px);
     font-weight: 700;
     white-space: nowrap;
-    letter-spacing: 0.02em;
     opacity: 0;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transform: translateY(6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
     transition: opacity 0.22s ease, transform 0.22s ease;
     pointer-events: none;
+    z-index: 15;
 }
 
 .occasion-hotspot:hover .occasion-chip-float,
 .occasion-hotspot:focus-visible .occasion-chip-float {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
 }
 
-/* Pin pulse dot on each occasion */
 .occasion-pin-pulse {
     position: absolute;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--occ-color, var(--coral)), transparent 70%);
+    background: color-mix(in srgb, var(--occ-color, #FF3274), transparent 62%);
     animation: pinPulse 2.2s ease-out infinite;
     pointer-events: none;
+    z-index: 10;
 }
 
 @keyframes pinPulse {
     0% { transform: scale(0.8); opacity: 0.9; }
-    100% { transform: scale(2.3); opacity: 0; }
+    100% { transform: scale(2.4); opacity: 0; }
 }
 
-/* Exact coordinate boxes matching DAHTFhtfzDY (1024 x 1536) */
-.occ-dinner { left: 40.5%; top: 1%; width: 47.5%; height: 25.5%; --occ-color: #f14a7d; }
-.occ-dinner .occasion-pin-pulse { left: 4%; top: 28%; }
+/* Organic body-hugging polygons (zero rectangles!) aligned to 1024x1536 poster */
+.occ-dinner { --occ-color: #FF3274; }
+.occ-dinner .cutout-lift-wrap { transform-origin: 68% 15%; }
+.occ-dinner .cutout-lift-clip {
+    clip-path: polygon(59% 1%, 86% 1%, 86% 14%, 81% 19%, 74% 21%, 63% 24%, 49% 26%, 41% 20%, 41% 8%, 55% 8%);
+}
+.occ-dinner .occasion-pin-pulse { left: 42.1%; top: 8.6%; }
+.occ-dinner .occasion-chip-float { left: 42%; top: 20.5%; }
 
-.occ-concert { left: 50%; top: 18%; width: 48%; height: 36.5%; --occ-color: #2c38c6; }
-.occ-concert .occasion-pin-pulse { right: 14%; top: 38%; }
+.occ-concert { --occ-color: #6739C0; }
+.occ-concert .cutout-lift-wrap { transform-origin: 73% 36%; }
+.occ-concert .cutout-lift-clip {
+    clip-path: polygon(78% 18%, 85% 18%, 85% 27%, 98% 30%, 98% 43%, 88% 49%, 82% 55%, 59% 55%, 58% 39%, 63% 26%, 75% 25%);
+}
+.occ-concert .occasion-pin-pulse { left: 89.1%; top: 31.6%; }
+.occ-concert .occasion-chip-float { right: 5%; top: 41.5%; }
 
-.occ-party { left: 9.5%; top: 34.5%; width: 52.5%; height: 22.5%; --occ-color: #f4592f; }
-.occ-party .occasion-pin-pulse { left: 2%; top: 23%; }
+.occ-party { --occ-color: #FF7649; }
+.occ-party .cutout-lift-wrap { transform-origin: 40% 45%; }
+.occ-party .cutout-lift-clip {
+    clip-path: polygon(26% 35%, 52% 35%, 55% 47%, 55% 53%, 34% 57%, 22% 52%, 10% 50%, 10% 42%, 24% 41%);
+}
+.occ-party .occasion-pin-pulse { left: 11.2%; top: 43.3%; }
+.occ-party .occasion-chip-float { left: 10.5%; top: 51%; }
 
-.occ-trip { left: 3%; top: 52%; width: 40%; height: 28%; --occ-color: #2c38c6; }
-.occ-trip .occasion-pin-pulse { left: 2%; top: 35%; }
+.occ-trip { --occ-color: #2c38c6; }
+.occ-trip .cutout-lift-wrap { transform-origin: 27% 66%; }
+.occ-trip .cutout-lift-clip {
+    clip-path: polygon(20% 52%, 37% 52%, 41% 65%, 36% 79%, 13% 81%, 13% 71%, 3.5% 70%, 3.5% 61%, 17% 59%);
+}
+.occ-trip .occasion-pin-pulse { left: 4.1%; top: 62.8%; }
+.occ-trip .occasion-chip-float { left: 4%; top: 72%; }
 
-.occ-night { left: 50%; top: 51%; width: 49%; height: 25.5%; --occ-color: #f14a7d; }
-.occ-night .occasion-pin-pulse { right: 18%; top: 68%; }
+.occ-night { --occ-color: #B757C2; }
+.occ-night .cutout-lift-wrap { transform-origin: 72% 65%; }
+.occ-night .cutout-lift-clip {
+    clip-path: polygon(61% 51%, 80% 51%, 84% 66%, 98% 68%, 98% 77%, 85% 76%, 60% 76%, 58% 61%);
+}
+.occ-night .occasion-pin-pulse { left: 87.1%; top: 68.8%; }
+.occ-night .occasion-chip-float { right: 4%; top: 76.5%; }
 
-/* Bottom-left Flip Manifesto over "FASHION SHOULD MOVE WITH YOU..." */
+/* Bottom-left Flip Manifesto — clean seamless surface until hovered/clicked */
 .poster-flip-zone {
     position: absolute;
     left: 1.4%;
@@ -241,16 +299,6 @@
     border-radius: 14px;
 }
 
-.poster-flip-front {
-    border: 2px dashed transparent;
-    transition: border-color 0.22s ease, background-color 0.22s ease;
-}
-
-.poster-flip-zone:hover .poster-flip-front {
-    border-color: rgba(44, 56, 198, 0.45);
-    background: rgba(44, 56, 198, 0.04);
-}
-
 .flip-hint-pill {
     position: absolute;
     right: 6px;
@@ -273,7 +321,7 @@
     transform: rotateY(180deg);
     background: #0e0e12;
     color: #f6f0e6;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--grad-pink);
     padding: 12px 14px;
     display: flex;
     flex-direction: column;
@@ -281,7 +329,9 @@
 }
 
 .poster-flip-back strong {
-    color: var(--accent);
+    background: var(--vybe-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-size: clamp(11px, 1.25vw, 14px);
     text-transform: lowercase;
 }
@@ -293,34 +343,36 @@
     color: #e6e0d6;
 }
 
-/* Bottom-right THE VYBE WAY interactive 5 circles */
+/* Bottom-right THE VYBE WAY 5 circular step rings (no square boxes!) */
 .vybe-way-hotspots {
     position: absolute;
     left: 46%;
     top: 80.2%;
     width: 53%;
-    height: 11%;
+    height: 10.5%;
     z-index: 8;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 1.5%;
     align-items: center;
+    justify-items: center;
 }
 
 .way-step-btn {
-    height: 100%;
+    width: 72%;
+    aspect-ratio: 1;
     background: transparent;
     border: 2px solid transparent;
-    border-radius: 14px;
+    border-radius: 50%;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .way-step-btn:hover,
 .way-step-btn.is-active {
-    background: rgba(244, 89, 47, 0.08);
-    border-color: rgba(244, 89, 47, 0.65);
-    transform: translateY(-3px);
+    border-color: var(--grad-pink);
+    box-shadow: 0 0 18px rgba(255, 50, 116, 0.32);
+    transform: scale(1.08);
 }
 
 .way-live-caption {
@@ -330,13 +382,13 @@
     width: 52%;
     z-index: 8;
     text-align: center;
-    font-size: clamp(10px, 1.1vw, 12px);
+    font-size: clamp(10px, 1.08vw, 12px);
     font-weight: 600;
     color: #2d2620;
     min-height: 18px;
 }
 
-/* Replacement CTA where App Store / Google Play badges were removed */
+/* Clean replacement CTA where App Store / Google Play badges were removed */
 .poster-wardrobe-cta {
     position: absolute;
     left: 55.8%;
@@ -347,7 +399,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
 }
 
 .poster-cta-main {
@@ -368,17 +419,17 @@
     text-transform: uppercase;
     text-decoration: none;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
 }
 
 .poster-cta-main:hover {
-    background: var(--coral);
-    border-color: var(--coral);
+    background: var(--vybe-gradient);
+    border-color: transparent;
     color: #ffffff;
     transform: translateY(-2px) scale(1.02);
 }
 
-/* Mobile Poster Card Flow (replaces tiny coordinates <= 760px cleanly) */
+/* Mobile Poster Card Flow (<= 760px) */
 .poster-mobile-flow {
     display: none;
     background: var(--cream);
@@ -399,7 +450,7 @@
 }
 
 .mobile-poster-top img {
-    height: 44px;
+    height: 46px;
     width: auto;
 }
 
@@ -435,7 +486,6 @@
     font-family: "Caveat", cursive;
     font-size: 28px;
     font-weight: 700;
-    color: var(--pink);
 }
 
 .mobile-occasion-rail {
@@ -458,44 +508,53 @@
 
 .mobile-occ-card {
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 90px minmax(0, 1fr);
     gap: 12px;
     align-items: center;
     padding: 10px;
-    background: #fffaf2;
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: #14121b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
     text-decoration: none;
-    color: #111111;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    color: #f0eeee;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
-.mobile-occ-card img {
-    width: 92px;
-    height: 104px;
-    object-fit: cover;
-    object-position: top center;
+.mobile-occ-thumb {
+    width: 90px;
+    height: 106px;
     border-radius: 10px;
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--occ-color, #FF3274), transparent 62%), #0a090e 76%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mobile-occ-thumb img {
+    height: 94%;
+    width: auto;
+    object-fit: contain;
 }
 
 .mobile-occ-card h3 {
     margin: 0;
     font-family: "Oswald", sans-serif;
     font-size: 20px;
-    color: var(--occ-color, #111);
+    color: var(--occ-color, #FF3274);
 }
 
 .mobile-occ-card p {
     margin: 4px 0 6px;
     font-size: 13px;
     line-height: 1.35;
-    color: #36322d;
+    color: #d4d0d0;
 }
 
 .mobile-occ-card span {
     font-size: 12px;
     font-weight: 700;
-    color: #070707;
+    color: #ffffff;
 }
 
 .mobile-poster-bottom {
@@ -527,7 +586,12 @@
     font-weight: 700;
 }
 
+@media (max-width: 960px) {
+    .poster-option-b { grid-template-columns: 1fr; }
+    .poster-side-rail { display: none; }
+}
+
 @media (max-width: 760px) {
-    .poster-frame { display: none; }
+    .poster-option-b { display: none; }
     .poster-mobile-flow { display: block; }
 }

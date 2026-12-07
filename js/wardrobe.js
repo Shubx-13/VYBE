@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const gridEl = document.querySelector("#catalog-grid");
     if (!gridEl || !window.VYBE_CATALOG) return;
 
+    const BASE = document.documentElement.dataset.base || "";
     const params = new URLSearchParams(window.location.search);
     const validOccasions = new Set(["all", "dinner-date", "concert", "party", "long-trip", "night-out"]);
 
@@ -44,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return true;
         });
 
-        /* Keep women's featured kits sorted before men's when viewing "all" */
         filtered.sort((a, b) => {
             if (a.gender !== b.gender) return a.gender === "women" ? -1 : 1;
             if (a.category === "full-kits" && b.category !== "full-kits") return -1;
@@ -85,12 +85,19 @@ document.addEventListener("DOMContentLoaded", () => {
         gridEl.innerHTML = "";
         filtered.forEach((item) => {
             const meta = getOccasionMeta(item.occasion);
+            const accentColor = item.accent || (meta ? meta.color : "#FF3274");
             const card = document.createElement("article");
             card.className = "product-card";
+            card.style.setProperty("--moment-color", accentColor);
 
-            const mediaHtml = item.image
-                ? `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async">`
-                : `<div class="product-svg-stage">${window.renderGarmentSvg(item.art, item.accent)}</div>`;
+            let mediaHtml = "";
+            if (item.image && item.isCutout) {
+                mediaHtml = `<div class="spotlight-stage"><img class="spotlight-cutout" src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async"></div>`;
+            } else if (item.image) {
+                mediaHtml = `<img src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async">`;
+            } else {
+                mediaHtml = `<div class="product-svg-stage">${window.renderGarmentSvg(item.art, accentColor)}</div>`;
+            }
 
             card.innerHTML = `
                 <div class="product-media">
@@ -101,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
                 <div class="product-body">
-                    <span class="product-occasion-line" style="color:${meta ? meta.color : "var(--accent)"}">${meta ? meta.label : item.occasion}</span>
+                    <span class="product-occasion-line" style="color:${accentColor}">${meta ? meta.label : item.occasion}</span>
                     <h3 class="product-title">${item.name}</h3>
                     <p class="product-desc">${item.desc}</p>
                     <div class="product-footer">

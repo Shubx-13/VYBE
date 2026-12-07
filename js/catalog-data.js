@@ -1,10 +1,10 @@
 /* VYBE Wardrobe Catalog — 5 occasions x Women (5 items) & Men (4 items) = 45 pieces */
 window.VYBE_OCCASIONS = [
-    { id: "dinner-date", label: "dinner date ?", color: "#f14a7d", tagline: "we have your back for your premium drip !" },
-    { id: "concert", label: "concert ?", color: "#2c38c6", tagline: "just have the perfect attire!" },
-    { id: "party", label: "party ?", color: "#f4592f", tagline: "one night. one killer look" },
+    { id: "dinner-date", label: "dinner date ?", color: "#FF3274", tagline: "we have your back for your premium drip !" },
+    { id: "concert", label: "concert ?", color: "#6739C0", tagline: "just have the perfect attire!" },
+    { id: "party", label: "party ?", color: "#FF7649", tagline: "one night. one killer look" },
     { id: "long-trip", label: "long trip?", color: "#2c38c6", tagline: "comfortable. cool. always on the go." },
-    { id: "night-out", label: "night out?", color: "#f14a7d", tagline: "sharp. statement. unforgettable." }
+    { id: "night-out", label: "night out?", color: "#B757C2", tagline: "sharp. statement. unforgettable." }
 ];
 
 window.VYBE_CATALOG = [
@@ -16,7 +16,9 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3200,
-        image: "images/poster/scene-dinner-date.jpg",
+        image: "images/poster/cutout-dinner.png",
+        accent: "#FF3274",
+        isCutout: true,
         desc: "slit black satin dress, delicate pendant, metallic clutch & minimalist heels."
     },
     {
@@ -27,7 +29,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1350,
         art: "corset",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "structured boning with a fluid silk drape tailored for evening dining."
     },
     {
@@ -38,7 +40,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1150,
         art: "skirt",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "ankle-grazing satin silhouette with clean side slit movement."
     },
     {
@@ -49,7 +51,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 499,
         art: "belt-chain",
-        accent: "#e86a33",
+        accent: "#FF7649",
         desc: "adjustable fine-link waist accent for slip dresses and high-waist skirts."
     },
     {
@@ -60,7 +62,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 699,
         art: "clutch",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "freshwater-finish drop earrings paired with a structured evening clutch."
     },
 
@@ -73,7 +75,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 2950,
         art: "suit-kit",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "single-breasted noir blazer, fine mock-neck knit, pleated trousers & dress belt."
     },
     {
@@ -84,7 +86,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1650,
         art: "blazer",
-        accent: "#e86a33",
+        accent: "#FF7649",
         desc: "clean sharp lapels with breathable lining for candlelit evenings."
     },
     {
@@ -95,7 +97,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1100,
         art: "trousers",
-        accent: "#2c38c6",
+        accent: "#6739C0",
         desc: "tapered ankle drape with crisp front pleats."
     },
     {
@@ -106,7 +108,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 650,
         art: "belt-leather",
-        accent: "#e86a33",
+        accent: "#FF7649",
         desc: "brushed steel buckle leather belt paired with a slate dial watch."
     },
 
@@ -118,7 +120,9 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3600,
-        image: "images/poster/scene-concert.jpg",
+        image: "images/poster/cutout-concert.png",
+        accent: "#6739C0",
+        isCutout: true,
         desc: "embroidered moto leather jacket, cropped rib tank, chained cargo shorts & boots."
     },
     {
@@ -129,7 +133,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1850,
         art: "biker",
-        accent: "#2c38c6",
+        accent: "#6739C0",
         desc: "heavyweight faux-leather biker shell with statement floral-rock patches."
     },
     {
@@ -140,7 +144,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1200,
         art: "cargos",
-        accent: "#6d20c6",
+        accent: "#B757C2",
         desc: "relaxed mid-thigh cargos with detachable metal pocket chains."
     },
     {
@@ -151,7 +155,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 550,
         art: "belt-leather",
-        accent: "#2c38c6",
+        accent: "#6739C0",
         desc: "silver eyelet strap with heavy carabiner keyring drop."
     },
     {
@@ -162,7 +166,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 699,
         art: "shades",
-        accent: "#6d20c6",
+        accent: "#B757C2",
         desc: "UV-tinted 90s oval frames with triple-tier silver curb chains."
     },
 
@@ -175,7 +179,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 3150,
         art: "biker",
-        accent: "#2c38c6",
+        accent: "#6739C0",
         desc: "distressed moto jacket, washed graphic tee, relaxed utility cargos & chain."
     },
     {
@@ -186,7 +190,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1750,
         art: "biker",
-        accent: "#6d20c6",
+        accent: "#B757C2",
         desc: "structured shoulder cut with asymmetrical zip hardware."
     },
     {
@@ -197,7 +201,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1150,
         art: "cargos",
-        accent: "#2c38c6",
+        accent: "#6739C0",
         desc: "multi-pocket cotton ripstop cargos built for standing-room energy."
     },
     {
@@ -208,7 +212,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 599,
         art: "shades",
-        accent: "#2c38c6",
+        accent: "#6739C0",
         desc: "steel trousers chain + smoke-lens rectangle frames."
     },
 
@@ -220,7 +224,9 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3400,
-        image: "images/poster/scene-party.jpg",
+        image: "images/poster/cutout-party.png",
+        accent: "#FF7649",
+        isCutout: true,
         desc: "shimmering rose-pink sequin mini dress, crystal hoops & metallic clutch."
     },
     {
@@ -231,7 +237,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1450,
         art: "sequin-top",
-        accent: "#f4592f",
+        accent: "#FF7649",
         desc: "light-catching micro sequins lined in soft breathable jersey."
     },
     {
@@ -242,7 +248,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1100,
         art: "skirt",
-        accent: "#f4592f",
+        accent: "#FF7649",
         desc: "contoured high waist with clean wrap-front movement."
     },
     {
@@ -253,7 +259,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 599,
         art: "belt-chain",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "draped rhinestone belt that catches strobe light on the floor."
     },
     {
@@ -264,7 +270,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 750,
         art: "clutch",
-        accent: "#f4592f",
+        accent: "#FF7649",
         desc: "sparkling mini top-handle bag with lightweight statement hoops."
     },
 
@@ -277,7 +283,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 2750,
         art: "shirt-kit",
-        accent: "#f4592f",
+        accent: "#FF7649",
         desc: "burgundy-noir sheen camp shirt, relaxed black slacks, belt & steel pendant."
     },
     {
@@ -288,7 +294,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1300,
         art: "shirt",
-        accent: "#f4592f",
+        accent: "#FF7649",
         desc: "fluid Cuban-collar drape with subtle tonal sheen."
     },
     {
@@ -299,7 +305,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1050,
         art: "trousers",
-        accent: "#e86a33",
+        accent: "#FF3274",
         desc: "comfortable mid-rise fit with clean straight-leg silhouette."
     },
     {
@@ -310,7 +316,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 599,
         art: "belt-leather",
-        accent: "#f4592f",
+        accent: "#FF7649",
         desc: "sleek monochrome belt paired with a fine curb necklace."
     },
 
@@ -322,7 +328,9 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 2600,
-        image: "images/poster/scene-long-trip.jpg",
+        image: "images/poster/cutout-trip.png",
+        accent: "#2c38c6",
+        isCutout: true,
         desc: "sand linen overshirt, crisp tee, utility cargos, travel backpack & aviators."
     },
     {
@@ -355,7 +363,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 450,
         art: "belt-leather",
-        accent: "#e86a33",
+        accent: "#FF7649",
         desc: "micro-adjustable braided webbing belt built for long transit days."
     },
     {
@@ -412,7 +420,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 750,
         art: "backpack",
-        accent: "#e86a33",
+        accent: "#FF7649",
         desc: "overhead-bin sized canvas duffle with polarized frames."
     },
 
@@ -424,7 +432,9 @@ window.VYBE_CATALOG = [
         gender: "women",
         category: "full-kits",
         price: 3900,
-        image: "images/poster/scene-night-out.jpg",
+        image: "images/poster/cutout-night.png",
+        accent: "#B757C2",
+        isCutout: true,
         desc: "sharp noir blazer, hook-eye corset, glossy faux-leather pants & chain bag."
     },
     {
@@ -435,7 +445,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1950,
         art: "blazer",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "tailored sharp shoulders paired with a sculpted satin corset."
     },
     {
@@ -446,7 +456,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1550,
         art: "trousers",
-        accent: "#6d20c6",
+        accent: "#6739C0",
         desc: "sleek straight-cut vegan leather trousers with high-shine finish."
     },
     {
@@ -457,7 +467,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 599,
         art: "belt-leather",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "wide sculpted belt with polished silver D-ring buckle."
     },
     {
@@ -468,7 +478,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 850,
         art: "clutch",
-        accent: "#6d20c6",
+        accent: "#6739C0",
         desc: "quilted micro crossbody with heavy link strap & silver cuff."
     },
 
@@ -481,7 +491,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 3500,
         art: "suit-kit",
-        accent: "#6d20c6",
+        accent: "#6739C0",
         desc: "tailored black overcoat, fitted knit tee, coated slim denim & steel chain."
     },
     {
@@ -492,7 +502,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1850,
         art: "blazer",
-        accent: "#6d20c6",
+        accent: "#6739C0",
         desc: "sharp city silhouette with matte buttons and clean drape."
     },
     {
@@ -503,7 +513,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1300,
         art: "trousers",
-        accent: "#f14a7d",
+        accent: "#FF3274",
         desc: "subtle coated sheen tailored for rooftop and late-night looks."
     },
     {
@@ -514,20 +524,20 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 650,
         art: "belt-chain",
-        accent: "#6d20c6",
+        accent: "#6739C0",
         desc: "matte black hardware belt with brushed steel curb chain."
     }
 ];
 
 /* Crisp custom editorial SVG garment art for items without separate photography */
 window.renderGarmentSvg = function (artType, accent) {
-    const c = accent || "#e86a33";
+    const c = accent || "#FF7649";
     const shapes = {
         blazer: `<path d="M46 42 L74 28 L100 48 L126 28 L154 42 L170 92 L148 98 L142 66 L140 164 L60 164 L58 66 L52 98 L30 92 Z" fill="#18181c" stroke="${c}" stroke-width="2.5"/><path d="M84 34 L100 84 L116 34" fill="none" stroke="#f6f0e6" stroke-width="2"/>`,
         "suit-kit": `<path d="M44 38 L74 24 L100 44 L126 24 L156 38 L168 88 L148 92 L142 62 L140 130 L60 130 L58 62 L52 92 L32 88 Z" fill="#17171b" stroke="${c}" stroke-width="2.5"/><path d="M64 132 L136 132 L132 178 L104 178 L100 148 L96 178 L68 178 Z" fill="#23232a" stroke="#f6f0e6" stroke-width="1.6"/>`,
-        biker: `<path d="M44 40 L76 26 L100 42 L124 26 L156 40 L172 96 L148 102 L142 66 L142 158 L58 158 L58 66 L52 102 L28 96 Z" fill="#131316" stroke="${c}" stroke-width="2.8"/><line x1="90" y1="42" x2="112" y2="156" stroke="${c}" stroke-width="2.2"/><circle cx="72" cy="78" r="7" fill="#f4592f" opacity="0.85"/><circle cx="128" cy="96" r="6" fill="#f14a7d" opacity="0.85"/>`,
+        biker: `<path d="M44 40 L76 26 L100 42 L124 26 L156 40 L172 96 L148 102 L142 66 L142 158 L58 158 L58 66 L52 102 L28 96 Z" fill="#131316" stroke="${c}" stroke-width="2.8"/><line x1="90" y1="42" x2="112" y2="156" stroke="${c}" stroke-width="2.2"/><circle cx="72" cy="78" r="7" fill="#FF7649" opacity="0.85"/><circle cx="128" cy="96" r="6" fill="#FF3274" opacity="0.85"/>`,
         corset: `<path d="M64 46 Q82 62 100 50 Q118 62 136 46 L142 132 Q100 154 58 132 Z" fill="#16161a" stroke="${c}" stroke-width="2.6"/><line x1="100" y1="52" x2="100" y2="142" stroke="${c}" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="70" y1="30" x2="72" y2="48" stroke="#16161a" stroke-width="3"/><line x1="130" y1="30" x2="128" y2="48" stroke="#16161a" stroke-width="3"/>`,
-        "sequin-top": `<path d="M66 44 Q100 62 134 44 L144 138 L56 138 Z" fill="#f14a7d" stroke="#16161a" stroke-width="2.2"/><circle cx="82" cy="80" r="3" fill="#fff"/><circle cx="110" cy="92" r="3" fill="#fff"/><circle cx="94" cy="112" r="3.5" fill="#fff"/><circle cx="122" cy="74" r="2.5" fill="#fff"/>`,
+        "sequin-top": `<path d="M66 44 Q100 62 134 44 L144 138 L56 138 Z" fill="#FF3274" stroke="#16161a" stroke-width="2.2"/><circle cx="82" cy="80" r="3" fill="#fff"/><circle cx="110" cy="92" r="3" fill="#fff"/><circle cx="94" cy="112" r="3.5" fill="#fff"/><circle cx="122" cy="74" r="2.5" fill="#fff"/>`,
         overshirt: `<path d="M44 42 L78 28 L100 40 L122 28 L156 42 L170 98 L148 104 L142 68 L142 162 L58 162 L58 68 L52 104 L30 98 Z" fill="#dfd2be" stroke="#222" stroke-width="2.2"/><rect x="68" y="66" width="22" height="24" rx="3" fill="none" stroke="${c}" stroke-width="1.8"/><rect x="110" y="66" width="22" height="24" rx="3" fill="none" stroke="${c}" stroke-width="1.8"/>`,
         shirt: `<path d="M48 42 L78 28 L100 46 L122 28 L152 42 L168 88 L146 94 L140 66 L140 160 L60 160 L60 66 L54 94 L32 88 Z" fill="#2a1620" stroke="${c}" stroke-width="2.4"/><line x1="100" y1="46" x2="100" y2="160" stroke="${c}" stroke-width="1.6"/>`,
         "shirt-kit": `<path d="M48 38 L78 26 L100 42 L122 26 L152 38 L166 84 L144 90 L140 62 L140 124 L60 124 L60 62 L56 90 L34 84 Z" fill="#2b141f" stroke="${c}" stroke-width="2.4"/><path d="M64 128 L136 128 L132 178 L104 178 L100 146 L96 178 L68 178 Z" fill="#17171b" stroke="#222" stroke-width="1.8"/>`,

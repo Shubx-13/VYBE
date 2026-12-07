@@ -1,6 +1,13 @@
-/* VYBE Shared App State — Bag, Launch Discount Checkout (QR -> 30th Feb), Nav & Heart Easter Egg */
+/* VYBE Shared App State — Bag, QR Checkout, Base Path, ₹1 Pass Trigger & Multi-Wave Spacebar Hearts */
 (function () {
     const STORAGE_KEY = "vybe_bag_v1";
+    const BASE = document.documentElement.dataset.base || "";
+
+    /* Clean URL bar if opened via /index.html on web host */
+    if (window.location.protocol.startsWith("http") && /\/index\.html$/i.test(window.location.pathname)) {
+        const cleanPath = window.location.pathname.replace(/index\.html$/i, "");
+        window.history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
+    }
 
     function loadBag() {
         try {
@@ -27,6 +34,25 @@
         return (window.VYBE_CATALOG || []).find((x) => x.id === id) || null;
     }
 
+    /* Fast smooth scroll to top (~300ms) */
+    function fastScrollToTop() {
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const startY = window.scrollY;
+        if (reduced || startY <= 4) {
+            window.scrollTo(0, 0);
+            return;
+        }
+        const duration = 300;
+        const startTime = performance.now();
+        function step(now) {
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            window.scrollTo(0, Math.round(startY * (1 - eased)));
+            if (t < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+    }
+
     /* Toast feedback */
     let toastTimer = null;
     function showToast(msg) {
@@ -43,6 +69,45 @@
         el.classList.add("is-visible");
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 2200);
+    }
+
+    /* Single heart wave helper */
+    function spawnHeartWave(count, durationSec, minDist, maxDist) {
+        const burst = document.createElement("div");
+        const heartColors = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#f0eeee"];
+        burst.className = "heart-burst";
+
+        for (let i = 0; i < count; i += 1) {
+            const heart = document.createElement("span");
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const distance = minDist + Math.random() * (maxDist - minDist);
+            heart.className = "heart-particle";
+            heart.textContent = "♥";
+            heart.style.setProperty("--heart-color", heartColors[i % heartColors.length]);
+            heart.style.setProperty("--heart-size", `${14 + Math.random() * 26}px`);
+            heart.style.setProperty("--heart-x", `${Math.cos(angle) * distance}px`);
+            heart.style.setProperty("--heart-y", `${Math.sin(angle) * distance}px`);
+            heart.style.setProperty("--heart-rotate", `${-180 + Math.random() * 360}deg`);
+            heart.style.setProperty("--heart-dur", `${durationSec}s`);
+            heart.style.animationDelay = `${Math.random() * 0.14}s`;
+            burst.appendChild(heart);
+        }
+
+        document.body.appendChild(burst);
+        window.setTimeout(() => burst.remove(), Math.round((durationSec + 0.35) * 1000));
+    }
+
+    /* Multi-wave slowing heart celebration (Wave 1 fast -> Wave 4 gentle float) */
+    function launchMultiWaveHearts() {
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) {
+            spawnHeartWave(14, 0.5, 100, 320);
+            return;
+        }
+        spawnHeartWave(28, 0.9, 150, 560);
+        window.setTimeout(() => spawnHeartWave(24, 1.45, 160, 660), 260);
+        window.setTimeout(() => spawnHeartWave(22, 2.1, 140, 720), 620);
+        window.setTimeout(() => spawnHeartWave(18, 2.75, 120, 760), 1060);
     }
 
     /* Public Bag API */
@@ -66,13 +131,11 @@
             const entry = bag.find((b) => b.id === id);
             if (!entry) return;
             entry.qty += delta;
-            const next = bag.filter((b) => b.qty > 0);
-            saveBag(next);
+            saveBag(bag.filter((b) => b.qty > 0));
             renderBagUI();
         },
         remove(id) {
-            const next = loadBag().filter((b) => b.id !== id);
-            saveBag(next);
+            saveBag(loadBag().filter((b) => b.id !== id));
             renderBagUI();
         },
         clear() {
@@ -98,135 +161,164 @@
         }
     };
 
-    function injectBagDrawer() {
-        if (document.querySelector("#bag-drawer")) return;
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `
-            <div class="bag-backdrop" id="bag-backdrop"></div>
-            <aside class="bag-drawer" id="bag-drawer" aria-label="your vybe bag and checkout" aria-hidden="true">
-                <div class="bag-header">
-                    <h2>your vybe bag (<span id="drawer-bag-count">0</span>)</h2>
-                    <button class="bag-close" id="bag-close-btn" type="button" aria-label="close bag">×</button>
-                </div>
-                <div class="bag-scroll">
-                    <div id="bag-empty-state" class="bag-empty">
-                        <p>your bag is empty right now.</p>
-                        <p><a class="btn-primary" href="wardrobe.html">explore wardrobe →</a></p>
+    function injectSharedModals() {
+        if (!document.querySelector("#bag-drawer")) {
+            const wrap = document.createElement("div");
+            wrap.innerHTML = `
+                <div class="bag-backdrop" id="bag-backdrop"></div>
+                <aside class="bag-drawer" id="bag-drawer" aria-label="your vybe bag and checkout" aria-hidden="true">
+                    <div class="bag-header">
+                        <h2>your vybe bag (<span id="drawer-bag-count">0</span>)</h2>
+                        <button class="bag-close" id="bag-close-btn" type="button" aria-label="close bag">×</button>
                     </div>
-
-                    <div id="bag-active-state" hidden>
-                        <div class="bag-items" id="bag-items-list"></div>
-
-                        <div class="bag-summary">
-                            <div class="summary-row">
-                                <span>rental subtotal (1 day)</span>
-                                <span id="bag-subtotal">₹0</span>
-                            </div>
-                            <div class="summary-row discount">
-                                <span>vybe launch pass discount</span>
-                                <span id="bag-discount">-₹0</span>
-                            </div>
-                            <div class="summary-row total">
-                                <span>payable total</span>
-                                <span id="bag-total">₹1</span>
-                            </div>
+                    <div class="bag-scroll">
+                        <div id="bag-empty-state" class="bag-empty">
+                            <p>your bag is empty right now.</p>
+                            <p><a class="btn-primary" href="${BASE}wardrobe/">explore wardrobe →</a></p>
                         </div>
 
-                        <form class="checkout-box" id="checkout-form" novalidate>
-                            <div class="field">
-                                <label for="co-name">full name</label>
-                                <input id="co-name" name="name" type="text" placeholder="your full name" required>
-                            </div>
-                            <div class="field">
-                                <label for="co-phone">phone number</label>
-                                <input id="co-phone" name="phone" type="tel" placeholder="10-digit mobile number" required>
-                            </div>
-                            <div class="field">
-                                <label for="co-email">email address</label>
-                                <input id="co-email" name="email" type="email" placeholder="you@example.com" required>
-                            </div>
-                            <div class="field">
-                                <label for="co-address">delivery address</label>
-                                <input id="co-address" name="address" type="text" placeholder="hostel / flat, street, city" required>
+                        <div id="bag-active-state" hidden>
+                            <div class="bag-items" id="bag-items-list"></div>
+
+                            <div class="bag-summary">
+                                <div class="summary-row">
+                                    <span>rental subtotal (1 day)</span>
+                                    <span id="bag-subtotal">₹0</span>
+                                </div>
+                                <div class="summary-row discount">
+                                    <span>vybe launch pass discount</span>
+                                    <span id="bag-discount">-₹0</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>payable total</span>
+                                    <span id="bag-total">₹1</span>
+                                </div>
                             </div>
 
-                            <div class="qr-panel">
-                                <p><strong>scan to pay with any upi app</strong></p>
-                                <img src="images/qr-upi.jpg" alt="Shubham Sharma UPI QR code for checkout">
-                                <p>Shubham Sharma · GPay / PhonePe / Paytm</p>
-                            </div>
+                            <form class="checkout-box" id="checkout-form" novalidate>
+                                <div class="field">
+                                    <label for="co-name">full name</label>
+                                    <input id="co-name" name="name" type="text" placeholder="your full name" required>
+                                </div>
+                                <div class="field">
+                                    <label for="co-phone">phone number</label>
+                                    <input id="co-phone" name="phone" type="tel" placeholder="10-digit mobile number" required>
+                                </div>
+                                <div class="field">
+                                    <label for="co-email">email address</label>
+                                    <input id="co-email" name="email" type="email" placeholder="you@example.com" required>
+                                </div>
+                                <div class="field">
+                                    <label for="co-address">delivery address</label>
+                                    <input id="co-address" name="address" type="text" placeholder="hostel / flat, street, city" required>
+                                </div>
 
-                            <div class="form-status" id="checkout-error" role="alert"></div>
+                                <div class="qr-panel">
+                                    <p><strong>scan to pay with any upi app</strong></p>
+                                    <img src="${BASE}images/qr-upi.jpg" alt="Shubham Sharma UPI QR code for checkout">
+                                    <p>Shubham Sharma · GPay / PhonePe / Paytm</p>
+                                </div>
 
-                            <button class="btn-primary" id="place-order-btn" type="submit">
-                                i've paid · place order
-                            </button>
-                        </form>
+                                <div class="form-status" id="checkout-error" role="alert"></div>
+
+                                <button class="btn-primary" id="place-order-btn" type="submit">
+                                    i've paid · place order
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="order-confirmed-card" id="order-confirmed-card" aria-live="polite">
+                            <div class="check-circle" aria-hidden="true">✓</div>
+                            <h3 style="text-transform:lowercase; font-size:28px;">payment confirmed!</h3>
+                            <p id="order-ref-line" style="color:#aaa6a6; font-size:13px; margin:6px 0 12px;"></p>
+                            <p style="font-size:17px; color:#b7f5cf; font-weight:600; margin:0 0 16px;">
+                                wait till 30th february for your order to arrive.
+                            </p>
+                            <button class="btn-ghost" id="order-done-btn" type="button">keep exploring →</button>
+                        </div>
                     </div>
+                </aside>
+            `;
+            document.body.appendChild(wrap);
 
-                    <div class="order-confirmed-card" id="order-confirmed-card" aria-live="polite">
-                        <div class="check-circle" aria-hidden="true">✓</div>
-                        <h3 style="text-transform:lowercase; font-size:28px;">payment confirmed!</h3>
-                        <p id="order-ref-line" style="color:#aaa6a6; font-size:13px; margin:6px 0 12px;"></p>
-                        <p style="font-size:17px; color:#b7f5cf; font-weight:600; margin:0 0 16px;">
-                            wait till 30th february for your order to arrive.
-                        </p>
-                        <button class="btn-ghost" id="order-done-btn" type="button">keep exploring →</button>
+            document.querySelector("#bag-close-btn").addEventListener("click", () => window.VybeBag.close());
+            document.querySelector("#bag-backdrop").addEventListener("click", () => window.VybeBag.close());
+
+            const checkoutForm = document.querySelector("#checkout-form");
+            const placeBtn = document.querySelector("#place-order-btn");
+            const errBox = document.querySelector("#checkout-error");
+            const confirmedCard = document.querySelector("#order-confirmed-card");
+
+            checkoutForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                errBox.className = "form-status";
+                errBox.textContent = "";
+
+                const name = document.querySelector("#co-name").value.trim();
+                const phone = document.querySelector("#co-phone").value.trim();
+                const email = document.querySelector("#co-email").value.trim();
+                const addr = document.querySelector("#co-address").value.trim();
+
+                if (!name || phone.length < 8 || !email.includes("@") || !addr) {
+                    errBox.textContent = "please fill your name, valid phone, email, and delivery address first.";
+                    errBox.classList.add("is-visible", "is-error");
+                    return;
+                }
+
+                placeBtn.disabled = true;
+                placeBtn.textContent = "verifying upi confirmation...";
+
+                window.setTimeout(() => {
+                    const orderId = "VYBE-" + Math.floor(1000 + Math.random() * 9000);
+                    document.querySelector("#order-ref-line").textContent = `order ${orderId} · booked for ${name.toLowerCase()}`;
+                    document.querySelector("#bag-active-state").hidden = true;
+                    confirmedCard.classList.add("is-visible");
+                    launchMultiWaveHearts();
+                    saveBag([]);
+                    updateHeaderCounts(0);
+                    placeBtn.disabled = false;
+                    placeBtn.textContent = "i've paid · place order";
+                    checkoutForm.reset();
+                }, 1250);
+            });
+
+            document.querySelector("#order-done-btn").addEventListener("click", () => {
+                confirmedCard.classList.remove("is-visible");
+                window.VybeBag.close();
+                renderBagUI();
+            });
+        }
+
+        /* ₹1 Launch Pass Celebration Modal triggered by bottom-left VyBE footer logo */
+        if (!document.querySelector("#vybe-pass-modal")) {
+            const modal = document.createElement("div");
+            modal.className = "pass-modal-backdrop";
+            modal.id = "vybe-pass-modal";
+            modal.setAttribute("role", "dialog");
+            modal.setAttribute("aria-modal", "true");
+            modal.setAttribute("aria-labelledby", "pass-modal-title");
+            modal.innerHTML = `
+                <div class="pass-modal-card">
+                    <p class="section-label">secret vybe pass unlocked</p>
+                    <h2 id="pass-modal-title" style="font-size:30px; text-transform:lowercase;">rent any look today for</h2>
+                    <div class="pass-price-pop">₹1</div>
+                    <p style="color:#c8c4c4; font-size:15px; margin:0 0 22px;">
+                        add any occasion kit, upper, lower, or accessory to your bag — your launch pass auto-applies at checkout.
+                    </p>
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <a class="btn-primary" href="${BASE}wardrobe/">shop wardrobe now →</a>
+                        <button class="btn-ghost" type="button" id="close-pass-modal">nice!</button>
                     </div>
                 </div>
-            </aside>
-        `;
-        document.body.appendChild(wrap);
+            `;
+            document.body.appendChild(modal);
 
-        document.querySelector("#bag-close-btn").addEventListener("click", () => window.VybeBag.close());
-        document.querySelector("#bag-backdrop").addEventListener("click", () => window.VybeBag.close());
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") window.VybeBag.close();
-        });
-
-        const checkoutForm = document.querySelector("#checkout-form");
-        const placeBtn = document.querySelector("#place-order-btn");
-        const errBox = document.querySelector("#checkout-error");
-        const confirmedCard = document.querySelector("#order-confirmed-card");
-
-        checkoutForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            errBox.className = "form-status";
-            errBox.textContent = "";
-
-            const name = document.querySelector("#co-name").value.trim();
-            const phone = document.querySelector("#co-phone").value.trim();
-            const email = document.querySelector("#co-email").value.trim();
-            const addr = document.querySelector("#co-address").value.trim();
-
-            if (!name || phone.length < 8 || !email.includes("@") || !addr) {
-                errBox.textContent = "please fill your name, valid phone, email, and delivery address first.";
-                errBox.classList.add("is-visible", "is-error");
-                return;
-            }
-
-            placeBtn.disabled = true;
-            placeBtn.textContent = "verifying upi confirmation...";
-
-            window.setTimeout(() => {
-                const orderId = "VYBE-" + Math.floor(1000 + Math.random() * 9000);
-                document.querySelector("#order-ref-line").textContent = `order ${orderId} · booked for ${name.toLowerCase()}`;
-                document.querySelector("#bag-active-state").hidden = true;
-                confirmedCard.classList.add("is-visible");
-                launchHeartBurst();
-                saveBag([]);
-                updateHeaderCounts(0);
-                placeBtn.disabled = false;
-                placeBtn.textContent = "i've paid · place order";
-                checkoutForm.reset();
-            }, 1300);
-        });
-
-        document.querySelector("#order-done-btn").addEventListener("click", () => {
-            confirmedCard.classList.remove("is-visible");
-            window.VybeBag.close();
-            renderBagUI();
-        });
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal || e.target.id === "close-pass-modal") {
+                    modal.classList.remove("is-open");
+                }
+            });
+        }
     }
 
     function updateHeaderCounts(totalItems) {
@@ -277,7 +369,7 @@
             const row = document.createElement("div");
             row.className = "bag-item";
             const thumb = item.image
-                ? `<img src="${item.image}" alt="${item.name}">`
+                ? `<img src="${BASE}${item.image}" alt="${item.name}">`
                 : `<div class="product-svg-stage" style="padding:6px;">${window.renderGarmentSvg(item.art, item.accent)}</div>`;
 
             row.innerHTML = `
@@ -308,37 +400,31 @@
         document.querySelector("#bag-total").textContent = formatInr(payable);
     }
 
-    /* Resume-inspired 38-heart burst easter egg */
-    function launchHeartBurst() {
-        const burst = document.createElement("div");
-        const heartColors = ["#ff684b", "#ff9770", "#f0eeee", "#f2a7a1", "#f14a7d"];
-        burst.className = "heart-burst";
-
-        for (let i = 0; i < 38; i += 1) {
-            const heart = document.createElement("span");
-            const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.35;
-            const distance = 140 + Math.random() * 680;
-            heart.className = "heart-particle";
-            heart.textContent = "♥";
-            heart.style.setProperty("--heart-color", heartColors[i % heartColors.length]);
-            heart.style.setProperty("--heart-size", `${14 + Math.random() * 26}px`);
-            heart.style.setProperty("--heart-x", `${Math.cos(angle) * distance}px`);
-            heart.style.setProperty("--heart-y", `${Math.sin(angle) * distance}px`);
-            heart.style.setProperty("--heart-rotate", `${-180 + Math.random() * 360}deg`);
-            heart.style.animationDelay = `${Math.random() * 0.13}s`;
-            burst.appendChild(heart);
-        }
-
-        document.body.appendChild(burst);
-        window.setTimeout(() => burst.remove(), 1600);
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
-        injectBagDrawer();
+        injectSharedModals();
         renderBagUI();
 
         document.querySelectorAll("[data-open-bag]").forEach((btn) => {
             btn.addEventListener("click", () => window.VybeBag.open());
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                window.VybeBag.close();
+                const passModal = document.querySelector("#vybe-pass-modal");
+                if (passModal) passModal.classList.remove("is-open");
+                return;
+            }
+            /* Spacebar replays the multi-wave heart burst + fast scroll to top when not typing */
+            if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                const tag = document.activeElement ? document.activeElement.tagName : "";
+                const role = document.activeElement ? document.activeElement.getAttribute("role") : "";
+                if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(tag) && role !== "button") {
+                    e.preventDefault();
+                    launchMultiWaveHearts();
+                    fastScrollToTop();
+                }
+            }
         });
 
         /* Mobile menu toggle */
@@ -367,20 +453,31 @@
             reveals.forEach((el) => el.classList.add("is-revealed"));
         }
 
-        /* Back to top & Resume love-easter-egg */
+        /* Back to top */
         const backToTop = document.querySelector("#back-to-top");
         if (backToTop) {
             backToTop.addEventListener("click", (e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                fastScrollToTop();
             });
         }
 
+        /* Made w/ love multi-wave hearts + fast scroll */
         const loveBtn = document.querySelector("#love-easter-egg");
         if (loveBtn) {
             loveBtn.addEventListener("click", () => {
-                launchHeartBurst();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                launchMultiWaveHearts();
+                fastScrollToTop();
+            });
+        }
+
+        /* Footer VyBE logo ₹1 pass animation */
+        const passBtn = document.querySelector("#vybe-pass-trigger");
+        if (passBtn) {
+            passBtn.addEventListener("click", () => {
+                const modal = document.querySelector("#vybe-pass-modal");
+                if (modal) modal.classList.add("is-open");
+                spawnHeartWave(20, 1.1, 120, 460);
             });
         }
     });

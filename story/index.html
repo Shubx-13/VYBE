@@ -1,34 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="../">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>story &amp; philosophy · VYBE</title>
-    <meta name="description" content="The story behind VYBE, an everyday fashion-rental marketplace by Shubham Sharma. Discover, rent, wear, return, repeat.">
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="description" content="The founder story and philosophy behind VYBE, an everyday fashion-rental marketplace by Shubham Sharma.">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/catalog-data.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/catalog-data.js" defer></script>
+    <script src="../js/app.js" defer></script>
     <script data-goatcounter="https://shub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="brand-link" href="index.html" aria-label="VYBE home">
-            <img class="brand-logo" src="images/vybe-logo.png" alt="VYBE logo">
+        <a class="brand-link" href="../" aria-label="VYBE home">
+            <img class="brand-logo" src="../images/vybe-logo.png" alt="VYBE logo">
             <span>
-                <span class="brand-text">vybe</span>
-                <span class="brand-sub">· keep your style moving</span>
+                <span class="brand-word-wrap">
+                    <span class="brand-text">vybe</span>
+                    <span class="brand-infinity" aria-hidden="true">
+                        <svg width="28" height="16" viewBox="0 0 32 18" fill="none">
+                            <defs>
+                                <linearGradient id="hdrInfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#FF3274"/>
+                                    <stop offset="35%" stop-color="#FF7649"/>
+                                    <stop offset="70%" stop-color="#B757C2"/>
+                                    <stop offset="100%" stop-color="#6739C0"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M9 14c-3.3 0-6-2.2-6-5s2.7-5 6-5c4.2 0 7.2 10 14 10 3.3 0 6-2.2 6-5s-2.7-5-6-5c-6.8 0-9.8 10-14 10z" stroke="url(#hdrInfGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </span>
+                <span class="brand-sub">keep your style moving</span>
             </span>
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-            <a href="index.html">00 · poster</a>
-            <a href="wardrobe.html">01 · wardrobe</a>
-            <a href="about.html" class="is-active">02 · story</a>
-            <a href="contact.html">03 · contact</a>
+            <a href="../">00 · home</a>
+            <a href="../wardrobe/">01 · wardrobe</a>
+            <a href="../story/" class="is-active">02 · story</a>
+            <a href="../contact/">03 · contact</a>
         </nav>
 
         <div class="header-actions">
@@ -41,14 +56,50 @@
     </header>
 
     <main>
+        <!-- Founder Section matching Shubx-13/Resume exact photo frame, hover & quote -->
         <section class="page-section no-border">
-            <p class="section-label">02 · story &amp; philosophy</p>
-            <h1 class="page-title">fashion should move with you, not sit in your cupboard.</h1>
-            <p class="lead-copy">
-                vybe is an original startup concept for an everyday fashion-rental marketplace created by shubham sharma (iimb bba dbe ’29). it grew from noticing a simple habit: people buy clothes for one occasion, wear them once or twice, and then stop repeating the same look.
-            </p>
+            <p class="section-label">01 · behind vybe</p>
 
-            <div class="psb-grid reveal-unit">
+            <div class="founder-hero-grid">
+                <div class="founder-copy">
+                    <h1 class="page-title">i build systems, learn by doing, and make things work.</h1>
+                    <p>
+                        i am shubham sharma, a first-year bba dbe student from mumbai learning management through practical work, real experiments, and the systems behind them.
+                    </p>
+                    <p>
+                        vybe started from noticing a simple everyday pattern: people buy occasion outfits for dates, concerts, parties, or trips, wear them once or twice, and leave them sitting in cupboards.
+                    </p>
+                    <p>
+                        instead of treating fashion as static ownership, vybe turns every wardrobe into a repeatable loop — discover, rent, wear, return, and repeat.
+                    </p>
+
+                    <div class="founder-pillars">
+                        <p><span>learn by doing.</span> practical work teaches faster than assumptions.</p>
+                        <p><span>build what works.</span> good systems make effort repeatable.</p>
+                        <p><span>keep giving.</span> strength grows when you show up for people.</p>
+                    </div>
+                </div>
+
+                <div class="founder-photo-wrap">
+                    <a class="hero-photo-link" href="https://www.linkedin.com/in/shubx13/" target="_blank" rel="noopener noreferrer" aria-label="Visit Shubham Sharma's LinkedIn profile">
+                        <div class="hero-photo-frame">
+                            <img src="../images/shubham-portrait.webp" alt="Shubham Sharma standing beside bright bougainvillea" decoding="async">
+                        </div>
+                    </a>
+
+                    <div class="hero-quote">
+                        <p><em>“Sometimes you <strong>BECOME</strong> what you don't want to be..</em></p>
+                        <p><em>But maybe it's the <strong>JOURNEY</strong> you need to cross to <strong>BECOME</strong> what you want to be.”</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section reveal-unit">
+            <p class="section-label">02 · story &amp; philosophy</p>
+            <h2 class="section-heading">fashion should <span class="gradient-text">move</span> with you, not sit in your cupboard.</h2>
+
+            <div class="psb-grid">
                 <article class="psb-card">
                     <span>01 · problem</span>
                     <h3>bought once, rarely reused.</h3>
@@ -101,13 +152,12 @@
                     <p>hassle-free and easy pickup.</p>
                 </article>
                 <article class="way-card">
-                    <div class="way-icon-ring"><div class="way-icon-inner"><svg width="28" height="28" viewBox="0 0 32 18" fill="none" stroke="url(#aboutInfGrad)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="aboutInfGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f4592f"/><stop offset="50%" stop-color="#f14a7d"/><stop offset="100%" stop-color="#6d20c6"/></linearGradient></defs><path d="M9 14c-3.3 0-6-2.2-6-5s2.7-5 6-5c4.2 0 7.2 10 14 10 3.3 0 6-2.2 6-5s-2.7-5-6-5c-6.8 0-9.8 10-14 10z"/></svg></div></div>
+                    <div class="way-icon-ring"><div class="way-icon-inner"><svg width="28" height="28" viewBox="0 0 32 18" fill="none" stroke="url(#aboutInfGrad)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="aboutInfGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF3274"/><stop offset="35%" stop-color="#FF7649"/><stop offset="70%" stop-color="#B757C2"/><stop offset="100%" stop-color="#6739C0"/></linearGradient></defs><path d="M9 14c-3.3 0-6-2.2-6-5s2.7-5 6-5c4.2 0 7.2 10 14 10 3.3 0 6-2.2 6-5s-2.7-5-6-5c-6.8 0-9.8 10-14 10z"/></svg></div></div>
                     <h3>repeat</h3>
                     <p>new moments. new you.</p>
                 </article>
             </div>
 
-            <!-- Resume-inspired interactive flip card -->
             <div class="story-flip" id="about-flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Tap to flip between VYBE concept and lesson">
                 <div class="story-flip-inner">
                     <div class="story-flip-face">
@@ -138,7 +188,7 @@
 
             <div class="provenance-grid">
                 <div class="provenance-poster">
-                    <img src="images/poster-preview.jpg" alt="Original VYBE Canva startup poster">
+                    <img src="../images/poster-preview.jpg" alt="Original VYBE Canva startup poster">
                 </div>
                 <div>
                     <h3 style="font-size:28px; text-transform:lowercase;">built from original vybe brand assets</h3>
@@ -148,7 +198,7 @@
                     <div style="display:flex; flex-wrap:wrap; gap:12px;">
                         <a class="btn-primary" href="https://canva.link/lit1d4dqijekcoz" target="_blank" rel="noopener noreferrer">canva viewing link ↗</a>
                         <a class="btn-ghost" href="https://drive.google.com/drive/folders/1Yg8CGGb4vfco3juZ2ojrAVXZeWZb2hdg?usp=sharing" target="_blank" rel="noopener noreferrer">google drive folder ↗</a>
-                        <a class="btn-ghost" href="wardrobe.html">open wardrobe →</a>
+                        <a class="btn-ghost" href="../wardrobe/">open wardrobe →</a>
                     </div>
                 </div>
             </div>
@@ -156,7 +206,10 @@
     </main>
 
     <footer class="site-footer">
-        <p class="footer-meta">vybe · shubham sharma · roll 26121224</p>
+        <button class="footer-vybe-btn" id="vybe-pass-trigger" type="button" aria-label="Unlock VYBE launch pass">
+            <img src="../images/vybe-logo.png" alt="VYBE logo">
+            <span>vybe</span>
+        </button>
         <button class="footer-signature" id="love-easter-egg" type="button">made w/ love, by shub &lt;3</button>
         <a class="back-to-top" href="#top" id="back-to-top">back to top ↑</a>
     </footer>

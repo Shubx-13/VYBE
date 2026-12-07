@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/poster.css">
     <script src="js/catalog-data.js" defer></script>
@@ -21,19 +21,34 @@
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="brand-link" href="index.html" aria-label="VYBE home">
+        <a class="brand-link" href="./" aria-label="VYBE home">
             <img class="brand-logo" src="images/vybe-logo.png" alt="VYBE logo">
             <span>
-                <span class="brand-text">vybe</span>
-                <span class="brand-sub">· keep your style moving</span>
+                <span class="brand-word-wrap">
+                    <span class="brand-text">vybe</span>
+                    <span class="brand-infinity" aria-hidden="true">
+                        <svg width="28" height="16" viewBox="0 0 32 18" fill="none">
+                            <defs>
+                                <linearGradient id="hdrInfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#FF3274"/>
+                                    <stop offset="35%" stop-color="#FF7649"/>
+                                    <stop offset="70%" stop-color="#B757C2"/>
+                                    <stop offset="100%" stop-color="#6739C0"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M9 14c-3.3 0-6-2.2-6-5s2.7-5 6-5c4.2 0 7.2 10 14 10 3.3 0 6-2.2 6-5s-2.7-5-6-5c-6.8 0-9.8 10-14 10z" stroke="url(#hdrInfGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </span>
+                <span class="brand-sub">keep your style moving</span>
             </span>
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-            <a href="index.html" class="is-active">00 · poster</a>
-            <a href="wardrobe.html">01 · wardrobe</a>
-            <a href="about.html">02 · story</a>
-            <a href="contact.html">03 · contact</a>
+            <a href="./" class="is-active">00 · home</a>
+            <a href="wardrobe/">01 · wardrobe</a>
+            <a href="story/">02 · story</a>
+            <a href="contact/">03 · contact</a>
         </nav>
 
         <div class="header-actions">
@@ -49,90 +64,121 @@
         <section class="poster-shell" aria-label="Interactive VYBE poster">
             <h1 class="sr-only">VYBE — Choose the look. As per moment.</h1>
 
-            <!-- Desktop / Tablet: 100% faithful live-layered interactive poster -->
-            <div class="poster-frame">
-                <div class="poster-stage" id="poster-stage">
-                    <img class="poster-base-img" src="images/poster/poster-clean-base.jpg" alt="VYBE poster featuring Dinner Date, Concert, Party, Long Trip, and Night Out fashion rental looks">
+            <!-- Option B Desktop Layout: Wider centered stage + vertical architectural side rails -->
+            <div class="poster-option-b">
+                <div class="poster-side-rail left" aria-hidden="true">00 · keep your style moving</div>
 
-                    <!-- Animated S-curve ribbon shimmer overlay -->
-                    <svg class="poster-ribbon-svg" viewBox="0 0 1024 1536" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="vybeRibbonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#f4592f"/>
-                                <stop offset="35%" stop-color="#f14a7d"/>
-                                <stop offset="70%" stop-color="#6d20c6"/>
-                                <stop offset="100%" stop-color="#2c38c6"/>
-                            </linearGradient>
-                        </defs>
-                        <path class="ribbon-glow-path" d="M 902,192 C 835,280 510,330 475,455 C 445,565 765,610 812,735 C 845,830 510,855 435,935 C 365,1010 515,1145 730,1152 C 860,1156 912,1080 875,975"/>
-                    </svg>
+                <div class="poster-frame">
+                    <div class="poster-stage" id="poster-stage">
+                        <img class="poster-base-img" src="images/poster/poster-clean-base.jpg" alt="VYBE poster featuring Dinner Date, Concert, Party, Long Trip, and Night Out fashion rental looks">
 
-                    <!-- Top-left VyBE brand block hotspot -->
-                    <a class="poster-brand-hotspot" href="about.html" aria-label="VyBE brand story and philosophy"></a>
+                        <!-- Animated S-curve 4-color gradient shimmer overlay -->
+                        <svg class="poster-ribbon-svg" viewBox="0 0 1024 1536" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="vybeRibbonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FF3274"/>
+                                    <stop offset="35%" stop-color="#FF7649"/>
+                                    <stop offset="68%" stop-color="#B757C2"/>
+                                    <stop offset="100%" stop-color="#6739C0"/>
+                                </linearGradient>
+                            </defs>
+                            <path class="ribbon-glow-path" d="M 902,192 C 835,280 510,330 475,455 C 445,565 765,610 812,735 C 845,830 510,855 435,935 C 365,1010 515,1145 730,1152 C 860,1156 912,1080 875,975"/>
+                        </svg>
 
-                    <!-- Left Hero Headline & #Slay! parallax layer -->
-                    <div class="poster-headline-zone" aria-hidden="true">
-                        <span class="poster-slay-spark">45+ curated looks · click any moment →</span>
-                    </div>
+                        <!-- Top-left VyBE brand block hotspot -->
+                        <a class="poster-brand-hotspot" href="story/" aria-label="VyBE brand story and philosophy"></a>
 
-                    <!-- 5 Interactive Occasion Hotspots -->
-                    <a class="occasion-hotspot occ-dinner" href="wardrobe.html?occasion=dinner-date" aria-label="Dinner Date — explore Dinner Date wardrobe kits">
-                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
-                        <span class="occasion-chip-float">dinner date kits →</span>
-                    </a>
+                        <!-- Left Hero Headline & #Slay! parallax layer -->
+                        <div class="poster-headline-zone" aria-hidden="true">
+                            <span class="poster-slay-spark">45+ curated looks · tap any moment →</span>
+                        </div>
 
-                    <a class="occasion-hotspot occ-concert" href="wardrobe.html?occasion=concert" aria-label="Concert — explore Concert wardrobe kits">
-                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
-                        <span class="occasion-chip-float">concert kits →</span>
-                    </a>
-
-                    <a class="occasion-hotspot occ-party" href="wardrobe.html?occasion=party" aria-label="Party — explore Party wardrobe kits">
-                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
-                        <span class="occasion-chip-float">party kits →</span>
-                    </a>
-
-                    <a class="occasion-hotspot occ-trip" href="wardrobe.html?occasion=long-trip" aria-label="Long Trip — explore Long Trip wardrobe kits">
-                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
-                        <span class="occasion-chip-float">long trip kits →</span>
-                    </a>
-
-                    <a class="occasion-hotspot occ-night" href="wardrobe.html?occasion=night-out" aria-label="Night Out — explore Night Out wardrobe kits">
-                        <span class="occasion-pin-pulse" aria-hidden="true"></span>
-                        <span class="occasion-chip-float">night out kits →</span>
-                    </a>
-
-                    <!-- Bottom-left Flip Manifesto -->
-                    <button class="poster-flip-zone" id="poster-flip-quote" type="button" aria-pressed="false" aria-label="Flip poster manifesto quote to read VYBE philosophy">
-                        <span class="poster-flip-inner">
-                            <span class="poster-flip-front">
-                                <span class="flip-hint-pill">tap to flip ↻</span>
+                        <!-- 5 Organic Silhouette Cutout Hover Layers (ZERO rectangular boxes!) -->
+                        <a class="occasion-hotspot occ-dinner" href="wardrobe/?occasion=dinner-date" aria-label="Dinner Date — explore Dinner Date wardrobe kits">
+                            <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                            <span class="cutout-lift-wrap">
+                                <span class="cutout-lift-clip">
+                                    <img src="images/poster/poster-clean-base.jpg" alt="" aria-hidden="true">
+                                </span>
                             </span>
-                            <span class="poster-flip-back">
-                                <strong>think. create. innovate.</strong>
-                                <p>people buy outfits for one occasion, wear them once, and let them sit in cupboards.</p>
-                                <p style="color:#ff9770;">vybe keeps your style moving → tap again</p>
+                            <span class="occasion-chip-float">dinner date kits →</span>
+                        </a>
+
+                        <a class="occasion-hotspot occ-concert" href="wardrobe/?occasion=concert" aria-label="Concert — explore Concert wardrobe kits">
+                            <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                            <span class="cutout-lift-wrap">
+                                <span class="cutout-lift-clip">
+                                    <img src="images/poster/poster-clean-base.jpg" alt="" aria-hidden="true">
+                                </span>
                             </span>
-                        </span>
-                    </button>
+                            <span class="occasion-chip-float">concert kits →</span>
+                        </a>
 
-                    <!-- Bottom-right THE VYBE WAY 5 interactive step rings -->
-                    <div class="vybe-way-hotspots" role="group" aria-label="The VYBE Way 5 steps">
-                        <button class="way-step-btn" type="button" data-step="discover" aria-label="Step 1: Discover"></button>
-                        <button class="way-step-btn" type="button" data-step="rent" aria-label="Step 2: Rent"></button>
-                        <button class="way-step-btn" type="button" data-step="wear" aria-label="Step 3: Wear"></button>
-                        <button class="way-step-btn" type="button" data-step="return" aria-label="Step 4: Return"></button>
-                        <button class="way-step-btn" type="button" data-step="repeat" aria-label="Step 5: Repeat"></button>
-                    </div>
-                    <div class="way-live-caption" id="way-live-caption" aria-live="polite">hover or tap any step above ↑</div>
+                        <a class="occasion-hotspot occ-party" href="wardrobe/?occasion=party" aria-label="Party — explore Party wardrobe kits">
+                            <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                            <span class="cutout-lift-wrap">
+                                <span class="cutout-lift-clip">
+                                    <img src="images/poster/poster-clean-base.jpg" alt="" aria-hidden="true">
+                                </span>
+                            </span>
+                            <span class="occasion-chip-float">party kits →</span>
+                        </a>
 
-                    <!-- Clean replacement CTA where App Store / Google Play badges were removed -->
-                    <div class="poster-wardrobe-cta">
-                        <a class="poster-cta-main" href="wardrobe.html">explore wardrobe →</a>
+                        <a class="occasion-hotspot occ-trip" href="wardrobe/?occasion=long-trip" aria-label="Long Trip — explore Long Trip wardrobe kits">
+                            <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                            <span class="cutout-lift-wrap">
+                                <span class="cutout-lift-clip">
+                                    <img src="images/poster/poster-clean-base.jpg" alt="" aria-hidden="true">
+                                </span>
+                            </span>
+                            <span class="occasion-chip-float">long trip kits →</span>
+                        </a>
+
+                        <a class="occasion-hotspot occ-night" href="wardrobe/?occasion=night-out" aria-label="Night Out — explore Night Out wardrobe kits">
+                            <span class="occasion-pin-pulse" aria-hidden="true"></span>
+                            <span class="cutout-lift-wrap">
+                                <span class="cutout-lift-clip">
+                                    <img src="images/poster/poster-clean-base.jpg" alt="" aria-hidden="true">
+                                </span>
+                            </span>
+                            <span class="occasion-chip-float">night out kits →</span>
+                        </a>
+
+                        <!-- Bottom-left Flip Manifesto -->
+                        <button class="poster-flip-zone" id="poster-flip-quote" type="button" aria-pressed="false" aria-label="Flip poster manifesto quote to read VYBE philosophy">
+                            <span class="poster-flip-inner">
+                                <span class="poster-flip-front">
+                                    <span class="flip-hint-pill">tap to flip ↻</span>
+                                </span>
+                                <span class="poster-flip-back">
+                                    <strong>think. create. innovate.</strong>
+                                    <p>people buy outfits for one occasion, wear them once, and let them sit in cupboards.</p>
+                                    <p style="color:#FF7649;">vybe keeps your style moving → tap again</p>
+                                </span>
+                            </span>
+                        </button>
+
+                        <!-- Bottom-right THE VYBE WAY 5 circular step rings -->
+                        <div class="vybe-way-hotspots" role="group" aria-label="The VYBE Way 5 steps">
+                            <button class="way-step-btn" type="button" data-step="discover" aria-label="Step 1: Discover"></button>
+                            <button class="way-step-btn" type="button" data-step="rent" aria-label="Step 2: Rent"></button>
+                            <button class="way-step-btn" type="button" data-step="wear" aria-label="Step 3: Wear"></button>
+                            <button class="way-step-btn" type="button" data-step="return" aria-label="Step 4: Return"></button>
+                            <button class="way-step-btn" type="button" data-step="repeat" aria-label="Step 5: Repeat"></button>
+                        </div>
+                        <div class="way-live-caption" id="way-live-caption" aria-live="polite">hover or tap any step above ↑</div>
+
+                        <!-- Clean replacement CTA where App Store / Google Play badges were removed -->
+                        <div class="poster-wardrobe-cta">
+                            <a class="poster-cta-main" href="wardrobe/">explore wardrobe →</a>
+                        </div>
                     </div>
                 </div>
+
+                <div class="poster-side-rail right" aria-hidden="true">discover · rent · wear · return · repeat</div>
             </div>
 
-            <!-- Mobile Reflow: Preserves poster aesthetics & readable 360px flow -->
+            <!-- Mobile Reflow: Isolated Cutout Cards on Dark Spotlight -->
             <div class="poster-mobile-flow">
                 <div class="mobile-poster-top">
                     <img src="images/vybe-logo.png" alt="VYBE logo">
@@ -142,13 +188,13 @@
                 <div class="mobile-poster-headline">
                     <p class="m-kicker">CHOOSE</p>
                     <p class="m-big">THE LOOK.</p>
-                    <p class="m-moment"><span style="color:#f4592f;">AS PER</span> <span style="color:#6d20c6;">MOMENT.</span></p>
-                    <p class="m-slay">#Slay!</p>
+                    <p class="m-moment"><span class="gradient-text">AS PER MOMENT.</span></p>
+                    <p class="m-slay gradient-text">#Slay!</p>
                 </div>
 
                 <div class="mobile-occasion-rail">
-                    <a class="mobile-occ-card" href="wardrobe.html?occasion=dinner-date" style="--occ-color:#f14a7d;">
-                        <img src="images/poster/scene-dinner-date.jpg" alt="Dinner Date outfit look">
+                    <a class="mobile-occ-card" href="wardrobe/?occasion=dinner-date" style="--occ-color:#FF3274;">
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-dinner.png" alt="Dinner Date look"></div>
                         <div>
                             <h3>DINNER DATE ?</h3>
                             <p>We have your back for your Premium drip !</p>
@@ -156,8 +202,8 @@
                         </div>
                     </a>
 
-                    <a class="mobile-occ-card" href="wardrobe.html?occasion=concert" style="--occ-color:#2c38c6;">
-                        <img src="images/poster/scene-concert.jpg" alt="Concert outfit look">
+                    <a class="mobile-occ-card" href="wardrobe/?occasion=concert" style="--occ-color:#6739C0;">
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-concert.png" alt="Concert look"></div>
                         <div>
                             <h3>CONCERT ?</h3>
                             <p>Just have the perfect attire!</p>
@@ -165,8 +211,8 @@
                         </div>
                     </a>
 
-                    <a class="mobile-occ-card" href="wardrobe.html?occasion=party" style="--occ-color:#f4592f;">
-                        <img src="images/poster/scene-party.jpg" alt="Party outfit look">
+                    <a class="mobile-occ-card" href="wardrobe/?occasion=party" style="--occ-color:#FF7649;">
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-party.png" alt="Party look"></div>
                         <div>
                             <h3>PARTY ?</h3>
                             <p>One night. One killer look</p>
@@ -174,8 +220,8 @@
                         </div>
                     </a>
 
-                    <a class="mobile-occ-card" href="wardrobe.html?occasion=long-trip" style="--occ-color:#2c38c6;">
-                        <img src="images/poster/scene-long-trip.jpg" alt="Long Trip outfit look">
+                    <a class="mobile-occ-card" href="wardrobe/?occasion=long-trip" style="--occ-color:#2c38c6;">
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-trip.png" alt="Long Trip look"></div>
                         <div>
                             <h3>LONG TRIP?</h3>
                             <p>Comfortable. Cool. Always on the go.</p>
@@ -183,8 +229,8 @@
                         </div>
                     </a>
 
-                    <a class="mobile-occ-card" href="wardrobe.html?occasion=night-out" style="--occ-color:#f14a7d;">
-                        <img src="images/poster/scene-night-out.jpg" alt="Night Out outfit look">
+                    <a class="mobile-occ-card" href="wardrobe/?occasion=night-out" style="--occ-color:#B757C2;">
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-night.png" alt="Night Out look"></div>
                         <div>
                             <h3>NIGHT OUT?</h3>
                             <p>Sharp. Statement. Unforgettable.</p>
@@ -195,7 +241,7 @@
 
                 <div class="mobile-poster-bottom">
                     <div class="mobile-quote-box">
-                        FASHION SHOULD <span style="color:#2c38c6;">MOVE</span> WITH YOU, NOT SIT IN YOUR CUPBOARD.
+                        FASHION SHOULD <span class="gradient-text">MOVE</span> WITH YOU, NOT SIT IN YOUR CUPBOARD.
                     </div>
                     <div class="mobile-way-pills">
                         <span>1 · discover</span>
@@ -204,23 +250,23 @@
                         <span>4 · return</span>
                         <span>5 · repeat ∞</span>
                     </div>
-                    <a class="btn-primary" href="wardrobe.html">explore full wardrobe →</a>
+                    <a class="btn-primary" href="wardrobe/">explore full wardrobe →</a>
                 </div>
             </div>
         </section>
 
-        <!-- Quick Occasion Launch Grid below Poster -->
+        <!-- 5 Isolated Woman Spotlight Cards (Zero Poster Crop Edges) -->
         <section class="page-section reveal-unit">
             <p class="section-label">01 · pick your moment</p>
             <h2 class="section-heading">five occasions, women's &amp; men's kits ready to rent.</h2>
             <p class="lead-copy">
-                explore curated full kits, uppers, lowers, belts, and accessories across every moment — built for effortless styling without buying once-worn clothes.
+                explore curated full kits, uppers, lowers, belts, and accessories across every moment — spotlighting each signature look without buying once-worn clothes.
             </p>
 
             <div class="moment-grid">
-                <a class="moment-card" href="wardrobe.html?occasion=dinner-date" style="--moment-color:#f14a7d;">
-                    <div class="moment-card-media">
-                        <img src="images/poster/scene-dinner-date.jpg" alt="Dinner Date curated look" loading="lazy">
+                <a class="moment-card" href="wardrobe/?occasion=dinner-date" style="--moment-color:#FF3274;">
+                    <div class="spotlight-stage">
+                        <img class="spotlight-cutout" src="images/poster/cutout-dinner.png" alt="Woman styled for Dinner Date in black satin slip dress" loading="lazy">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">dinner date ?</span>
@@ -229,9 +275,9 @@
                     </div>
                 </a>
 
-                <a class="moment-card" href="wardrobe.html?occasion=concert" style="--moment-color:#2c38c6;">
-                    <div class="moment-card-media">
-                        <img src="images/poster/scene-concert.jpg" alt="Concert curated look" loading="lazy">
+                <a class="moment-card" href="wardrobe/?occasion=concert" style="--moment-color:#6739C0;">
+                    <div class="spotlight-stage">
+                        <img class="spotlight-cutout" src="images/poster/cutout-concert.png" alt="Woman styled for Concert in graphic leather jacket and cargos" loading="lazy">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">concert ?</span>
@@ -240,9 +286,9 @@
                     </div>
                 </a>
 
-                <a class="moment-card" href="wardrobe.html?occasion=party" style="--moment-color:#f4592f;">
-                    <div class="moment-card-media">
-                        <img src="images/poster/scene-party.jpg" alt="Party curated look" loading="lazy">
+                <a class="moment-card" href="wardrobe/?occasion=party" style="--moment-color:#FF7649;">
+                    <div class="spotlight-stage">
+                        <img class="spotlight-cutout" src="images/poster/cutout-party.png" alt="Woman styled for Party in pink sequin dress" loading="lazy">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">party ?</span>
@@ -251,9 +297,9 @@
                     </div>
                 </a>
 
-                <a class="moment-card" href="wardrobe.html?occasion=long-trip" style="--moment-color:#2c38c6;">
-                    <div class="moment-card-media">
-                        <img src="images/poster/scene-long-trip.jpg" alt="Long Trip curated look" loading="lazy">
+                <a class="moment-card" href="wardrobe/?occasion=long-trip" style="--moment-color:#2c38c6;">
+                    <div class="spotlight-stage">
+                        <img class="spotlight-cutout" src="images/poster/cutout-trip.png" alt="Woman styled for Long Trip in linen overshirt and cargos" loading="lazy">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">long trip?</span>
@@ -262,9 +308,9 @@
                     </div>
                 </a>
 
-                <a class="moment-card" href="wardrobe.html?occasion=night-out" style="--moment-color:#f14a7d;">
-                    <div class="moment-card-media">
-                        <img src="images/poster/scene-night-out.jpg" alt="Night Out curated look" loading="lazy">
+                <a class="moment-card" href="wardrobe/?occasion=night-out" style="--moment-color:#B757C2;">
+                    <div class="spotlight-stage">
+                        <img class="spotlight-cutout" src="images/poster/cutout-night.png" alt="Woman styled for Night Out in blazer, corset, and leather pants" loading="lazy">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">night out?</span>
@@ -277,7 +323,10 @@
     </main>
 
     <footer class="site-footer">
-        <p class="footer-meta">vybe · shubham sharma · roll 26121224</p>
+        <button class="footer-vybe-btn" id="vybe-pass-trigger" type="button" aria-label="Unlock VYBE launch pass">
+            <img src="images/vybe-logo.png" alt="VYBE logo">
+            <span>vybe</span>
+        </button>
         <button class="footer-signature" id="love-easter-egg" type="button">made w/ love, by shub &lt;3</button>
         <a class="back-to-top" href="#top" id="back-to-top">back to top ↑</a>
     </footer>

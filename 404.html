@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,22 +7,32 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/catalog-data.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body id="top">
     <header class="site-header">
-        <a class="brand-link" href="index.html">
+        <a class="brand-link" href="./" aria-label="VYBE home">
             <img class="brand-logo" src="images/vybe-logo.png" alt="VYBE logo">
-            <span><span class="brand-text">vybe</span></span>
+            <span>
+                <span class="brand-word-wrap">
+                    <span class="brand-text">vybe</span>
+                    <span class="brand-infinity" aria-hidden="true">
+                        <svg width="28" height="16" viewBox="0 0 32 18" fill="none">
+                            <defs><linearGradient id="hdrInfGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF3274"/><stop offset="35%" stop-color="#FF7649"/><stop offset="70%" stop-color="#B757C2"/><stop offset="100%" stop-color="#6739C0"/></linearGradient></defs>
+                            <path d="M9 14c-3.3 0-6-2.2-6-5s2.7-5 6-5c4.2 0 7.2 10 14 10 3.3 0 6-2.2 6-5s-2.7-5-6-5c-6.8 0-9.8 10-14 10z" stroke="url(#hdrInfGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </span>
+            </span>
         </a>
         <nav class="site-nav" id="site-nav">
-            <a href="index.html">00 · poster</a>
-            <a href="wardrobe.html">01 · wardrobe</a>
-            <a href="about.html">02 · story</a>
-            <a href="contact.html">03 · contact</a>
+            <a href="./">00 · home</a>
+            <a href="wardrobe/">01 · wardrobe</a>
+            <a href="story/">02 · story</a>
+            <a href="contact/">03 · contact</a>
         </nav>
         <div class="header-actions">
             <button class="bag-trigger" type="button" data-open-bag><span>bag</span><span class="bag-count" data-bag-count>0</span></button>
@@ -36,14 +46,17 @@
             <h1 class="page-title">this page isn't in the cupboard.</h1>
             <p class="lead-copy" style="margin:14px auto 28px;">let's take you back to the live poster or browse all 45+ wardrobe pieces.</p>
             <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                <a class="btn-primary" href="index.html">back to poster →</a>
-                <a class="btn-ghost" href="wardrobe.html">explore wardrobe</a>
+                <a class="btn-primary" href="./">back to home →</a>
+                <a class="btn-ghost" href="wardrobe/">explore wardrobe</a>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p class="footer-meta">vybe · shubham sharma · roll 26121224</p>
+        <button class="footer-vybe-btn" id="vybe-pass-trigger" type="button" aria-label="Unlock VYBE launch pass">
+            <img src="images/vybe-logo.png" alt="VYBE logo">
+            <span>vybe</span>
+        </button>
         <button class="footer-signature" id="love-easter-egg" type="button">made w/ love, by shub &lt;3</button>
         <a class="back-to-top" href="#top" id="back-to-top">back to top ↑</a>
     </footer>
