@@ -642,6 +642,19 @@
 
     document.addEventListener("DOMContentLoaded", () => {
         injectSharedModals();
+
+        /* Floating top-right subtle Bag trigger shown only when header docks as right sidebar */
+        if (!document.querySelector("#floating-bag-corner")) {
+            const floatBag = document.createElement("button");
+            floatBag.id = "floating-bag-corner";
+            floatBag.type = "button";
+            floatBag.className = "bag-trigger floating-bag-corner";
+            floatBag.setAttribute("data-open-bag", "");
+            floatBag.setAttribute("aria-label", "open your vybe bag");
+            floatBag.innerHTML = '<span>bag</span><span class="bag-count" data-bag-count>0</span>';
+            document.body.appendChild(floatBag);
+        }
+
         renderBagUI();
 
         document.querySelectorAll("[data-open-bag]").forEach((btn) => {
@@ -678,10 +691,12 @@
 
         /* Resume-style Right-Side Floating Navigation Dock on Scroll (>= 1101px) */
         const siteHeader = document.querySelector(".site-header");
+        const floatBagBtn = document.querySelector("#floating-bag-corner");
         if (siteHeader) {
             const syncSidebarNav = () => {
                 const docked = window.innerWidth >= 1101 && window.scrollY > 140;
                 siteHeader.classList.toggle("nav-sidebar", docked);
+                if (floatBagBtn) floatBagBtn.classList.toggle("is-visible", docked);
             };
             syncSidebarNav();
             window.addEventListener("scroll", syncSidebarNav, { passive: true });
