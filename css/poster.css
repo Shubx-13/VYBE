@@ -280,6 +280,7 @@
 }
 
 .poster-flip-inner {
+    display: block;
     position: relative;
     width: 100%;
     height: 100%;
@@ -293,6 +294,7 @@
 
 .poster-flip-front,
 .poster-flip-back {
+    display: block;
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
@@ -301,15 +303,16 @@
 
 .flip-hint-pill {
     position: absolute;
-    right: 6px;
-    bottom: 4px;
-    padding: 3px 9px;
+    right: 10px;
+    bottom: 8px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: #070707;
     color: #ffffff;
     font-size: 10px;
     font-weight: 600;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.2s ease;
 }
 
@@ -343,36 +346,39 @@
     color: #e6e0d6;
 }
 
-/* Bottom-right THE VYBE WAY 5 circular step rings (no square boxes!) */
+/* Bottom-right THE VYBE WAY 5 circular step rings — exact pixel centers on 1024x1536 poster */
 .vybe-way-hotspots {
     position: absolute;
-    left: 46%;
-    top: 80.2%;
-    width: 53%;
-    height: 10.5%;
+    inset: 0;
     z-index: 8;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.5%;
-    align-items: center;
-    justify-items: center;
+    pointer-events: none;
 }
 
 .way-step-btn {
-    width: 72%;
+    position: absolute;
+    top: 83.7%;
+    width: 8.2%;
     aspect-ratio: 1;
     background: transparent;
-    border: 2px solid transparent;
+    border: 2.5px solid transparent;
     border-radius: 50%;
     cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
     transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
+
+.way-step-btn[data-step="discover"] { left: 51.0%; }
+.way-step-btn[data-step="rent"]     { left: 61.75%; }
+.way-step-btn[data-step="wear"]     { left: 72.5%; }
+.way-step-btn[data-step="return"]   { left: 83.25%; }
+.way-step-btn[data-step="repeat"]   { left: 93.9%; }
 
 .way-step-btn:hover,
 .way-step-btn.is-active {
     border-color: var(--grad-pink);
-    box-shadow: 0 0 18px rgba(255, 50, 116, 0.32);
-    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(255, 50, 116, 0.38);
+    transform: translate(-50%, -50%) scale(1.07);
 }
 
 .way-live-caption {

@@ -34,20 +34,20 @@
         return (window.VYBE_CATALOG || []).find((x) => x.id === id) || null;
     }
 
-    /* Fast smooth scroll to top (~300ms) */
+    /* Whip-fast scroll to top bypassing CSS smooth lag */
     function fastScrollToTop() {
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const startY = window.scrollY;
         if (reduced || startY <= 4) {
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: "instant" });
             return;
         }
-        const duration = 300;
+        const duration = 120;
         const startTime = performance.now();
         function step(now) {
             const t = Math.min(1, (now - startTime) / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            window.scrollTo(0, Math.round(startY * (1 - eased)));
+            window.scrollTo({ top: Math.round(startY * (1 - eased)), behavior: "instant" });
             if (t < 1) window.requestAnimationFrame(step);
         }
         window.requestAnimationFrame(step);
@@ -71,20 +71,22 @@
         toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 2200);
     }
 
-    /* Single heart wave helper */
-    function spawnHeartWave(count, durationSec, minDist, maxDist) {
+    /* Single heart wave helper with optional emitter origin (%) */
+    function spawnHeartWave(count, durationSec, minDist, maxDist, originX = 50, originY = 50) {
         const burst = document.createElement("div");
-        const heartColors = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#f0eeee"];
+        const heartColors = ["#FF3274", "#FF7649", "#B757C2", "#6739C0", "#ff8ab8", "#f0eeee"];
         burst.className = "heart-burst";
 
         for (let i = 0; i < count; i += 1) {
             const heart = document.createElement("span");
-            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.48;
             const distance = minDist + Math.random() * (maxDist - minDist);
             heart.className = "heart-particle";
             heart.textContent = "♥";
+            heart.style.setProperty("--origin-x", `${originX + (Math.random() - 0.5) * 10}%`);
+            heart.style.setProperty("--origin-y", `${originY + (Math.random() - 0.5) * 10}%`);
             heart.style.setProperty("--heart-color", heartColors[i % heartColors.length]);
-            heart.style.setProperty("--heart-size", `${14 + Math.random() * 26}px`);
+            heart.style.setProperty("--heart-size", `${14 + Math.random() * 30}px`);
             heart.style.setProperty("--heart-x", `${Math.cos(angle) * distance}px`);
             heart.style.setProperty("--heart-y", `${Math.sin(angle) * distance}px`);
             heart.style.setProperty("--heart-rotate", `${-180 + Math.random() * 360}deg`);
@@ -94,20 +96,23 @@
         }
 
         document.body.appendChild(burst);
-        window.setTimeout(() => burst.remove(), Math.round((durationSec + 0.35) * 1000));
+        window.setTimeout(() => burst.remove(), Math.round((durationSec + 0.4) * 1000));
     }
 
-    /* Multi-wave slowing heart celebration (Wave 1 fast -> Wave 4 gentle float) */
+    /* Dopamine multi-wave celebration: Wave 1 hyper-fast -> Wave 4 dreamy slow cascade */
     function launchMultiWaveHearts() {
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced) {
-            spawnHeartWave(14, 0.5, 100, 320);
+            spawnHeartWave(16, 0.5, 100, 340);
             return;
         }
-        spawnHeartWave(28, 0.9, 150, 560);
-        window.setTimeout(() => spawnHeartWave(24, 1.45, 160, 660), 260);
-        window.setTimeout(() => spawnHeartWave(22, 2.1, 140, 720), 620);
-        window.setTimeout(() => spawnHeartWave(18, 2.75, 120, 760), 1060);
+        spawnHeartWave(75, 0.65, 90, 680, 50, 52);
+        window.setTimeout(() => {
+            spawnHeartWave(38, 1.15, 120, 740, 32, 56);
+            spawnHeartWave(38, 1.15, 120, 740, 68, 56);
+        }, 160);
+        window.setTimeout(() => spawnHeartWave(68, 1.8, 140, 820, 50, 48), 440);
+        window.setTimeout(() => spawnHeartWave(58, 2.65, 150, 860, 50, 44), 780);
     }
 
     /* Public Bag API */
@@ -418,8 +423,7 @@
             /* Spacebar replays the multi-wave heart burst + fast scroll to top when not typing */
             if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 const tag = document.activeElement ? document.activeElement.tagName : "";
-                const role = document.activeElement ? document.activeElement.getAttribute("role") : "";
-                if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(tag) && role !== "button") {
+                if (!["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag)) {
                     e.preventDefault();
                     launchMultiWaveHearts();
                     fastScrollToTop();
@@ -466,6 +470,7 @@
         const loveBtn = document.querySelector("#love-easter-egg");
         if (loveBtn) {
             loveBtn.addEventListener("click", () => {
+                loveBtn.blur();
                 launchMultiWaveHearts();
                 fastScrollToTop();
             });
@@ -477,7 +482,7 @@
             passBtn.addEventListener("click", () => {
                 const modal = document.querySelector("#vybe-pass-modal");
                 if (modal) modal.classList.add("is-open");
-                spawnHeartWave(20, 1.1, 120, 460);
+                spawnHeartWave(32, 1.0, 120, 520, 50, 55);
             });
         }
     });
