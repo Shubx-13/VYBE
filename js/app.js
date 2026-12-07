@@ -428,6 +428,7 @@
                             </div>
 
                             <form class="checkout-box" id="checkout-form" novalidate>
+                                <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">
                                 <div class="field">
                                     <label for="co-name">full name</label>
                                     <input id="co-name" name="name" type="text" placeholder="your full name" required>
@@ -481,8 +482,13 @@
             const errBox = document.querySelector("#checkout-error");
             const confirmedCard = document.querySelector("#order-confirmed-card");
 
-            checkoutForm.addEventListener("submit", (e) => {
+            const CHECKOUT_WEB3FORMS_KEY = "f9a0605e-ece3-4ed1-bd63-421f9cc566a8";
+
+            checkoutForm.addEventListener("submit", async (e) => {
                 e.preventDefault();
+                const honey = checkoutForm.querySelector('input[name="_honey"]');
+                if (honey && honey.value.trim() !== "") return;
+
                 errBox.className = "form-status";
                 errBox.textContent = "";
 
@@ -497,21 +503,60 @@
                     return;
                 }
 
-                placeBtn.disabled = true;
-                placeBtn.textContent = "verifying upi confirmation...";
+                const bag = loadBag();
+                const itemsSummary = bag.map((entry) => {
+                    const item = getItemById(entry.id);
+                    return item
+                        ? `${item.name} (${item.occasion}) x${entry.qty} — ${formatInr(item.price * entry.qty)}`
+                        : `${entry.id} x${entry.qty}`;
+                }).join("\n");
+                const subtotal = bag.reduce((sum, entry) => {
+                    const item = getItemById(entry.id);
+                    return sum + (item ? item.price * entry.qty : 0);
+                }, 0);
+                const payable = prankPassActive ? 0.001 : 1;
+                const discount = Math.max(0, subtotal - payable);
+                const orderId = "VYBE-" + Math.floor(1000 + Math.random() * 9000);
 
-                window.setTimeout(() => {
-                    const orderId = "VYBE-" + Math.floor(1000 + Math.random() * 9000);
-                    document.querySelector("#order-ref-line").textContent = `order ${orderId} · booked for ${name.toLowerCase()}`;
-                    document.querySelector("#bag-active-state").hidden = true;
-                    confirmedCard.classList.add("is-visible");
-                    launchMultiWaveHearts();
-                    saveBag([]);
-                    updateHeaderCounts(0);
-                    placeBtn.disabled = false;
-                    placeBtn.textContent = "i've paid · place order";
-                    checkoutForm.reset();
-                }, 1250);
+                placeBtn.disabled = true;
+                placeBtn.textContent = "verifying & sending confirmation...";
+
+                const sendEmail = fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        access_key: CHECKOUT_WEB3FORMS_KEY,
+                        subject: `VYBE Order ${orderId} — ${name} (${formatInr(payable)})`,
+                        name,
+                        email,
+                        phone,
+                        delivery_address: addr,
+                        order_id: orderId,
+                        pass_tier: prankPassActive ? "₹0.001 prank pass" : "₹1 launch pass",
+                        rental_subtotal: formatInr(subtotal),
+                        launch_discount: "-" + formatInr(discount),
+                        payable_total: formatInr(payable),
+                        items_ordered: itemsSummary || "(empty)",
+                        message:
+                            `Order Reference: ${orderId}\n` +
+                            `Customer: ${name}\nPhone: ${phone}\nEmail: ${email}\nDelivery Address: ${addr}\n\n` +
+                            `Items Ordered:\n${itemsSummary}\n\n` +
+                            `Subtotal: ${formatInr(subtotal)}\nDiscount: -${formatInr(discount)}\nPayable Total: ${formatInr(payable)}`
+                    })
+                }).catch(() => null);
+
+                const minDelay = new Promise((res) => window.setTimeout(res, 950));
+                await Promise.all([sendEmail, minDelay]);
+
+                document.querySelector("#order-ref-line").textContent = `order ${orderId} · booked for ${name.toLowerCase()}`;
+                document.querySelector("#bag-active-state").hidden = true;
+                confirmedCard.classList.add("is-visible");
+                launchMultiWaveHearts();
+                saveBag([]);
+                updateHeaderCounts(0);
+                placeBtn.disabled = false;
+                placeBtn.textContent = "i've paid · place order";
+                checkoutForm.reset();
             });
 
             document.querySelector("#order-done-btn").addEventListener("click", () => {
