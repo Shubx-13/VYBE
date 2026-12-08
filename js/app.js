@@ -873,7 +873,7 @@
                             revealObs.unobserve(entry.target);
                         }
                     });
-                }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+                }, { rootMargin: "160px 0px -2% 0px", threshold: 0.01 });
                 reveals.forEach((el) => {
                     if (!el.classList.contains("is-revealed")) {
                         revealObs.observe(el);

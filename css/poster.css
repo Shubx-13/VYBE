@@ -93,6 +93,12 @@
     display: block;
     text-decoration: none;
     pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.occasion-hotspot:focus {
+    outline: none;
 }
 
 .occasion-cutout-box {
@@ -141,6 +147,11 @@
 .occasion-hotspot:hover .occasion-cutout-box img,
 .occasion-hotspot:focus-visible .occasion-cutout-box img {
     opacity: 1;
+}
+
+.occasion-hotspot:active .occasion-cutout-box {
+    transform: translateY(1px) scale(0.975);
+    transition-duration: 0.08s;
 }
 
 .occasion-pin-pulse {
@@ -215,6 +226,10 @@
     transform: translate(-50%, -50%) scale(1.07);
 }
 
+.way-step-btn:active {
+    transform: translate(-50%, -50%) scale(0.94);
+}
+
 .way-live-caption {
     position: absolute;
     left: 46.5%;
@@ -267,6 +282,11 @@
     border-color: transparent;
     color: #ffffff;
     transform: translateY(-2px) scale(1.02);
+}
+
+.poster-cta-main:active {
+    transform: translateY(1px) scale(0.975);
+    transition-duration: 0.08s;
 }
 
 /* Mobile Poster Card Flow (<= 760px) */
@@ -428,10 +448,50 @@
 
 @media (max-width: 760px) {
     .poster-shell {
-        width: 100%;
-        left: auto;
+        width: calc(100vw - 20px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 8px 0 18px;
+    }
+    .poster-option-b { display: block; }
+    .poster-mobile-flow { display: none !important; }
+    .poster-frame {
+        border-radius: 14px;
+        box-shadow:
+            0 18px 46px rgba(0, 0, 0, 0.65),
+            0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .ribbon-glow-path { stroke-width: 10; }
+    .occasion-pin-pulse { width: 9px; height: 9px; }
+    .way-step-btn { border-width: 1.5px; }
+    .way-live-caption {
+        top: 90%;
+        font-size: clamp(6.5px, 1.85vw, 9px);
+        line-height: 1.1;
+        min-height: 11px;
+    }
+    .poster-cta-main {
+        font-size: clamp(8.5px, 2.4vw, 12px);
+        border-width: 1.5px;
+        letter-spacing: 0.04em;
+        gap: 4px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .occasion-hotspot:hover .occasion-cutout-box,
+    .occasion-hotspot:focus-visible .occasion-cutout-box {
         transform: none;
     }
-    .poster-option-b { display: none; }
-    .poster-mobile-flow { display: block; }
+    .occasion-hotspot:hover .occasion-cutout-box::before,
+    .occasion-hotspot:focus-visible .occasion-cutout-box::before {
+        opacity: 0;
+    }
+    .occasion-hotspot:active .occasion-cutout-box {
+        transform: translateY(1px) scale(0.975);
+    }
+    .occasion-hotspot:active .occasion-cutout-box::before {
+        opacity: 0.85;
+        transform: scale(1.02);
+    }
 }
