@@ -457,6 +457,8 @@
             renderBagUI();
         },
         open() {
+            const toast = document.querySelector(".vybe-toast");
+            if (toast) toast.classList.remove("is-visible");
             const drawer = document.querySelector("#bag-drawer");
             const backdrop = document.querySelector("#bag-backdrop");
             if (!drawer || !backdrop) return;
