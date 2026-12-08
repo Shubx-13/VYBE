@@ -531,9 +531,9 @@
                                 </div>
 
                                 <div class="qr-panel">
-                                    <p><strong>scan to pay with any upi app</strong></p>
+                                    <p><strong>scan to pay :)</strong></p>
                                     <img src="${BASE}images/qr-upi.webp?v=20261207f" alt="Shubham Sharma UPI QR code for checkout" decoding="async">
-                                    <p>pay from any upi app :)</p>
+                                    <p>pay from any upi app :D</p>
                                 </div>
 
                                 <div class="form-status" id="checkout-error" role="alert"></div>
