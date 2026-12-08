@@ -249,7 +249,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "full-kits",
         price: 2950,
-        art: "dress-sequin",
+        image: "images/wardrobe/w-co-kit3.webp",
         accent: "#B757C2",
         desc: "iridescent chainmail halter & asymmetric utility mini set with shades."
     },
@@ -259,7 +259,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "full-kits",
         price: 3350,
-        art: "biker",
+        image: "images/wardrobe/w-co-kit4.webp",
         accent: "#6739C0",
         desc: "silver-studded cropped moto jacket paired with washed flared jeans & chain belt."
     },
@@ -291,7 +291,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "uppers",
         price: 1099,
-        art: "corset",
+        image: "images/wardrobe/w-co-up3.webp",
         accent: "#6739C0",
         desc: "sleeveless utility zip vest with brushed pewter pockets and raw hems."
     },
@@ -301,7 +301,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "uppers",
         price: 999,
-        art: "sequin-top",
+        image: "images/wardrobe/w-co-up4.webp",
         accent: "#B757C2",
         desc: "thumbhole sheer grunge mesh pullover layered over a matte bralette."
     },
@@ -333,7 +333,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "lowers",
         price: 1150,
-        art: "skirt",
+        image: "images/wardrobe/w-co-lo3.webp",
         accent: "#B757C2",
         desc: "structured low-slung washed-denim mini skirt bordered with rivets."
     },
@@ -343,7 +343,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "lowers",
         price: 1450,
-        art: "trousers",
+        image: "images/wardrobe/w-co-lo4.webp",
         accent: "#6739C0",
         desc: "baggy vintage slate-wash denim with multi-zip cargo knee panels."
     },
@@ -355,7 +355,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "belts",
         price: 550,
-        art: "stud-belt",
+        image: "images/wardrobe/w-co-belt.webp",
         accent: "#6739C0",
         desc: "silver eyelet strap with heavy carabiner keyring & layered chain drop."
     },
