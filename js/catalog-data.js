@@ -375,7 +375,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "belts",
         price: 620,
-        art: "stud-belt",
+        image: "images/wardrobe/w-co-belt3.webp",
         accent: "#6739C0",
         desc: "Y2K wide black waist strap anchored by a sculpted mirror-chrome star clasp."
     },
@@ -385,7 +385,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "belts",
         price: 650,
-        art: "belt-chain",
+        image: "images/wardrobe/w-co-belt4.webp",
         accent: "#B757C2",
         desc: "adjustable vegan-leather waist belt with clip-on festival utility pouch ring."
     },
