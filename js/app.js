@@ -1283,9 +1283,19 @@
                 }
             });
 
-            window.setTimeout(() => {
+            let preloadTriggered = false;
+            const bootPreloadOnce = () => {
+                if (preloadTriggered) return;
+                preloadTriggered = true;
                 startEagerPreload();
-            }, 40);
+            };
+            if (document.readyState === "complete") {
+                bootPreloadOnce();
+            } else {
+                window.addEventListener("load", bootPreloadOnce, { once: true });
+                /* Failsafe so slow third-party analytics never postpones background preload */
+                window.setTimeout(bootPreloadOnce, 1200);
+            }
         }
     });
 })();
