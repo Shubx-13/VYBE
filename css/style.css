@@ -36,13 +36,23 @@ body {
     margin: 0;
     overflow-x: hidden;
     color: var(--paper);
-    background:
-        linear-gradient(rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.9)),
-        url("../images/milky-way.webp") center / cover fixed no-repeat,
-        var(--ink);
+    background: var(--ink);
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     font-size: 14.5px;
     line-height: 1.6;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.9)),
+        url("../images/milky-way.webp") center / cover no-repeat;
+    transform: translateZ(0);
+    will-change: transform;
+    pointer-events: none;
 }
 
 img {
@@ -1788,10 +1798,6 @@ h1, h2, h3 {
         text-align: center;
     }
     .footer-vybe-btn, .footer-signature, .back-to-top { justify-self: auto; }
-}
-
-@media (max-width: 640px) {
-    body { background-attachment: scroll; }
 }
 
 @media (max-width: 560px) {

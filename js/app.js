@@ -1,10 +1,23 @@
-/* VYBE Shared App State — Bag, QR Checkout, Base Path, ₹1 Pass Trigger & Multi-Wave Spacebar Hearts */
+/* VYBE Shared App State — Bag, QR Checkout, PJAX Soft Router, Eager Preloader & Hearts */
 (function () {
     const STORAGE_KEY = "vybe_bag_v1";
-    const BASE = document.documentElement.dataset.base || "";
+    const IS_HTTP = window.location.protocol === "http:" || window.location.protocol === "https:";
+    const CURRENT_SCRIPT_SRC = document.currentScript ? document.currentScript.src : "";
+    const ROOT = (() => {
+        if (CURRENT_SCRIPT_SRC) {
+            try {
+                return new URL("../", CURRENT_SCRIPT_SRC).href;
+            } catch {
+                /* fallback below */
+            }
+        }
+        return document.documentElement.dataset.base || "";
+    })();
+    window.VYBE_ROOT = ROOT;
+    const BASE = IS_HTTP ? ROOT : (document.documentElement.dataset.base || "");
 
     /* Clean URL bar if opened via /index.html on web host */
-    if (window.location.protocol.startsWith("http") && /\/index\.html$/i.test(window.location.pathname)) {
+    if (IS_HTTP && /\/index\.html$/i.test(window.location.pathname)) {
         const cleanPath = window.location.pathname.replace(/index\.html$/i, "");
         window.history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
     }
@@ -786,8 +799,11 @@
 
         renderBagUI();
 
-        document.querySelectorAll("[data-open-bag]").forEach((btn) => {
-            btn.addEventListener("click", () => window.VybeBag.open());
+        /* Delegated bag trigger so both persistent chrome and PJAX-swapped main buttons work */
+        document.addEventListener("click", (e) => {
+            if (e.target && e.target.closest && e.target.closest("[data-open-bag]")) {
+                window.VybeBag.open();
+            }
         });
 
         document.addEventListener("keydown", (e) => {
@@ -841,15 +857,61 @@
             holdTicks = 0;
         });
 
+        /* Scroll reveal helper (re-used after PJAX swaps) */
+        let revealObs = null;
+        function setupReveals() {
+            if (revealObs) {
+                revealObs.disconnect();
+                revealObs = null;
+            }
+            const reveals = document.querySelectorAll(".reveal-unit");
+            if (reveals.length && "IntersectionObserver" in window) {
+                revealObs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-revealed");
+                            revealObs.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+                reveals.forEach((el) => {
+                    if (!el.classList.contains("is-revealed")) {
+                        revealObs.observe(el);
+                    }
+                });
+            } else {
+                reveals.forEach((el) => el.classList.add("is-revealed"));
+            }
+        }
+
+        /* Story provenance card flip (cleanly bound once per PJAX render) */
+        window.initVybeStory = function initVybeStory() {
+            const card = document.getElementById("about-flip-card");
+            if (!card || card.dataset.vybeBound === "1") return;
+            card.dataset.vybeBound = "1";
+            const toggle = () => {
+                const flipped = card.classList.toggle("is-flipped");
+                card.setAttribute("aria-pressed", String(flipped));
+            };
+            card.addEventListener("click", toggle);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
+        };
+
         /* Resume-style Right-Side Floating Navigation Dock on Scroll (>= 1101px) */
         const siteHeader = document.querySelector(".site-header");
         const floatBagBtn = document.querySelector("#floating-bag-corner");
+        const syncSidebarNav = () => {
+            if (!siteHeader) return;
+            const docked = window.innerWidth >= 1101 && window.scrollY > 140;
+            siteHeader.classList.toggle("nav-sidebar", docked);
+            if (floatBagBtn) floatBagBtn.classList.toggle("is-visible", docked);
+        };
         if (siteHeader) {
-            const syncSidebarNav = () => {
-                const docked = window.innerWidth >= 1101 && window.scrollY > 140;
-                siteHeader.classList.toggle("nav-sidebar", docked);
-                if (floatBagBtn) floatBagBtn.classList.toggle("is-visible", docked);
-            };
             syncSidebarNav();
             window.addEventListener("scroll", syncSidebarNav, { passive: true });
             window.addEventListener("resize", syncSidebarNav, { passive: true });
@@ -865,21 +927,8 @@
             });
         }
 
-        /* Scroll reveal */
-        const reveals = document.querySelectorAll(".reveal-unit");
-        if (reveals.length && "IntersectionObserver" in window) {
-            const obs = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-revealed");
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-            reveals.forEach((el) => obs.observe(el));
-        } else {
-            reveals.forEach((el) => el.classList.add("is-revealed"));
-        }
+        setupReveals();
+        window.initVybeStory();
 
         /* Back to top */
         const backToTop = document.querySelector("#back-to-top");
@@ -939,6 +988,304 @@
                     passScrollTimer = window.setTimeout(() => fastScrollToTop(520), 220);
                 }
             });
+        }
+
+        /* ── PJAX Soft Router & Eager Background Preloader ─────────────────────── */
+        const ROUTE_CACHE = new Map();
+        const ROUTE_INFLIGHT = new Map();
+        const DECODED_IMAGE_CACHE = new Map();
+        let activeNavToken = 0;
+
+        function normalizeRoutePath(pathname) {
+            let p = String(pathname || "/").replace(/\/index\.html$/i, "/");
+            if (!p.endsWith("/")) p += "/";
+            return p;
+        }
+
+        function routeCacheKey(urlLike) {
+            const u = urlLike instanceof URL ? urlLike : new URL(urlLike, window.location.href);
+            return u.origin + normalizeRoutePath(u.pathname);
+        }
+
+        const KNOWN_ROUTE_PATHS = (() => {
+            if (!IS_HTTP || !ROOT) return new Set();
+            return new Set(["", "wardrobe/", "story/", "contact/"].map((seg) => normalizeRoutePath(new URL(seg, ROOT).pathname)));
+        })();
+
+        function isInternalPjaxTarget(hrefUrl) {
+            if (!IS_HTTP || !hrefUrl) return false;
+            if (hrefUrl.origin !== window.location.origin) return false;
+            return KNOWN_ROUTE_PATHS.has(normalizeRoutePath(hrefUrl.pathname));
+        }
+
+        function isSpecialAttr(raw) {
+            return !raw || /^(#|mailto:|tel:|javascript:|data:)/i.test(raw.trim());
+        }
+
+        function resolveContainerUrls(container, baseHref) {
+            if (!container || !baseHref) return;
+            container.querySelectorAll("[src]").forEach((el) => {
+                const raw = el.getAttribute("src");
+                if (isSpecialAttr(raw)) return;
+                try {
+                    el.setAttribute("src", new URL(raw, baseHref).href);
+                } catch {
+                    /* ignore invalid URL */
+                }
+            });
+            container.querySelectorAll("a[href]").forEach((el) => {
+                const raw = el.getAttribute("href");
+                if (isSpecialAttr(raw)) return;
+                try {
+                    el.setAttribute("href", new URL(raw, baseHref).href);
+                } catch {
+                    /* ignore invalid URL */
+                }
+            });
+        }
+
+        if (IS_HTTP) {
+            const initHref = window.location.href;
+            resolveContainerUrls(document.querySelector(".site-header"), initHref);
+            resolveContainerUrls(document.querySelector(".site-footer"), initHref);
+        }
+
+        function syncActiveNav(urlObj) {
+            const targetPath = normalizeRoutePath(urlObj.pathname);
+            document.querySelectorAll(".site-nav a").forEach((link) => {
+                try {
+                    const linkPath = normalizeRoutePath(new URL(link.href, window.location.href).pathname);
+                    link.classList.toggle("is-active", linkPath === targetPath);
+                } catch {
+                    /* ignore */
+                }
+            });
+        }
+
+        function fetchRouteHtml(urlLike) {
+            if (!IS_HTTP) return Promise.resolve("");
+            const key = routeCacheKey(urlLike);
+            if (ROUTE_CACHE.has(key)) return Promise.resolve(ROUTE_CACHE.get(key));
+            if (ROUTE_INFLIGHT.has(key)) return ROUTE_INFLIGHT.get(key);
+
+            const req = fetch(key, { credentials: "same-origin" })
+                .then((res) => {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.text();
+                })
+                .then((html) => {
+                    ROUTE_CACHE.set(key, html);
+                    ROUTE_INFLIGHT.delete(key);
+                    return html;
+                })
+                .catch((err) => {
+                    ROUTE_INFLIGHT.delete(key);
+                    throw err;
+                });
+
+            ROUTE_INFLIGHT.set(key, req);
+            return req;
+        }
+
+        function warmAndDecodeImage(srcUrl) {
+            if (!srcUrl) return Promise.resolve();
+            if (DECODED_IMAGE_CACHE.has(srcUrl)) {
+                return DECODED_IMAGE_CACHE.get(srcUrl).promise;
+            }
+            const img = new Image();
+            img.decoding = "async";
+            const promise = new Promise((resolve) => {
+                const done = () => {
+                    if (typeof img.decode === "function") {
+                        img.decode().catch(() => {}).finally(resolve);
+                    } else {
+                        resolve();
+                    }
+                };
+                img.addEventListener("load", done, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+                img.src = srcUrl;
+                if (img.complete) done();
+            });
+            DECODED_IMAGE_CACHE.set(srcUrl, { img, promise });
+            return promise;
+        }
+
+        function startEagerPreload() {
+            if (!IS_HTTP || !ROOT) return Promise.resolve();
+            const routeUrls = ["", "wardrobe/", "story/", "contact/"].map((seg) => new URL(seg, ROOT).href);
+            const routesPromise = Promise.all(routeUrls.map((u) => fetchRouteHtml(u).catch(() => {})));
+
+            const staticImages = [
+                "images/milky-way.webp",
+                "images/poster/poster-clean-base.webp",
+                "images/poster/cutout-dinner.webp",
+                "images/poster/cutout-concert.webp",
+                "images/poster/cutout-party.webp",
+                "images/poster/cutout-trip.webp",
+                "images/poster/cutout-night.webp",
+                "images/poster-preview.webp",
+                "images/shubham-portrait.webp",
+                "images/qr-upi.webp?v=20261207f",
+                "images/vybe-og-mark.webp",
+                "images/vybe-infinity.webp",
+            ];
+            const catalogImages = Array.isArray(window.VYBE_CATALOG)
+                ? window.VYBE_CATALOG.filter((item) => item && item.image).map((item) => item.image)
+                : [];
+
+            const uniqueImageUrls = Array.from(
+                new Set(staticImages.concat(catalogImages).map((rel) => new URL(rel, ROOT).href))
+            );
+
+            let cursor = 0;
+            const concurrency = Math.min(6, Math.max(1, uniqueImageUrls.length));
+            const workers = Array.from({ length: concurrency }, async () => {
+                while (cursor < uniqueImageUrls.length) {
+                    const idx = cursor++;
+                    await warmAndDecodeImage(uniqueImageUrls[idx]);
+                }
+            });
+            const imagesPromise = Promise.all(workers);
+
+            const readyPromise = Promise.all([routesPromise, imagesPromise]);
+            window.VybePreload = {
+                routesTotal: routeUrls.length,
+                imagesTotal: uniqueImageUrls.length,
+                get routesCached() { return ROUTE_CACHE.size; },
+                get imagesDecoded() { return DECODED_IMAGE_CACHE.size; },
+                whenReady: readyPromise,
+            };
+            return readyPromise;
+        }
+
+        async function navigatePjax(targetUrl, pushState) {
+            const navToken = ++activeNavToken;
+            let html = "";
+            try {
+                html = await fetchRouteHtml(targetUrl.href);
+            } catch {
+                window.location.href = targetUrl.href;
+                return;
+            }
+            if (navToken !== activeNavToken) return;
+
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const nextMain = doc.querySelector("main");
+            const currMain = document.querySelector("main");
+            if (!nextMain || !currMain) {
+                window.location.href = targetUrl.href;
+                return;
+            }
+
+            resolveContainerUrls(nextMain, targetUrl.href);
+
+            if (pushState && targetUrl.href !== window.location.href) {
+                window.history.pushState({ pjax: true }, doc.title || document.title, targetUrl.href);
+            }
+
+            const importedMain = document.importNode(nextMain, true);
+            currMain.replaceWith(importedMain);
+            if (doc.title) document.title = doc.title;
+
+            /* Close mobile menu or open drawers cleanly on route transition */
+            if (siteNav && siteNav.classList.contains("is-open")) {
+                siteNav.classList.remove("is-open");
+                if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+            }
+            window.VybeBag.close();
+            const passModal = document.querySelector("#vybe-pass-modal");
+            if (passModal) passModal.classList.remove("is-open");
+            const oshoModal = document.querySelector("#osho-quote-modal");
+            if (oshoModal && oshoModal.classList.contains("is-open")) {
+                oshoModal.classList.remove("is-open");
+            }
+
+            if (targetUrl.hash) {
+                const hashId = decodeURIComponent(targetUrl.hash.slice(1));
+                const hashTarget = document.getElementById(hashId);
+                if (hashTarget) {
+                    hashTarget.scrollIntoView({ behavior: "instant" });
+                } else {
+                    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
+                }
+            } else {
+                try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
+            }
+
+            syncActiveNav(targetUrl);
+            syncSidebarNav();
+            setupReveals();
+
+            if (typeof window.initVybePoster === "function") window.initVybePoster();
+            if (typeof window.initVybeWardrobe === "function") window.initVybeWardrobe();
+            if (typeof window.initVybeStory === "function") window.initVybeStory();
+            if (typeof window.initVybeContact === "function") window.initVybeContact();
+
+            if (window.goatcounter && typeof window.goatcounter.count === "function") {
+                try {
+                    window.goatcounter.count({ path: targetUrl.pathname + targetUrl.search });
+                } catch {
+                    /* ignore analytics error */
+                }
+            }
+        }
+
+        if (IS_HTTP) {
+            document.addEventListener("pointerenter", (e) => {
+                const anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+                if (!anchor || isSpecialAttr(anchor.getAttribute("href"))) return;
+                try {
+                    const url = new URL(anchor.href, window.location.href);
+                    if (isInternalPjaxTarget(url)) fetchRouteHtml(url.href).catch(() => {});
+                } catch {
+                    /* ignore */
+                }
+            }, true);
+
+            document.addEventListener("click", (e) => {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                const anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+                if (!anchor) return;
+                if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+                const rawHref = anchor.getAttribute("href");
+                if (isSpecialAttr(rawHref)) return;
+
+                let targetUrl;
+                try {
+                    targetUrl = new URL(anchor.href, window.location.href);
+                } catch {
+                    return;
+                }
+                if (!isInternalPjaxTarget(targetUrl)) return;
+
+                /* Same-document hash jump stays native/instant without swapping main */
+                if (
+                    normalizeRoutePath(targetUrl.pathname) === normalizeRoutePath(window.location.pathname) &&
+                    targetUrl.search === window.location.search &&
+                    targetUrl.hash
+                ) {
+                    return;
+                }
+
+                e.preventDefault();
+                navigatePjax(targetUrl, true);
+            });
+
+            window.addEventListener("popstate", () => {
+                try {
+                    const url = new URL(window.location.href);
+                    if (isInternalPjaxTarget(url)) {
+                        navigatePjax(url, false);
+                    }
+                } catch {
+                    /* ignore */
+                }
+            });
+
+            window.setTimeout(() => {
+                startEagerPreload();
+            }, 40);
         }
     });
 })();

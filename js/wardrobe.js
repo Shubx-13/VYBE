@@ -1,9 +1,11 @@
-/* VYBE Wardrobe Explorer — 100% Women's Occasion & Category Filters */
-document.addEventListener("DOMContentLoaded", () => {
+/* VYBE Wardrobe Explorer — 100% Women's Occasion & Category Filters (PJAX + Zero-Lazy) */
+window.initVybeWardrobe = function () {
     const gridEl = document.querySelector("#catalog-grid");
     if (!gridEl || !window.VYBE_CATALOG) return;
+    if (gridEl.dataset.vybeBound) return;
+    gridEl.dataset.vybeBound = "1";
 
-    const BASE = document.documentElement.dataset.base || "";
+    const ROOT = window.VYBE_ROOT || document.documentElement.dataset.base || "";
     const params = new URLSearchParams(window.location.search);
     const validOccasions = new Set(["all", "dinner-date", "concert", "party", "long-trip", "night-out"]);
 
@@ -78,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        gridEl.innerHTML = "";
+        const frag = document.createDocumentFragment();
         filtered.forEach((item) => {
             const meta = getOccasionMeta(item.occasion);
             const accentColor = item.accent || (meta ? meta.color : "#FF3274");
@@ -88,9 +90,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let mediaHtml = "";
             if (item.image && item.isCutout) {
-                mediaHtml = `<div class="spotlight-stage"><img class="spotlight-cutout" src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async"></div>`;
+                mediaHtml = `<div class="spotlight-stage"><img class="spotlight-cutout" src="${ROOT}${item.image}" alt="${item.name}" decoding="async"></div>`;
             } else if (item.image) {
-                mediaHtml = `<img class="product-photo" src="${BASE}${item.image}" alt="${item.name}" loading="lazy" decoding="async">`;
+                mediaHtml = `<img class="product-photo" src="${ROOT}${item.image}" alt="${item.name}" decoding="async">`;
             } else {
                 mediaHtml = `<div class="product-svg-stage">${window.renderGarmentSvg(item.art, accentColor)}</div>`;
             }
@@ -126,8 +128,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 }, 1100);
             });
 
-            gridEl.appendChild(card);
+            frag.appendChild(card);
         });
+
+        gridEl.innerHTML = "";
+        gridEl.appendChild(frag);
     }
 
     occBtns.forEach((btn) => {
@@ -155,4 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     syncActiveChips();
     renderGrid();
-});
+};
+
+document.addEventListener("DOMContentLoaded", window.initVybeWardrobe);

@@ -1,7 +1,8 @@
-/* VYBE Contact Form Handler — Web3Forms/Formsubmit + Instant Gmail/Mailto Fallback */
-document.addEventListener("DOMContentLoaded", () => {
+/* VYBE Contact Form Handler — Web3Forms/Formsubmit + Instant Gmail/Mailto Fallback (PJAX Safe) */
+window.initVybeContact = function () {
     const form = document.querySelector("#contact-form");
-    if (!form) return;
+    if (!form || form.dataset.vybeBound) return;
+    form.dataset.vybeBound = "1";
 
     const statusEl = document.querySelector("#contact-status");
     const submitBtn = document.querySelector("#contact-submit");
@@ -61,23 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
             } catch {
                 /* fall through to mail fallback */
             }
-        } else {
-            try {
-                const res = await fetch("https://formsubmit.co/ajax/Shubhamsharma.x13@gmail.com", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        occasion,
-                        message,
-                        _subject: `VYBE inquiry from ${name} (${occasion})`
-                    })
-                });
-                if (res.ok) delivered = true;
-            } catch {
-                /* Formsubmit unavailable or blocked — show instant pre-filled Gmail/Mailto dispatch */
-            }
         }
 
         if (delivered) {
@@ -98,4 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.disabled = false;
         submitBtn.textContent = "send inquiry →";
     });
-});
+};
+
+document.addEventListener("DOMContentLoaded", window.initVybeContact);

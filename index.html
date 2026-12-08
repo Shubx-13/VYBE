@@ -13,11 +13,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261207i">
-    <link rel="stylesheet" href="css/poster.css?v=20261207i">
-    <script src="js/catalog-data.js?v=20261207i" defer></script>
-    <script src="js/app.js?v=20261207i" defer></script>
-    <script src="js/poster.js?v=20261207i" defer></script>
+    <link rel="preload" as="image" href="images/milky-way.webp">
+    <link rel="preload" as="image" href="images/poster/poster-clean-base.webp">
+    <link rel="stylesheet" href="css/style.css?v=20261207j">
+    <link rel="stylesheet" href="css/poster.css?v=20261207j">
+    <script src="js/catalog-data.js?v=20261207j" defer></script>
+    <script src="js/app.js?v=20261207j" defer></script>
+    <script src="js/poster.js?v=20261207j" defer></script>
+    <script src="js/wardrobe.js?v=20261207j" defer></script>
+    <script src="js/contact.js?v=20261207j" defer></script>
     <script data-goatcounter="https://shub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body id="top">
@@ -146,7 +150,7 @@
 
                 <div class="mobile-occasion-rail">
                     <a class="mobile-occ-card" href="wardrobe/?occasion=dinner-date" style="--occ-color:#FF3274;">
-                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-dinner.webp" alt="Dinner Date look" loading="lazy" decoding="async"></div>
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-dinner.webp" alt="Dinner Date look" decoding="async"></div>
                         <div>
                             <h3>DINNER DATE ?</h3>
                             <p>We have your back for your Premium drip !</p>
@@ -155,7 +159,7 @@
                     </a>
 
                     <a class="mobile-occ-card" href="wardrobe/?occasion=concert" style="--occ-color:#6739C0;">
-                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-concert.webp" alt="Concert look" loading="lazy" decoding="async"></div>
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-concert.webp" alt="Concert look" decoding="async"></div>
                         <div>
                             <h3>CONCERT ?</h3>
                             <p>Just have the perfect attire!</p>
@@ -164,7 +168,7 @@
                     </a>
 
                     <a class="mobile-occ-card" href="wardrobe/?occasion=party" style="--occ-color:#FF7649;">
-                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-party.webp" alt="Party look" loading="lazy" decoding="async"></div>
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-party.webp" alt="Party look" decoding="async"></div>
                         <div>
                             <h3>PARTY ?</h3>
                             <p>One night. One killer look</p>
@@ -173,7 +177,7 @@
                     </a>
 
                     <a class="mobile-occ-card" href="wardrobe/?occasion=long-trip" style="--occ-color:#2c38c6;">
-                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-trip.webp" alt="Long Trip look" loading="lazy" decoding="async"></div>
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-trip.webp" alt="Long Trip look" decoding="async"></div>
                         <div>
                             <h3>LONG TRIP?</h3>
                             <p>Comfortable. Cool. Always on the go.</p>
@@ -182,7 +186,7 @@
                     </a>
 
                     <a class="mobile-occ-card" href="wardrobe/?occasion=night-out" style="--occ-color:#B757C2;">
-                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-night.webp" alt="Night Out look" loading="lazy" decoding="async"></div>
+                        <div class="mobile-occ-thumb"><img src="images/poster/cutout-night.webp" alt="Night Out look" decoding="async"></div>
                         <div>
                             <h3>NIGHT OUT?</h3>
                             <p>Sharp. Statement. Unforgettable.</p>
@@ -218,7 +222,7 @@
             <div class="moment-grid">
                 <a class="moment-card" href="wardrobe/?occasion=dinner-date" style="--moment-color:#FF3274;">
                     <div class="spotlight-stage">
-                        <img class="spotlight-cutout" src="images/poster/cutout-dinner.webp" alt="Woman styled for Dinner Date in black satin slip dress" loading="lazy" decoding="async">
+                        <img class="spotlight-cutout" src="images/poster/cutout-dinner.webp" alt="Woman styled for Dinner Date in black satin slip dress" decoding="async">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">dinner date ?</span>
@@ -229,7 +233,7 @@
 
                 <a class="moment-card" href="wardrobe/?occasion=concert" style="--moment-color:#6739C0;">
                     <div class="spotlight-stage">
-                        <img class="spotlight-cutout" src="images/poster/cutout-concert.webp" alt="Woman styled for Concert in graphic leather jacket and cargos" loading="lazy" decoding="async">
+                        <img class="spotlight-cutout" src="images/poster/cutout-concert.webp" alt="Woman styled for Concert in graphic leather jacket and cargos" decoding="async">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">concert ?</span>
@@ -240,7 +244,7 @@
 
                 <a class="moment-card" href="wardrobe/?occasion=party" style="--moment-color:#FF7649;">
                     <div class="spotlight-stage">
-                        <img class="spotlight-cutout" src="images/poster/cutout-party.webp" alt="Woman styled for Party in pink sequin dress" loading="lazy" decoding="async">
+                        <img class="spotlight-cutout" src="images/poster/cutout-party.webp" alt="Woman styled for Party in pink sequin dress" decoding="async">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">party ?</span>
@@ -251,7 +255,7 @@
 
                 <a class="moment-card" href="wardrobe/?occasion=long-trip" style="--moment-color:#2c38c6;">
                     <div class="spotlight-stage">
-                        <img class="spotlight-cutout" src="images/poster/cutout-trip.webp" alt="Woman styled for Long Trip in linen overshirt and cargos" loading="lazy" decoding="async">
+                        <img class="spotlight-cutout" src="images/poster/cutout-trip.webp" alt="Woman styled for Long Trip in linen overshirt and cargos" decoding="async">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">long trip?</span>
@@ -262,7 +266,7 @@
 
                 <a class="moment-card" href="wardrobe/?occasion=night-out" style="--moment-color:#B757C2;">
                     <div class="spotlight-stage">
-                        <img class="spotlight-cutout" src="images/poster/cutout-night.webp" alt="Woman styled for Night Out in blazer, corset, and leather pants" loading="lazy" decoding="async">
+                        <img class="spotlight-cutout" src="images/poster/cutout-night.webp" alt="Woman styled for Night Out in blazer, corset, and leather pants" decoding="async">
                     </div>
                     <div class="moment-card-body">
                         <span class="moment-pill">night out?</span>
