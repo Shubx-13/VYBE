@@ -397,7 +397,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "accessories",
         price: 650,
-        art: "shades",
+        image: "images/wardrobe/w-co-acc1.webp",
         accent: "#B757C2",
         desc: "UV-tinted 90s oval frames with triple-tier silver curb chains."
     },
