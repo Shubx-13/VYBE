@@ -323,7 +323,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "lowers",
         price: 1350,
-        art: "cargos",
+        image: "images/wardrobe/w-co-lo2.webp",
         accent: "#6739C0",
         desc: "wide-leg drawstring utility trousers built for standing-room comfort."
     },
@@ -365,7 +365,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "belts",
         price: 580,
-        art: "belt-leather",
+        image: "images/wardrobe/w-co-belt2.webp",
         accent: "#B757C2",
         desc: "black leather rocker belt packed with three rows of silver pyramid studs."
     },
