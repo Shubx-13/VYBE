@@ -1122,6 +1122,14 @@ h1, h2, h3 {
     justify-content: center;
 }
 
+.way-og-infinity {
+    width: 32px;
+    max-width: 66%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
 .way-card h3 {
     font-family: "Inter", sans-serif;
     font-size: 14px;
