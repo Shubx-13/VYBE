@@ -910,7 +910,19 @@
                 revealObs = null;
             }
             const reveals = document.querySelectorAll(".reveal-unit");
-            if (reveals.length && "IntersectionObserver" in window) {
+            if (!reveals.length) return;
+            const vh = window.innerHeight || 800;
+            const remaining = [];
+            reveals.forEach((el) => {
+                if (el.classList.contains("is-revealed")) return;
+                const r = el.getBoundingClientRect();
+                if (r.top < vh * 0.98) {
+                    el.classList.add("is-revealed");
+                } else {
+                    remaining.push(el);
+                }
+            });
+            if (remaining.length && "IntersectionObserver" in window) {
                 revealObs = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
@@ -918,14 +930,10 @@
                             revealObs.unobserve(entry.target);
                         }
                     });
-                }, { rootMargin: "160px 0px -2% 0px", threshold: 0.01 });
-                reveals.forEach((el) => {
-                    if (!el.classList.contains("is-revealed")) {
-                        revealObs.observe(el);
-                    }
-                });
+                }, { rootMargin: "180px 0px -2% 0px", threshold: 0.01 });
+                remaining.forEach((el) => revealObs.observe(el));
             } else {
-                reveals.forEach((el) => el.classList.add("is-revealed"));
+                remaining.forEach((el) => el.classList.add("is-revealed"));
             }
         }
 
@@ -1159,11 +1167,13 @@
             return promise;
         }
 
+        const routesPrefetchPromise = IS_HTTP && ROOT
+            ? Promise.all(["", "wardrobe/", "story/", "contact/"].map((seg) => fetchRouteHtml(new URL(seg, ROOT).href).catch(() => {})))
+            : Promise.resolve();
+
         function startEagerPreload() {
             if (!IS_HTTP || !ROOT) return Promise.resolve();
             const routeUrls = ["", "wardrobe/", "story/", "contact/"].map((seg) => new URL(seg, ROOT).href);
-            const routesPromise = Promise.all(routeUrls.map((u) => fetchRouteHtml(u).catch(() => {})));
-
             const staticImages = [
                 "images/milky-way.webp",
                 "images/poster/poster-clean-base.webp",
@@ -1186,17 +1196,19 @@
                 new Set(staticImages.concat(catalogImages).map((rel) => new URL(rel, ROOT).href))
             );
 
-            let cursor = 0;
-            const concurrency = Math.min(6, Math.max(1, uniqueImageUrls.length));
-            const workers = Array.from({ length: concurrency }, async () => {
-                while (cursor < uniqueImageUrls.length) {
-                    const idx = cursor++;
-                    await warmAndDecodeImage(uniqueImageUrls[idx]);
-                }
+            /* Guarantee all 4 tiny route HTMLs finish before background image workers use network slots */
+            const readyPromise = routesPrefetchPromise.then(() => {
+                let cursor = 0;
+                const concurrency = Math.min(6, Math.max(1, uniqueImageUrls.length));
+                const workers = Array.from({ length: concurrency }, async () => {
+                    while (cursor < uniqueImageUrls.length) {
+                        const idx = cursor++;
+                        await warmAndDecodeImage(uniqueImageUrls[idx]);
+                    }
+                });
+                return Promise.all(workers);
             });
-            const imagesPromise = Promise.all(workers);
 
-            const readyPromise = Promise.all([routesPromise, imagesPromise]);
             window.VybePreload = {
                 routesTotal: routeUrls.length,
                 imagesTotal: uniqueImageUrls.length,
@@ -1209,19 +1221,9 @@
 
         async function navigatePjax(targetUrl, pushState, dockOpts = null) {
             const navToken = ++activeNavToken;
-            const currMainBeforeWait = document.querySelector("main");
-            let minExitWait = null;
-            if (dockOpts && dockOpts.fromDock && currMainBeforeWait && window.innerWidth <= 1100) {
-                currMainBeforeWait.classList.remove("mob-main-enter-right", "mob-main-enter-left");
-                currMainBeforeWait.classList.add("mob-main-exit");
-                minExitWait = new Promise((res) => window.setTimeout(res, 115));
-            }
-
             let html = "";
             try {
-                html = await (minExitWait
-                    ? Promise.all([fetchRouteHtml(targetUrl.href), minExitWait]).then(([h]) => h)
-                    : fetchRouteHtml(targetUrl.href));
+                html = await fetchRouteHtml(targetUrl.href);
             } catch {
                 window.location.href = targetUrl.href;
                 return;
@@ -1243,8 +1245,11 @@
             }
 
             const importedMain = document.importNode(nextMain, true);
-            if (dockOpts && dockOpts.fromDock && window.innerWidth <= 1100) {
-                importedMain.classList.add(dockOpts.dir >= 0 ? "mob-main-enter-right" : "mob-main-enter-left");
+            if (window.innerWidth <= 1100 || (dockOpts && dockOpts.fromDock)) {
+                importedMain.classList.add("mob-main-fade");
+                importedMain.addEventListener("animationend", () => {
+                    importedMain.classList.remove("mob-main-fade");
+                }, { once: true });
             }
             currMain.replaceWith(importedMain);
             if (doc.title) document.title = doc.title;
@@ -1386,9 +1391,7 @@
             positionLensToTab(tabEl, { instant: false, pulseGlide: Math.abs(nextIdx - prevIdx) >= 1 });
 
             if (tabEl.hasAttribute("data-open-bag")) {
-                window.setTimeout(() => {
-                    window.VybeBag.open();
-                }, 90);
+                window.VybeBag.open();
                 return;
             }
 
@@ -1429,11 +1432,6 @@
                 if (!startTab) return;
 
                 clearPressAndScrubClasses();
-                try {
-                    mobDockEl.setPointerCapture(e.pointerId);
-                } catch {
-                    /* ignore pointer capture restrictions */
-                }
 
                 const holdTimer = window.setTimeout(() => {
                     if (!dragState || dragState.pointerId !== e.pointerId || dragState.moved) return;
@@ -1463,6 +1461,11 @@
                 if (!dragState.moved && Math.hypot(dx, dy) > 6) {
                     dragState.moved = true;
                     window.clearTimeout(dragState.holdTimer);
+                    try {
+                        mobDockEl.setPointerCapture(e.pointerId);
+                    } catch {
+                        /* ignore pointer capture restrictions */
+                    }
                     mobDockEl.classList.add("is-scrubbing", "is-lifted");
                     dockTabs.forEach((t) => t.classList.remove("is-pressing"));
                 }
@@ -1515,11 +1518,9 @@
                     syncMobileDockHook(false);
                     return;
                 }
-                if (finalState.moved) {
-                    suppressDockClickUntil = Date.now() + 450;
-                    const dest = finalState.hoveredTab || finalState.startTab;
-                    activateDockTab(dest);
-                }
+                suppressDockClickUntil = Date.now() + 450;
+                const dest = finalState.moved ? (finalState.hoveredTab || finalState.startTab) : finalState.startTab;
+                activateDockTab(dest);
             };
 
             mobDockEl.addEventListener("pointerup", (e) => finishDockPointer(e, false));
@@ -1536,7 +1537,7 @@
         }
 
         if (IS_HTTP) {
-            document.addEventListener("pointerenter", (e) => {
+            const prefetchAnchor = (e) => {
                 const anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
                 if (!anchor || isSpecialAttr(anchor.getAttribute("href"))) return;
                 try {
@@ -1545,7 +1546,9 @@
                 } catch {
                     /* ignore */
                 }
-            }, true);
+            };
+            document.addEventListener("pointerenter", prefetchAnchor, true);
+            document.addEventListener("pointerdown", prefetchAnchor, true);
 
             document.addEventListener("click", (e) => {
                 if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
