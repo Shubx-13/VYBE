@@ -493,7 +493,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "uppers",
         price: 1299,
-        art: "corset",
+        image: "images/wardrobe/w-pa-up2.webp",
         accent: "#FF3274",
         desc: "coral-pink strapless satin bodice finished with delicate hem feathers."
     },
@@ -503,7 +503,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "uppers",
         price: 1450,
-        art: "sequin-top",
+        image: "images/wardrobe/w-pa-up3.webp",
         accent: "#FF7649",
         desc: "draped aluminum chainmail cowl top engineered to catch dancefloor strobe."
     },
@@ -513,7 +513,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "uppers",
         price: 1199,
-        art: "corset",
+        image: "images/wardrobe/w-pa-up4.webp",
         accent: "#FF3274",
         desc: "sculpted sculptural bow shoulder bodice in radiant duchess silk."
     },
@@ -525,7 +525,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "lowers",
         price: 1100,
-        art: "skirt",
+        image: "images/wardrobe/w-pa-lo1.webp",
         accent: "#FF7649",
         desc: "contoured high waist with clean wrap-front shimmer drape."
     },
@@ -535,7 +535,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "lowers",
         price: 1400,
-        art: "trousers",
+        image: "images/wardrobe/w-pa-lo2.webp",
         accent: "#FF3274",
         desc: "sculpting black high-rise flare pants with ankle rhinestone trim."
     },
@@ -545,7 +545,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "lowers",
         price: 1150,
-        art: "skirt",
+        image: "images/wardrobe/w-pa-lo3.webp",
         accent: "#FF7649",
         desc: "comfort-first disco mini wrap skort covered in plum mirror sequins."
     },
