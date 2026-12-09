@@ -37,7 +37,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "full-kits",
         price: 3450,
-        art: "dress-corset",
+        image: "images/wardrobe/w-dd-kit3.webp",
         accent: "#FF3274",
         desc: "draped forest-emerald bias-cut silk slip dress, pearl drops & block heels."
     },
@@ -47,7 +47,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "full-kits",
         price: 3150,
-        art: "dress-sequin",
+        image: "images/wardrobe/w-dd-kit4.webp",
         accent: "#FF7649",
         desc: "sun-washed champagne pleated midi dress with sheer silk wrap & satin pouch."
     },
@@ -79,7 +79,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "uppers",
         price: 1149,
-        art: "corset",
+        image: "images/wardrobe/w-dd-up3.webp",
         accent: "#FF3274",
         desc: "open-back crimson liquid satin halter camisole with delicate tie neck."
     },
@@ -407,7 +407,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "accessories",
         price: 1299,
-        art: "boots",
+        image: "images/wardrobe/w-co-acc2.webp",
         accent: "#6739C0",
         desc: "glossy lug-sole lace-up boots with dual ankle buckle straps."
     },
@@ -417,7 +417,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "accessories",
         price: 750,
-        art: "clutch",
+        image: "images/wardrobe/w-co-acc3.webp",
         accent: "#B757C2",
         desc: "hands-free underarm crinkled silver nylon zip pouch with carabiner clasp."
     },
@@ -427,7 +427,7 @@ window.VYBE_CATALOG = [
         occasion: "concert",
         category: "accessories",
         price: 499,
-        art: "earrings",
+        image: "images/wardrobe/w-co-acc4.webp",
         accent: "#6739C0",
         desc: "set of five organic molten silver cuffs and stacking knuckle rings."
     },
