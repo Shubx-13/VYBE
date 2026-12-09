@@ -89,7 +89,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "uppers",
         price: 1249,
-        art: "sequin-top",
+        image: "images/wardrobe/w-dd-up4.webp",
         accent: "#FF7649",
         desc: "pearl-ivory crepe bustier bordered with scalloped French Chantilly lace."
     },
@@ -121,7 +121,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "lowers",
         price: 1250,
-        art: "trousers",
+        image: "images/wardrobe/w-dd-lo3.webp",
         accent: "#FF3274",
         desc: "plush merlot velvet palazzo trousers with elongated fluid evening drape."
     },
@@ -131,7 +131,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "lowers",
         price: 1180,
-        art: "skirt",
+        image: "images/wardrobe/w-dd-lo4.webp",
         accent: "#FF7649",
         desc: "luminous warm-pearl satin column midi skirt cut cleanly on the bias."
     },
@@ -153,7 +153,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "belts",
         price: 549,
-        art: "belt-chain",
+        image: "images/wardrobe/w-dd-belt2.webp",
         accent: "#FF3274",
         desc: "delicate baroque-pearl pendulum drop chain for evening silhouettes."
     },
@@ -163,7 +163,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "belts",
         price: 449,
-        art: "sash-belt",
+        image: "images/wardrobe/w-dd-belt3.webp",
         accent: "#FF3274",
         desc: "soft padded wrap-tie wine satin belt shaping flowing midi dresses."
     },
@@ -173,7 +173,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "belts",
         price: 479,
-        art: "belt-leather",
+        image: "images/wardrobe/w-dd-belt4.webp",
         accent: "#FF7649",
         desc: "supple espresso calf-grain slim waist belt with sculpted brass clasp."
     },
