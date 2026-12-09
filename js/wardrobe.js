@@ -44,6 +44,9 @@ window.initVybeWardrobe = function () {
         });
 
         filtered.sort((a, b) => {
+            const aHasPhoto = a.image ? 1 : 0;
+            const bHasPhoto = b.image ? 1 : 0;
+            if (aHasPhoto !== bHasPhoto) return bHasPhoto - aHasPhoto;
             if (a.isCutout && !b.isCutout) return -1;
             if (!a.isCutout && b.isCutout) return 1;
             if (a.category === "full-kits" && b.category !== "full-kits") return -1;

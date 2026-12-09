@@ -205,7 +205,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "accessories",
         price: 799,
-        art: "clutch",
+        image: "images/wardrobe/w-dd-acc3.webp",
         accent: "#FF7649",
         desc: "hard-shell obsidian metal clutch with concealed snake shoulder chain."
     },
@@ -215,7 +215,7 @@ window.VYBE_CATALOG = [
         occasion: "dinner-date",
         category: "accessories",
         price: 720,
-        art: "heels",
+        image: "images/wardrobe/w-dd-acc4.webp",
         accent: "#FF3274",
         desc: "cushioned low-heel black suede evening pumps finished with silk tie bow."
     },
@@ -451,7 +451,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "full-kits",
         price: 3250,
-        art: "dress-sequin",
+        image: "images/wardrobe/w-pa-kit2.webp",
         accent: "#FF3274",
         desc: "light-catching silver tassel party mini paired with mirrored crystal heels."
     },
@@ -461,7 +461,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "full-kits",
         price: 3100,
-        art: "dress-corset",
+        image: "images/wardrobe/w-pa-kit3.webp",
         accent: "#FF7649",
         desc: "one-shoulder satin fuchsia mini dress paired with holographic bag & heels."
     },
@@ -471,7 +471,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "full-kits",
         price: 3500,
-        art: "dress-sequin",
+        image: "images/wardrobe/w-pa-kit4.webp",
         accent: "#FF3274",
         desc: "emerald velvet shift mini tipped with plush wispy hem feathers & crystal bag."
     },
@@ -483,7 +483,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "uppers",
         price: 1350,
-        art: "sequin-top",
+        image: "images/wardrobe/w-pa-up1.webp",
         accent: "#FF7649",
         desc: "light-catching micro sequins lined in soft breathable jersey."
     },
