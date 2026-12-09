@@ -555,7 +555,7 @@ window.VYBE_CATALOG = [
         occasion: "party",
         category: "lowers",
         price: 1250,
-        art: "cargos",
+        image: "images/wardrobe/w-pa-lo4.webp",
         accent: "#FF3274",
         desc: "crisp high-waisted metallic champagne shorts with swingy crystal fringe."
     },
