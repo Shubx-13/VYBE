@@ -424,6 +424,45 @@
         }
     }
 
+    let syncMobileDockHook = null;
+
+    function initMobileLiquidDock() {
+        const existingDock = document.querySelector("#mobile-bottom-dock");
+        if (existingDock) return existingDock;
+        const mobDock = document.createElement("nav");
+        mobDock.id = "mobile-bottom-dock";
+        mobDock.className = "mobile-bottom-dock";
+        mobDock.setAttribute("aria-label", "Mobile quick navigation");
+        mobDock.innerHTML = `
+            <div class="mob-dock-lens" id="mob-dock-lens" aria-hidden="true"></div>
+            <a class="mob-dock-item" href="${BASE}" data-dock-tab="home">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+                <span>home</span>
+            </a>
+            <a class="mob-dock-item" href="${BASE}wardrobe/" data-dock-tab="wardrobe">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>wardrobe</span>
+            </a>
+            <a class="mob-dock-item" href="${BASE}story/" data-dock-tab="story">
+                <img class="mob-dock-og-logo" src="${BASE}images/vybe-infinity.webp" alt="" aria-hidden="true">
+                <span>story</span>
+            </a>
+            <a class="mob-dock-item" href="${BASE}contact/" data-dock-tab="contact">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>contact</span>
+            </a>
+            <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag data-dock-tab="bag" aria-label="open your vybe bag">
+                <span class="mob-dock-bag-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="mob-dock-badge" data-bag-count>0</span>
+                </span>
+                <span>bag</span>
+            </button>
+        `;
+        document.body.appendChild(mobDock);
+        return mobDock;
+    }
+
     /* Public Bag API */
     window.VybeBag = {
         add(id) {
@@ -437,41 +476,7 @@
                 bag.push({ id: item.id, qty: 1 });
             }
             saveBag(bag);
-            /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+            renderBagUI();
             showToast(`added "${item.name}" to your vybe bag`, true);
         },
         updateQty(id, delta) {
@@ -480,117 +485,15 @@
             if (!entry) return;
             entry.qty += delta;
             saveBag(bag.filter((b) => b.qty > 0));
-            /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+            renderBagUI();
         },
         remove(id) {
             saveBag(loadBag().filter((b) => b.id !== id));
-            /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+            renderBagUI();
         },
         clear() {
             saveBag([]);
-            /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+            renderBagUI();
         },
         open() {
             const toast = document.querySelector(".vybe-toast");
@@ -601,41 +504,8 @@
             drawer.classList.add("is-open");
             backdrop.classList.add("is-open");
             drawer.setAttribute("aria-hidden", "false");
-            /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+            renderBagUI();
+            if (typeof syncMobileDockHook === "function") syncMobileDockHook(false);
         },
         close() {
             const drawer = document.querySelector("#bag-drawer");
@@ -644,6 +514,7 @@
             drawer.classList.remove("is-open");
             backdrop.classList.remove("is-open");
             drawer.setAttribute("aria-hidden", "true");
+            if (typeof syncMobileDockHook === "function") syncMobileDockHook(false);
         }
     };
 
@@ -810,41 +681,7 @@
             document.querySelector("#order-done-btn").addEventListener("click", () => {
                 confirmedCard.classList.remove("is-visible");
                 window.VybeBag.close();
-                /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+                renderBagUI();
             });
         }
 
@@ -1003,45 +840,13 @@
             document.body.appendChild(floatBag);
         }
 
-        /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
+        initMobileLiquidDock();
         renderBagUI();
 
         /* Delegated bag trigger so both persistent chrome and PJAX-swapped main buttons work */
         document.addEventListener("click", (e) => {
             if (e.target && e.target.closest && e.target.closest("[data-open-bag]")) {
+                if (e.target.closest("#mobile-bottom-dock")) return;
                 window.VybeBag.open();
             }
         });
@@ -1210,41 +1015,7 @@
                         } catch {
                             /* ignore storage errors */
                         }
-                        /* Mobile-only Floating Glass Bottom Thumb Bar (<= 820px via CSS; hidden on desktop) */
-        if (!document.querySelector("#mobile-bottom-dock")) {
-            const mobDock = document.createElement("nav");
-            mobDock.id = "mobile-bottom-dock";
-            mobDock.className = "mobile-bottom-dock";
-            mobDock.setAttribute("aria-label", "Mobile quick navigation");
-            mobDock.innerHTML = `
-                <a class="mob-dock-item" href="${BASE}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-                    <span>home</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}wardrobe/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>wardrobe</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}story/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-                    <span>story</span>
-                </a>
-                <a class="mob-dock-item" href="${BASE}contact/">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    <span>contact</span>
-                </a>
-                <button class="mob-dock-item mob-dock-bag" type="button" data-open-bag aria-label="open your vybe bag">
-                    <span class="mob-dock-bag-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-                        <span class="mob-dock-badge" data-bag-count>0</span>
-                    </span>
-                    <span>bag</span>
-                </button>
-            `;
-            document.body.appendChild(mobDock);
-        }
-
-        renderBagUI();
+                        renderBagUI();
                         const modal = document.querySelector("#vybe-pass-modal");
                         if (modal) modal.classList.add("is-open");
                         spawnHeartWave(32, 1.0, 120, 520, 50, 55);
@@ -1335,6 +1106,7 @@
                     /* ignore */
                 }
             });
+            if (typeof syncMobileDockHook === "function") syncMobileDockHook(false);
         }
         syncActiveNav(new URL(window.location.href));
 
@@ -1435,11 +1207,21 @@
             return readyPromise;
         }
 
-        async function navigatePjax(targetUrl, pushState) {
+        async function navigatePjax(targetUrl, pushState, dockOpts = null) {
             const navToken = ++activeNavToken;
+            const currMainBeforeWait = document.querySelector("main");
+            let minExitWait = null;
+            if (dockOpts && dockOpts.fromDock && currMainBeforeWait && window.innerWidth <= 1100) {
+                currMainBeforeWait.classList.remove("mob-main-enter-right", "mob-main-enter-left");
+                currMainBeforeWait.classList.add("mob-main-exit");
+                minExitWait = new Promise((res) => window.setTimeout(res, 115));
+            }
+
             let html = "";
             try {
-                html = await fetchRouteHtml(targetUrl.href);
+                html = await (minExitWait
+                    ? Promise.all([fetchRouteHtml(targetUrl.href), minExitWait]).then(([h]) => h)
+                    : fetchRouteHtml(targetUrl.href));
             } catch {
                 window.location.href = targetUrl.href;
                 return;
@@ -1461,6 +1243,9 @@
             }
 
             const importedMain = document.importNode(nextMain, true);
+            if (dockOpts && dockOpts.fromDock && window.innerWidth <= 1100) {
+                importedMain.classList.add(dockOpts.dir >= 0 ? "mob-main-enter-right" : "mob-main-enter-left");
+            }
             currMain.replaceWith(importedMain);
             if (doc.title) document.title = doc.title;
 
@@ -1507,6 +1292,249 @@
             }
         }
 
+        /* ── Apple Liquid Glass Bottom Dock Physics & Scrubbing (<= 1100px) ──────── */
+        const mobDockEl = document.querySelector("#mobile-bottom-dock");
+        const mobLens = mobDockEl ? mobDockEl.querySelector("#mob-dock-lens") : null;
+        const dockTabs = mobDockEl ? Array.from(mobDockEl.querySelectorAll(".mob-dock-item")) : [];
+        let glideTimer = 0;
+        let suppressDockClickUntil = 0;
+        let dragState = null;
+
+        function getCurrentDockTarget() {
+            if (!dockTabs.length) return null;
+            const bagDrawer = document.querySelector("#bag-drawer");
+            if (bagDrawer && bagDrawer.classList.contains("is-open")) {
+                return mobDockEl.querySelector(".mob-dock-bag") || dockTabs[0];
+            }
+            return dockTabs.find((el) => el.classList.contains("is-active")) || dockTabs[0];
+        }
+
+        function setLensRect(leftPx, widthPx, opts = {}) {
+            if (!mobLens || !mobDockEl) return;
+            if (opts.instant) mobLens.classList.add("is-instant");
+            else mobLens.classList.remove("is-instant");
+
+            mobLens.style.width = `${Math.max(40, widthPx).toFixed(1)}px`;
+            mobLens.style.setProperty("--lens-x", `${leftPx.toFixed(1)}px`);
+            if (opts.sx != null && opts.sy != null) {
+                mobLens.style.setProperty("--lens-sx", String(opts.sx));
+                mobLens.style.setProperty("--lens-sy", String(opts.sy));
+            } else {
+                mobLens.style.removeProperty("--lens-sx");
+                mobLens.style.removeProperty("--lens-sy");
+            }
+            if (!mobLens.classList.contains("is-ready")) {
+                mobLens.classList.add("is-ready");
+            }
+            if (opts.instant) {
+                void mobLens.offsetWidth;
+                mobLens.classList.remove("is-instant");
+            }
+        }
+
+        function positionLensToTab(tabEl, opts = {}) {
+            if (!mobDockEl || !mobLens || !tabEl) return;
+            const w = tabEl.offsetWidth;
+            if (!w) return;
+            const x = tabEl.offsetLeft;
+            if (opts.pulseGlide) {
+                mobDockEl.classList.add("is-gliding");
+                window.clearTimeout(glideTimer);
+                glideTimer = window.setTimeout(() => mobDockEl.classList.remove("is-gliding"), 240);
+            }
+            setLensRect(x, w, opts);
+        }
+
+        syncMobileDockHook = (immediate = false) => {
+            if (!mobDockEl || dragState) return;
+            const target = getCurrentDockTarget();
+            if (!target) return;
+            dockTabs.forEach((t) => t.classList.remove("is-lens-over"));
+            positionLensToTab(target, { instant: immediate });
+        };
+
+        function clearPressAndScrubClasses() {
+            if (!mobDockEl) return;
+            mobDockEl.classList.remove("is-lifted", "is-scrubbing");
+            dockTabs.forEach((t) => {
+                t.classList.remove("is-pressing", "is-lens-over");
+            });
+        }
+
+        function findNearestTabByClientX(clientX) {
+            if (!dockTabs.length) return null;
+            let bestTab = dockTabs[0];
+            let bestDist = Infinity;
+            for (const tab of dockTabs) {
+                const r = tab.getBoundingClientRect();
+                const dist = Math.abs(clientX - (r.left + r.width / 2));
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestTab = tab;
+                }
+            }
+            return bestTab;
+        }
+
+        function activateDockTab(tabEl) {
+            if (!tabEl) return;
+            const prevTab = getCurrentDockTarget();
+            const prevIdx = Math.max(0, dockTabs.indexOf(prevTab));
+            const nextIdx = Math.max(0, dockTabs.indexOf(tabEl));
+            const dir = nextIdx >= prevIdx ? 1 : -1;
+
+            positionLensToTab(tabEl, { instant: false, pulseGlide: Math.abs(nextIdx - prevIdx) >= 1 });
+
+            if (tabEl.hasAttribute("data-open-bag")) {
+                window.setTimeout(() => {
+                    window.VybeBag.open();
+                }, 90);
+                return;
+            }
+
+            let targetUrl;
+            try {
+                targetUrl = new URL(tabEl.href, window.location.href);
+            } catch {
+                return;
+            }
+
+            if (!IS_HTTP || !isInternalPjaxTarget(targetUrl)) {
+                window.location.href = targetUrl.href;
+                return;
+            }
+
+            if (normalizeRoutePath(targetUrl.pathname) === normalizeRoutePath(window.location.pathname) && !targetUrl.hash) {
+                try {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch {
+                    window.scrollTo(0, 0);
+                }
+                return;
+            }
+
+            dockTabs.forEach((el) => {
+                if (el.tagName === "A") el.classList.toggle("is-active", el === tabEl);
+            });
+            navigatePjax(targetUrl, true, { fromDock: true, dir });
+        }
+
+        if (mobDockEl && mobLens && dockTabs.length) {
+            window.requestAnimationFrame(() => syncMobileDockHook(true));
+            window.addEventListener("resize", () => syncMobileDockHook(true), { passive: true });
+
+            mobDockEl.addEventListener("pointerdown", (e) => {
+                if (e.pointerType === "mouse" && e.button !== 0) return;
+                const startTab = (e.target && e.target.closest ? e.target.closest(".mob-dock-item") : null) || findNearestTabByClientX(e.clientX);
+                if (!startTab) return;
+
+                clearPressAndScrubClasses();
+                try {
+                    mobDockEl.setPointerCapture(e.pointerId);
+                } catch {
+                    /* ignore pointer capture restrictions */
+                }
+
+                const holdTimer = window.setTimeout(() => {
+                    if (!dragState || dragState.pointerId !== e.pointerId || dragState.moved) return;
+                    mobDockEl.classList.add("is-lifted");
+                    positionLensToTab(startTab, { instant: false });
+                    startTab.classList.add("is-lens-over");
+                }, 95);
+
+                dragState = {
+                    pointerId: e.pointerId,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    lastX: e.clientX,
+                    moved: false,
+                    startTab,
+                    hoveredTab: startTab,
+                    holdTimer
+                };
+                mobDockEl.classList.add("is-lifted");
+                startTab.classList.add("is-pressing");
+            });
+
+            mobDockEl.addEventListener("pointermove", (e) => {
+                if (!dragState || e.pointerId !== dragState.pointerId) return;
+                const dx = e.clientX - dragState.startX;
+                const dy = e.clientY - dragState.startY;
+                if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+                    dragState.moved = true;
+                    window.clearTimeout(dragState.holdTimer);
+                    mobDockEl.classList.add("is-scrubbing", "is-lifted");
+                    dockTabs.forEach((t) => t.classList.remove("is-pressing"));
+                }
+                if (!dragState.moved) return;
+                if (e.cancelable) e.preventDefault();
+
+                const dockRect = mobDockEl.getBoundingClientRect();
+                const sampleW = dockTabs[0].offsetWidth || (dockRect.width / 5);
+                const rawLeft = e.clientX - dockRect.left - sampleW / 2;
+                const minLeft = 5;
+                const maxLeft = Math.max(minLeft, dockRect.width - sampleW - 5);
+                let rubberLeft = rawLeft;
+                if (rawLeft < minLeft) rubberLeft = minLeft - (minLeft - rawLeft) * 0.24;
+                else if (rawLeft > maxLeft) rubberLeft = maxLeft + (rawLeft - maxLeft) * 0.24;
+
+                const vx = e.clientX - dragState.lastX;
+                dragState.lastX = e.clientX;
+                const stretch = Math.min(0.14, Math.abs(vx) * 0.008);
+                setLensRect(rubberLeft, sampleW, {
+                    instant: false,
+                    sx: Number((1 + stretch).toFixed(3)),
+                    sy: Number((1 - stretch * 0.35).toFixed(3))
+                });
+
+                const nearest = findNearestTabByClientX(e.clientX);
+                if (nearest && nearest !== dragState.hoveredTab) {
+                    dragState.hoveredTab = nearest;
+                    try {
+                        if (navigator.vibrate) navigator.vibrate(6);
+                    } catch {
+                        /* ignore haptics error */
+                    }
+                }
+                dockTabs.forEach((t) => t.classList.toggle("is-lens-over", t === dragState.hoveredTab));
+            });
+
+            const finishDockPointer = (e, cancelled) => {
+                if (!dragState || e.pointerId !== dragState.pointerId) return;
+                window.clearTimeout(dragState.holdTimer);
+                const finalState = dragState;
+                dragState = null;
+                try {
+                    if (mobDockEl.hasPointerCapture(e.pointerId)) mobDockEl.releasePointerCapture(e.pointerId);
+                } catch {
+                    /* ignore */
+                }
+                clearPressAndScrubClasses();
+
+                if (cancelled) {
+                    syncMobileDockHook(false);
+                    return;
+                }
+                if (finalState.moved) {
+                    suppressDockClickUntil = Date.now() + 450;
+                    const dest = finalState.hoveredTab || finalState.startTab;
+                    activateDockTab(dest);
+                }
+            };
+
+            mobDockEl.addEventListener("pointerup", (e) => finishDockPointer(e, false));
+            mobDockEl.addEventListener("pointercancel", (e) => finishDockPointer(e, true));
+
+            mobDockEl.addEventListener("click", (e) => {
+                const tabEl = e.target && e.target.closest ? e.target.closest(".mob-dock-item") : null;
+                if (!tabEl) return;
+                e.preventDefault();
+                e.stopPropagation();
+                if (Date.now() < suppressDockClickUntil) return;
+                activateDockTab(tabEl);
+            });
+        }
+
         if (IS_HTTP) {
             document.addEventListener("pointerenter", (e) => {
                 const anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -1522,7 +1550,7 @@
             document.addEventListener("click", (e) => {
                 if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 const anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-                if (!anchor) return;
+                if (!anchor || anchor.closest("#mobile-bottom-dock")) return;
                 if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
                 const rawHref = anchor.getAttribute("href");
                 if (isSpecialAttr(rawHref)) return;
