@@ -775,6 +775,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1220,
         art: "trousers",
+        image: "images/wardrobe/w-lt-lo3.webp",
         accent: "#2c38c6",
         desc: "breathable elasticized-waist European flax trousers with generous pockets."
     },
@@ -785,6 +786,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 890,
         art: "cargos",
+        image: "images/wardrobe/w-lt-lo4.webp",
         accent: "#FF7649",
         desc: "high-rise relaxed safari shorts trimmed with tortoise buttons."
     },
@@ -797,6 +799,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 449,
         art: "belt-leather",
+        image: "images/wardrobe/w-lt-belt.webp",
         accent: "#FF7649",
         desc: "micro-adjustable braided caramel belt built for long travel days."
     },
@@ -807,6 +810,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 429,
         art: "sash-belt",
+        image: "images/wardrobe/w-lt-belt2.webp",
         accent: "#2c38c6",
         desc: "textured woven grass straw waist belt with tortoiseshell O-ring clasp."
     },
@@ -817,6 +821,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 469,
         art: "sash-belt",
+        image: "images/wardrobe/w-lt-belt3.webp",
         accent: "#FF7649",
         desc: "effortless soft suede wrap cord for linen shirt-dresses and kaftans."
     },
@@ -827,6 +832,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 399,
         art: "belt-leather",
+        image: "images/wardrobe/w-lt-belt4.webp",
         accent: "#2c38c6",
         desc: "TSA-friendly lightweight webbing strap with brushed matte aluminum loops."
     },
