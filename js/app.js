@@ -1269,12 +1269,13 @@
             activeRouteIdentity = routeCacheKey(targetUrl.href) + targetUrl.search;
 
             const importedMain = document.importNode(nextMain, true);
-            if (window.innerWidth <= 1100 || (dockOpts && dockOpts.fromDock)) {
-                importedMain.classList.add("mob-main-fade");
-                importedMain.addEventListener("animationend", () => {
-                    importedMain.classList.remove("mob-main-fade");
-                }, { once: true });
-            }
+            const enterClass = (window.innerWidth <= 1100 || (dockOpts && dockOpts.fromDock))
+                ? "mob-main-fade"
+                : "vybe-page-enter";
+            importedMain.classList.add(enterClass);
+            importedMain.addEventListener("animationend", () => {
+                importedMain.classList.remove(enterClass);
+            }, { once: true });
             currMain.replaceWith(importedMain);
             if (doc.title) document.title = doc.title;
 
@@ -1585,7 +1586,8 @@
                     /* ignore */
                 }
             };
-            document.addEventListener("pointerenter", prefetchAnchor, true);
+            const siteHeader = document.querySelector(".site-header");
+            if (siteHeader) siteHeader.addEventListener("pointerenter", prefetchAnchor, true);
             document.addEventListener("pointerdown", prefetchAnchor, true);
 
             document.addEventListener("click", (e) => {
@@ -1604,12 +1606,18 @@
                 }
                 if (!isInternalPjaxTarget(targetUrl)) return;
 
-                /* Same-document hash jump stays native/instant without swapping main */
+                /* Same-document route or hash click avoids tearing down main */
                 if (
                     normalizeRoutePath(targetUrl.pathname) === normalizeRoutePath(window.location.pathname) &&
-                    targetUrl.search === window.location.search &&
-                    targetUrl.hash
+                    targetUrl.search === window.location.search
                 ) {
+                    if (targetUrl.hash) return;
+                    e.preventDefault();
+                    try {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    } catch {
+                        window.scrollTo(0, 0);
+                    }
                     return;
                 }
 
