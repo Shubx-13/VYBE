@@ -512,6 +512,7 @@
             const backdrop = document.querySelector("#bag-backdrop");
             if (!drawer || !backdrop) return;
             bagLastOpenedAt = performance.now();
+            void drawer.offsetWidth;
             drawer.classList.add("is-open");
             backdrop.classList.add("is-open");
             drawer.setAttribute("aria-hidden", "false");
@@ -1219,7 +1220,7 @@
             /* Guarantee all 4 tiny route HTMLs finish before background image workers use network slots */
             const readyPromise = routesPrefetchPromise.then(() => {
                 let cursor = 0;
-                const concurrency = Math.min(6, Math.max(1, uniqueImageUrls.length));
+                const concurrency = Math.min(3, Math.max(1, uniqueImageUrls.length));
                 const workers = Array.from({ length: concurrency }, async () => {
                     while (cursor < uniqueImageUrls.length) {
                         const idx = cursor++;
@@ -1415,7 +1416,9 @@
 
             if (tabEl.hasAttribute("data-open-bag")) {
                 if (window.VybeBag.isOpen()) {
-                    window.VybeBag.close();
+                    if (performance.now() - bagLastOpenedAt >= 450) {
+                        window.VybeBag.close();
+                    }
                 } else {
                     window.VybeBag.open();
                 }
