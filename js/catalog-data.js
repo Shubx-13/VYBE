@@ -694,6 +694,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 2850,
         art: "overshirt",
+        image: "images/wardrobe/w-lt-kit4.webp",
         accent: "#2c38c6",
         desc: "oversized crisp blue-striped cotton co-ord built for wrinkle-free transit."
     },
@@ -706,6 +707,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1150,
         art: "overshirt",
+        image: "images/wardrobe/w-lt-up1.webp",
         accent: "#2c38c6",
         desc: "wrinkle-resistant cotton-linen shacket with twin chest pockets."
     },
@@ -716,6 +718,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1099,
         art: "blazer",
+        image: "images/wardrobe/w-lt-up2.webp",
         accent: "#FF7649",
         desc: "soft olive-sage cropped knit cardigan & breathable ribbed tank set."
     },
@@ -726,6 +729,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 980,
         art: "overshirt",
+        image: "images/wardrobe/w-lt-up3.webp",
         accent: "#2c38c6",
         desc: "featherlight indigo wash chambray crop top with relaxed kimono sleeves."
     },
@@ -736,6 +740,7 @@ window.VYBE_CATALOG = [
         category: "uppers",
         price: 1050,
         art: "overshirt",
+        image: "images/wardrobe/w-lt-up4.webp",
         accent: "#FF7649",
         desc: "rolled-cuff desert-sand cover-up engineered for warm coastal climates."
     },
@@ -748,6 +753,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1199,
         art: "cargos",
+        image: "images/wardrobe/w-lt-lo1.webp",
         accent: "#2c38c6",
         desc: "airy twill trousers with deep passport-ready side pockets."
     },
@@ -758,6 +764,7 @@ window.VYBE_CATALOG = [
         category: "lowers",
         price: 1150,
         art: "skirt",
+        image: "images/wardrobe/w-lt-lo2.webp",
         accent: "#FF7649",
         desc: "lightweight tiered poplin cotton skirt ideal for coastal transit."
     },
