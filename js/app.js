@@ -469,6 +469,7 @@
     }
 
     /* Public Bag API */
+    let bagLastOpenedAt = 0;
     window.VybeBag = {
         add(id) {
             const item = getItemById(id);
@@ -510,6 +511,7 @@
             const drawer = document.querySelector("#bag-drawer");
             const backdrop = document.querySelector("#bag-backdrop");
             if (!drawer || !backdrop) return;
+            bagLastOpenedAt = performance.now();
             drawer.classList.add("is-open");
             backdrop.classList.add("is-open");
             drawer.setAttribute("aria-hidden", "false");
@@ -609,7 +611,16 @@
             document.body.appendChild(wrap);
 
             document.querySelector("#bag-close-btn").addEventListener("click", () => window.VybeBag.close());
-            document.querySelector("#bag-backdrop").addEventListener("click", () => window.VybeBag.close());
+            document.querySelector("#bag-backdrop").addEventListener("click", () => {
+                if (performance.now() - bagLastOpenedAt < 450) return;
+                window.VybeBag.close();
+            });
+            document.querySelector("#bag-drawer").addEventListener("click", (e) => {
+                if (performance.now() - bagLastOpenedAt < 450) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, true);
 
             const checkoutForm = document.querySelector("#checkout-form");
             const placeBtn = document.querySelector("#place-order-btn");
@@ -1474,7 +1485,7 @@
                 startTab.classList.add("is-pressing");
             });
 
-            mobDockEl.addEventListener("pointermove", (e) => {
+            window.addEventListener("pointermove", (e) => {
                 if (!dragState || e.pointerId !== dragState.pointerId) return;
                 const dx = e.clientX - dragState.startX;
                 const dy = e.clientY - dragState.startY;
@@ -1537,17 +1548,18 @@
                 if (cancelled) {
                     syncMobileDockHook(false);
                     if (!finalState.moved && finalState.startTab) {
+                        suppressDockClickUntil = Date.now() + 500;
                         activateDockTab(finalState.startTab);
                     }
                     return;
                 }
-                suppressDockClickUntil = Date.now() + 450;
+                suppressDockClickUntil = Date.now() + 500;
                 const dest = finalState.moved ? (finalState.hoveredTab || finalState.startTab) : finalState.startTab;
                 activateDockTab(dest);
             };
 
-            mobDockEl.addEventListener("pointerup", (e) => finishDockPointer(e, false));
-            mobDockEl.addEventListener("pointercancel", (e) => finishDockPointer(e, true));
+            window.addEventListener("pointerup", (e) => finishDockPointer(e, false));
+            window.addEventListener("pointercancel", (e) => finishDockPointer(e, true));
 
             mobDockEl.addEventListener("click", (e) => {
                 const tabEl = e.target && e.target.closest ? e.target.closest(".mob-dock-item") : null;
