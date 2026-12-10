@@ -568,6 +568,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 650,
         art: "belt-chain",
+        image: "images/wardrobe/w-pa-belt.webp",
         accent: "#FF7649",
         desc: "draped rhinestone belt that catches strobe light across the dance floor."
     },
@@ -578,6 +579,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 599,
         art: "belt-chain",
+        image: "images/wardrobe/w-pa-belt2.webp",
         accent: "#FF3274",
         desc: "adjustable low-waist crystal chain punctuated with butterfly charms."
     },
@@ -588,6 +590,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 620,
         art: "sash-belt",
+        image: "images/wardrobe/w-pa-belt3.webp",
         accent: "#FF7649",
         desc: "flexible coiled spring metal cincher molding smoothly to cocktail dresses."
     },
@@ -598,6 +601,7 @@ window.VYBE_CATALOG = [
         category: "belts",
         price: 549,
         art: "belt-leather",
+        image: "images/wardrobe/w-pa-belt4.webp",
         accent: "#FF3274",
         desc: "rich magenta velvet belt centered with an octagonal pavé crystal buckle."
     },
@@ -610,6 +614,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 750,
         art: "clutch",
+        image: "images/wardrobe/w-pa-acc1.webp",
         accent: "#FF3274",
         desc: "sparkling mini top-handle bag with lightweight statement hoops."
     },
@@ -620,6 +625,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 899,
         art: "heels",
+        image: "images/wardrobe/w-pa-acc2.webp",
         accent: "#FF7649",
         desc: "pointed blush-pink satin mules with glittering double crystal bow."
     },
@@ -630,6 +636,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 499,
         art: "earrings",
+        image: "images/wardrobe/w-pa-acc3.webp",
         accent: "#FF3274",
         desc: "featherweight multi-strand cascading Swarovski-style linear drops."
     },
@@ -640,6 +647,7 @@ window.VYBE_CATALOG = [
         category: "accessories",
         price: 850,
         art: "heels",
+        image: "images/wardrobe/w-pa-acc4.webp",
         accent: "#FF7649",
         desc: "sky-high architectural lucite block heels with crystal toe band."
     },
@@ -664,6 +672,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 2950,
         art: "overshirt",
+        image: "images/wardrobe/w-lt-kit2.webp",
         accent: "#2c38c6",
         desc: "relaxed ivory button-down linen shirt, wide resort trousers & woven tote."
     },
@@ -674,6 +683,7 @@ window.VYBE_CATALOG = [
         category: "full-kits",
         price: 2650,
         art: "dress-corset",
+        image: "images/wardrobe/w-lt-kit3.webp",
         accent: "#FF7649",
         desc: "breezy sun-baked cotton tiers, straw bucket hat & tan leather slides."
     },

@@ -63,7 +63,12 @@
             const eased = duration > 250
                 ? (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
                 : (1 - Math.pow(1 - t, 3));
-            window.scrollTo({ top: Math.round(startY * (1 - eased)), behavior: "instant" });
+            const nextTop = t >= 1 ? 0 : Math.round(startY * (1 - eased));
+            try {
+                window.scrollTo({ top: nextTop, behavior: "instant" });
+            } catch {
+                window.scrollTo(0, nextTop);
+            }
             if (t < 1) window.requestAnimationFrame(step);
         }
         window.requestAnimationFrame(step);
@@ -494,6 +499,10 @@
         clear() {
             saveBag([]);
             renderBagUI();
+        },
+        isOpen() {
+            const drawer = document.querySelector("#bag-drawer");
+            return Boolean(drawer && drawer.classList.contains("is-open"));
         },
         open() {
             const toast = document.querySelector(".vybe-toast");
@@ -1219,7 +1228,9 @@
             return readyPromise;
         }
 
-        async function navigatePjax(targetUrl, pushState, dockOpts = null) {
+            let activeRouteIdentity = routeCacheKey(window.location.href) + window.location.search;
+
+            async function navigatePjax(targetUrl, pushState, dockOpts = null) {
             const navToken = ++activeNavToken;
             let html = "";
             try {
@@ -1243,6 +1254,7 @@
             if (pushState && targetUrl.href !== window.location.href) {
                 window.history.pushState({ pjax: true }, doc.title || document.title, targetUrl.href);
             }
+            activeRouteIdentity = routeCacheKey(targetUrl.href) + targetUrl.search;
 
             const importedMain = document.importNode(nextMain, true);
             if (window.innerWidth <= 1100 || (dockOpts && dockOpts.fromDock)) {
@@ -1391,8 +1403,16 @@
             positionLensToTab(tabEl, { instant: false, pulseGlide: Math.abs(nextIdx - prevIdx) >= 1 });
 
             if (tabEl.hasAttribute("data-open-bag")) {
-                window.VybeBag.open();
+                if (window.VybeBag.isOpen()) {
+                    window.VybeBag.close();
+                } else {
+                    window.VybeBag.open();
+                }
                 return;
+            }
+
+            if (window.VybeBag.isOpen()) {
+                window.VybeBag.close();
             }
 
             let targetUrl;
@@ -1458,7 +1478,7 @@
                 if (!dragState || e.pointerId !== dragState.pointerId) return;
                 const dx = e.clientX - dragState.startX;
                 const dy = e.clientY - dragState.startY;
-                if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+                if (!dragState.moved && (Math.abs(dx) > 10 || Math.hypot(dx, dy) > 13)) {
                     dragState.moved = true;
                     window.clearTimeout(dragState.holdTimer);
                     try {
@@ -1516,6 +1536,9 @@
 
                 if (cancelled) {
                     syncMobileDockHook(false);
+                    if (!finalState.moved && finalState.startTab) {
+                        activateDockTab(finalState.startTab);
+                    }
                     return;
                 }
                 suppressDockClickUntil = Date.now() + 450;
@@ -1582,9 +1605,18 @@
             window.addEventListener("popstate", () => {
                 try {
                     const url = new URL(window.location.href);
-                    if (isInternalPjaxTarget(url)) {
-                        navigatePjax(url, false);
+                    if (!isInternalPjaxTarget(url)) return;
+                    const nextIdentity = routeCacheKey(url.href) + url.search;
+                    if (nextIdentity === activeRouteIdentity) {
+                        if (url.hash) {
+                            const hashTarget = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+                            if (hashTarget) hashTarget.scrollIntoView({ behavior: "instant" });
+                        } else {
+                            fastScrollToTop(140);
+                        }
+                        return;
                     }
+                    navigatePjax(url, false);
                 } catch {
                     /* ignore */
                 }
