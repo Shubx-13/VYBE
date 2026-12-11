@@ -336,11 +336,11 @@ button:focus-visible {
 }
 
 .site-header.vybe-header-settle {
-    animation: headerSettle 0.22s ease-out;
+    animation: headerSettle 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes headerSettle {
-    from { opacity: 0.72; transform: translateY(-6px); }
+    from { opacity: 0.45; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
@@ -789,6 +789,24 @@ h1, h2, h3 {
 .product-card:active {
     transform: translateY(1px) scale(0.985);
     transition-duration: 0.08s;
+}
+
+body.vybe-is-scrolling .product-card,
+body.vybe-is-scrolling .moment-card {
+    pointer-events: none;
+}
+
+.product-media.is-img-pending {
+    background: linear-gradient(135deg, #100f15 0%, #181622 50%, #100f15 100%);
+}
+
+.product-media img.is-dyn-img {
+    opacity: 0;
+    transition: opacity 0.16s ease-out, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-media img.is-dyn-img.is-dyn-ready {
+    opacity: 1;
 }
 
 .product-media {
@@ -1815,10 +1833,16 @@ h1, h2, h3 {
     color: var(--accent);
 }
 
-/* Content sections stay immediately visible (prevents blank voids on jump or fast scroll) */
+/* Calm Resume-style scroll reveal (never hides sections completely, reveals synchronously on jump) */
 .reveal-unit {
+    opacity: 0.16;
+    transform: translateY(16px);
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-unit.is-revealed {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
 }
 
 /* Toast Notification */
@@ -2139,16 +2163,18 @@ h1, h2, h3 {
 
 @media (min-width: 1101px) {
     main.vybe-page-enter {
-        animation: vybePageEnter 160ms ease-out both;
+        animation: vybePageEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 }
 
 @keyframes vybePageEnter {
     from {
-        opacity: 0.76;
+        opacity: 0.22;
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
+        transform: translateY(0);
     }
 }
 

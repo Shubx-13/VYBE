@@ -923,11 +923,78 @@
             holdTicks = 0;
         });
 
-        /* Keep all sections immediately revealed (zero blank starry gaps on scroll or End jump) */
+        /* Smooth scroll-hover guard + Resume-style reveals (synchronous sweep so jumping never hides sections) */
+        let scrollHoverTimer = 0;
+        window.addEventListener("scroll", () => {
+            if (!document.body.classList.contains("vybe-is-scrolling")) {
+                document.body.classList.add("vybe-is-scrolling");
+            }
+            window.clearTimeout(scrollHoverTimer);
+            scrollHoverTimer = window.setTimeout(() => {
+                document.body.classList.remove("vybe-is-scrolling");
+            }, 110);
+        }, { passive: true });
+
+        let revealObs = null;
+        let revealScrollHandler = null;
         function setupReveals() {
-            document.querySelectorAll(".reveal-unit").forEach((el) => {
-                el.classList.add("is-revealed");
-            });
+            if (revealObs) {
+                revealObs.disconnect();
+                revealObs = null;
+            }
+            if (revealScrollHandler) {
+                window.removeEventListener("scroll", revealScrollHandler);
+                window.removeEventListener("resize", revealScrollHandler);
+                revealScrollHandler = null;
+            }
+            const reveals = Array.from(document.querySelectorAll(".reveal-unit"));
+            if (!reveals.length) return;
+
+            const sweepReveals = () => {
+                const vh = window.innerHeight || 800;
+                let anyLeft = false;
+                for (let i = 0; i < reveals.length; i += 1) {
+                    const el = reveals[i];
+                    if (el.classList.contains("is-revealed")) continue;
+                    const r = el.getBoundingClientRect();
+                    if (r.top < vh * 1.15 || r.bottom <= vh) {
+                        el.classList.add("is-revealed");
+                        if (revealObs) revealObs.unobserve(el);
+                    } else {
+                        anyLeft = true;
+                    }
+                }
+                if (!anyLeft && revealScrollHandler) {
+                    window.removeEventListener("scroll", revealScrollHandler);
+                    window.removeEventListener("resize", revealScrollHandler);
+                    revealScrollHandler = null;
+                    if (revealObs) {
+                        revealObs.disconnect();
+                        revealObs = null;
+                    }
+                }
+            };
+
+            if ("IntersectionObserver" in window) {
+                revealObs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-revealed");
+                            if (revealObs) revealObs.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: "240px 0px 6% 0px", threshold: 0.01 });
+                reveals.forEach((el) => {
+                    if (!el.classList.contains("is-revealed")) revealObs.observe(el);
+                });
+            }
+
+            sweepReveals();
+            if (reveals.some((el) => !el.classList.contains("is-revealed"))) {
+                revealScrollHandler = sweepReveals;
+                window.addEventListener("scroll", revealScrollHandler, { passive: true });
+                window.addEventListener("resize", revealScrollHandler, { passive: true });
+            }
         }
 
         /* Story provenance card flip (cleanly bound once per PJAX render) */
@@ -1141,28 +1208,96 @@
             if (DECODED_IMAGE_CACHE.has(srcUrl)) {
                 return DECODED_IMAGE_CACHE.get(srcUrl).promise;
             }
+            const entry = { img: null, promise: null, loaded: false };
             const img = new Image();
             img.decoding = "async";
+            entry.img = img;
             const promise = new Promise((resolve) => {
+                const finish = () => {
+                    entry.loaded = true;
+                    resolve();
+                };
                 const done = () => {
                     if (typeof img.decode === "function") {
-                        img.decode().catch(() => {}).finally(resolve);
+                        img.decode().catch(() => {}).finally(finish);
                     } else {
-                        resolve();
+                        finish();
                     }
                 };
                 img.addEventListener("load", done, { once: true });
-                img.addEventListener("error", resolve, { once: true });
+                img.addEventListener("error", finish, { once: true });
                 img.src = srcUrl;
                 if (img.complete) done();
             });
-            DECODED_IMAGE_CACHE.set(srcUrl, { img, promise });
+            entry.promise = promise;
+            DECODED_IMAGE_CACHE.set(srcUrl, entry);
             return promise;
         }
 
         const routesPrefetchPromise = IS_HTTP && ROOT
             ? Promise.all(["", "wardrobe/", "story/", "contact/"].map((seg) => fetchRouteHtml(new URL(seg, ROOT).href).catch(() => {})))
             : Promise.resolve();
+
+        const preloadQueue = [];
+        const queuedUrlSet = new Set();
+        let activeWorkersRunning = 0;
+
+        function drainPreloadQueue() {
+            const MAX_WORKERS = 6;
+            while (activeWorkersRunning < MAX_WORKERS && preloadQueue.length > 0) {
+                activeWorkersRunning += 1;
+                (async () => {
+                    try {
+                        while (preloadQueue.length > 0) {
+                            const nextUrl = preloadQueue.shift();
+                            queuedUrlSet.delete(nextUrl);
+                            if (nextUrl) await warmAndDecodeImage(nextUrl);
+                        }
+                    } finally {
+                        activeWorkersRunning -= 1;
+                    }
+                })();
+            }
+        }
+
+        window.VybePreloader = {
+            isReady(url) {
+                const e = DECODED_IMAGE_CACHE.get(url);
+                return Boolean(e && e.loaded);
+            },
+            warm(url, priorityHead = false) {
+                if (!url) return Promise.resolve();
+                const existing = DECODED_IMAGE_CACHE.get(url);
+                if (existing) return existing.promise;
+                if (priorityHead) {
+                    if (queuedUrlSet.has(url)) {
+                        const idx = preloadQueue.indexOf(url);
+                        if (idx > -1) preloadQueue.splice(idx, 1);
+                    }
+                    return warmAndDecodeImage(url);
+                }
+                if (!queuedUrlSet.has(url)) {
+                    queuedUrlSet.add(url);
+                    preloadQueue.push(url);
+                    drainPreloadQueue();
+                }
+                return DECODED_IMAGE_CACHE.has(url) ? DECODED_IMAGE_CACHE.get(url).promise : Promise.resolve();
+            },
+            prioritize(urls) {
+                if (!Array.isArray(urls) || !urls.length) return;
+                for (let i = urls.length - 1; i >= 0; i -= 1) {
+                    const u = urls[i];
+                    if (!u) continue;
+                    const cached = DECODED_IMAGE_CACHE.get(u);
+                    if (cached && cached.loaded) continue;
+                    const existingIdx = preloadQueue.indexOf(u);
+                    if (existingIdx > -1) preloadQueue.splice(existingIdx, 1);
+                    queuedUrlSet.add(u);
+                    preloadQueue.unshift(u);
+                }
+                drainPreloadQueue();
+            }
+        };
 
         function startEagerPreload() {
             if (!IS_HTTP || !ROOT) return Promise.resolve();
@@ -1181,32 +1316,33 @@
                 "images/vybe-og-mark.webp",
                 "images/vybe-infinity.webp",
             ];
-            const catalogImages = Array.isArray(window.VYBE_CATALOG)
-                ? window.VYBE_CATALOG.filter((item) => item && item.image).map((item) => item.image)
+
+            /* Sort catalog images in the exact top-to-bottom visual order rendered on /wardrobe/ */
+            const sortedCatalog = Array.isArray(window.VYBE_CATALOG)
+                ? window.VYBE_CATALOG.filter((item) => item && item.image).slice().sort((a, b) => {
+                    if (a.isCutout && !b.isCutout) return -1;
+                    if (!a.isCutout && b.isCutout) return 1;
+                    if (a.category === "full-kits" && b.category !== "full-kits") return -1;
+                    if (b.category === "full-kits" && a.category !== "full-kits") return 1;
+                    return 0;
+                })
                 : [];
+            const catalogImages = sortedCatalog.map((item) => item.image);
 
             const uniqueImageUrls = Array.from(
                 new Set(staticImages.concat(catalogImages).map((rel) => new URL(rel, ROOT).href))
             );
 
-            /* Warm static hero cutouts first, yield 300ms for active paint, then warm remaining catalog photos */
-            const staticUrls = Array.from(
-                new Set(staticImages.map((rel) => new URL(rel, ROOT).href))
-            );
-            const readyPromise = routesPrefetchPromise
-                .then(() => Promise.all(staticUrls.map((u) => warmAndDecodeImage(u))))
-                .then(() => new Promise((resolve) => window.setTimeout(resolve, 300)))
-                .then(() => {
-                    let cursor = 0;
-                    const concurrency = Math.min(3, Math.max(1, uniqueImageUrls.length));
-                    const workers = Array.from({ length: concurrency }, async () => {
-                        while (cursor < uniqueImageUrls.length) {
-                            const idx = cursor++;
-                            await warmAndDecodeImage(uniqueImageUrls[idx]);
-                        }
-                    });
-                    return Promise.all(workers);
+            const readyPromise = routesPrefetchPromise.then(() => {
+                uniqueImageUrls.forEach((u) => {
+                    const cached = DECODED_IMAGE_CACHE.get(u);
+                    if (!(cached && cached.loaded) && !queuedUrlSet.has(u)) {
+                        queuedUrlSet.add(u);
+                        preloadQueue.push(u);
+                    }
                 });
+                drainPreloadQueue();
+            });
 
             window.VybePreload = {
                 routesTotal: routeUrls.length,
@@ -1649,12 +1785,21 @@
                 preloadTriggered = true;
                 startEagerPreload();
             };
-            if (document.readyState === "complete") {
-                bootPreloadOnce();
+            /* Begin dynamic background preloading immediately once visible initial images settle (or within 250ms) */
+            const visibleImgs = Array.from(document.querySelectorAll("main img[src]")).filter((img) => {
+                const s = img.getAttribute("src") || "";
+                return s && !s.startsWith("data:") && !img.complete;
+            });
+            if (!visibleImgs.length) {
+                window.setTimeout(bootPreloadOnce, 40);
             } else {
-                window.addEventListener("load", bootPreloadOnce, { once: true });
-                /* Failsafe so slow third-party analytics never postpones background preload */
-                window.setTimeout(bootPreloadOnce, 1200);
+                Promise.all(
+                    visibleImgs.slice(0, 8).map((img) => new Promise((res) => {
+                        img.addEventListener("load", res, { once: true });
+                        img.addEventListener("error", res, { once: true });
+                    }))
+                ).then(bootPreloadOnce);
+                window.setTimeout(bootPreloadOnce, 250);
             }
         }
     });
