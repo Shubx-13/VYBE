@@ -1005,6 +1005,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "lowers",
         price: 1390,
+        image: "images/wardrobe/w-no-lo3.webp",
         art: "trousers",
         accent: "#6739C0",
         desc: "elongated black tailored crepe trousers sliced with subtle organza stripes."
@@ -1015,6 +1016,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "lowers",
         price: 1180,
+        image: "images/wardrobe/w-no-lo4.webp",
         art: "skirt",
         accent: "#B757C2",
         desc: "razor-pleated dark charcoal suiting wool mini with subtle metallic weave."
@@ -1027,6 +1029,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "belts",
         price: 599,
+        image: "images/wardrobe/w-no-belt.webp",
         art: "belt-leather",
         accent: "#FF3274",
         desc: "wide sculpted belt with polished silver D-ring buckle."
@@ -1037,6 +1040,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "belts",
         price: 649,
+        image: "images/wardrobe/w-no-belt2.webp",
         art: "belt-chain",
         accent: "#B757C2",
         desc: "dual-strand liquid herringbone chrome snake chains gleaming over leather."
@@ -1047,6 +1051,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "belts",
         price: 579,
+        image: "images/wardrobe/w-no-belt3.webp",
         art: "sash-belt",
         accent: "#6739C0",
         desc: "structured mirror-patent black leather corset wrap for tuxedo blazers."
@@ -1057,6 +1062,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "belts",
         price: 620,
+        image: "images/wardrobe/w-no-belt4.webp",
         art: "stud-belt",
         accent: "#FF3274",
         desc: "smoky gunmetal curb-link belt accented with weighted cascade drop."
@@ -1069,6 +1075,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "accessories",
         price: 850,
+        image: "images/wardrobe/w-no-acc1.webp",
         art: "clutch",
         accent: "#6739C0",
         desc: "quilted micro crossbody with heavy link strap & silver cuff."
@@ -1079,6 +1086,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "accessories",
         price: 899,
+        image: "images/wardrobe/w-no-acc2.webp",
         art: "heels",
         accent: "#B757C2",
         desc: "razor-sharp glossy black evening slingbacks with silver ankle clasp."
@@ -1089,6 +1097,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "accessories",
         price: 599,
+        image: "images/wardrobe/w-no-acc3.webp",
         art: "shades",
         accent: "#6739C0",
         desc: "after-hours sharp geometric cat-eye acetate frames with smoked tint."
@@ -1099,6 +1108,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "accessories",
         price: 820,
+        image: "images/wardrobe/w-no-acc4.webp",
         art: "earrings",
         accent: "#B757C2",
         desc: "molten-effect mirror-chrome evening minaudière paired with twin stack rings."
