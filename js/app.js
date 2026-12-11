@@ -1222,6 +1222,7 @@
 
             async function navigatePjax(targetUrl, pushState, dockOpts = null) {
             const navToken = ++activeNavToken;
+            syncActiveNav(targetUrl);
             let html = "";
             try {
                 html = await fetchRouteHtml(targetUrl.href);
@@ -1286,6 +1287,7 @@
                 document.body.scrollTop = 0;
             }
 
+            const wasSidebarDocked = Boolean(siteHeader && siteHeader.classList.contains("nav-sidebar"));
             syncActiveNav(targetUrl);
             if (floatBagBtn) {
                 floatBagBtn.style.transition = "none";
@@ -1295,6 +1297,12 @@
                 floatBagBtn.style.transition = "";
             } else {
                 syncSidebarNav();
+            }
+            if (wasSidebarDocked && siteHeader && !siteHeader.classList.contains("nav-sidebar")) {
+                siteHeader.classList.add("vybe-header-settle");
+                siteHeader.addEventListener("animationend", () => {
+                    siteHeader.classList.remove("vybe-header-settle");
+                }, { once: true });
             }
             setupReveals();
 
