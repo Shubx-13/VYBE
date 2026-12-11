@@ -84,18 +84,19 @@ window.initVybeWardrobe = function () {
         }
 
         const frag = document.createDocumentFragment();
-        filtered.forEach((item) => {
+        filtered.forEach((item, idx) => {
             const meta = getOccasionMeta(item.occasion);
             const accentColor = item.accent || (meta ? meta.color : "#FF3274");
             const card = document.createElement("article");
             card.className = "product-card";
             card.style.setProperty("--moment-color", accentColor);
 
+            const imgPriority = idx < 12 ? ' fetchpriority="high"' : ' decoding="async"';
             let mediaHtml = "";
             if (item.image && item.isCutout) {
-                mediaHtml = `<div class="spotlight-stage"><img class="spotlight-cutout" src="${ROOT}${item.image}" alt="${item.name}" decoding="async"></div>`;
+                mediaHtml = `<div class="spotlight-stage"><img class="spotlight-cutout" src="${ROOT}${item.image}" alt="${item.name}"${imgPriority}></div>`;
             } else if (item.image) {
-                mediaHtml = `<img class="product-photo" src="${ROOT}${item.image}" alt="${item.name}" decoding="async">`;
+                mediaHtml = `<img class="product-photo" src="${ROOT}${item.image}" alt="${item.name}"${imgPriority}>`;
             } else {
                 mediaHtml = `<div class="product-svg-stage">${window.renderGarmentSvg(item.art, accentColor)}</div>`;
             }

@@ -7,6 +7,14 @@
     padding: 14px 0 32px;
 }
 
+@media (min-width: 1101px) and (max-width: 1499px) {
+    .poster-shell {
+        width: 100%;
+        left: auto;
+        transform: none;
+    }
+}
+
 .poster-option-b {
     width: 100%;
     margin: 0 auto;

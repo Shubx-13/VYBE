@@ -15,12 +15,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="images/milky-way.webp">
     <link rel="preload" as="image" href="images/poster/poster-clean-base.webp">
-    <link rel="stylesheet" href="css/style.css?v=20261208d">
-    <link rel="stylesheet" href="css/poster.css?v=20261207t">
+    <link rel="preload" as="image" href="images/poster/cutout-dinner.webp">
+    <link rel="preload" as="image" href="images/poster/cutout-concert.webp">
+    <link rel="preload" as="image" href="images/poster/cutout-party.webp">
+    <link rel="preload" as="image" href="images/poster/cutout-trip.webp">
+    <link rel="preload" as="image" href="images/poster/cutout-night.webp">
+    <link rel="stylesheet" href="css/style.css?v=20261208g">
+    <link rel="stylesheet" href="css/poster.css?v=20261208g">
     <script src="js/catalog-data.js?v=20261208f" defer></script>
-    <script src="js/app.js?v=20261208d" defer></script>
+    <script src="js/app.js?v=20261208g" defer></script>
     <script src="js/poster.js?v=20261207t" defer></script>
-    <script src="js/wardrobe.js?v=20261207t" defer></script>
+    <script src="js/wardrobe.js?v=20261208g" defer></script>
     <script src="js/contact.js?v=20261207t" defer></script>
     <script data-goatcounter="https://shub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -62,7 +67,7 @@
             <div class="poster-option-b">
                 <div class="poster-frame">
                     <div class="poster-stage" id="poster-stage">
-                        <img class="poster-base-img" src="images/poster/poster-clean-base.webp" alt="VYBE poster featuring Dinner Date, Concert, Party, Long Trip, and Night Out fashion rental looks">
+                        <img class="poster-base-img" src="images/poster/poster-clean-base.webp" alt="VYBE poster featuring Dinner Date, Concert, Party, Long Trip, and Night Out fashion rental looks" fetchpriority="high">
 
                         <!-- Animated S-curve 4-color gradient shimmer overlay -->
                         <svg class="poster-ribbon-svg" viewBox="0 0 1024 1536" aria-hidden="true">
@@ -84,35 +89,35 @@
                         <a class="occasion-hotspot occ-dinner" href="wardrobe/?occasion=dinner-date" aria-label="Dinner Date — explore Dinner Date wardrobe kits">
                             <span class="occasion-pin-pulse" aria-hidden="true"></span>
                             <span class="occasion-cutout-box">
-                                <img src="images/poster/cutout-dinner.webp" alt="" aria-hidden="true" decoding="async">
+                                <img src="images/poster/cutout-dinner.webp" alt="" aria-hidden="true" fetchpriority="high">
                             </span>
                         </a>
 
                         <a class="occasion-hotspot occ-concert" href="wardrobe/?occasion=concert" aria-label="Concert — explore Concert wardrobe kits">
                             <span class="occasion-pin-pulse" aria-hidden="true"></span>
                             <span class="occasion-cutout-box">
-                                <img src="images/poster/cutout-concert.webp" alt="" aria-hidden="true" decoding="async">
+                                <img src="images/poster/cutout-concert.webp" alt="" aria-hidden="true" fetchpriority="high">
                             </span>
                         </a>
 
                         <a class="occasion-hotspot occ-party" href="wardrobe/?occasion=party" aria-label="Party — explore Party wardrobe kits">
                             <span class="occasion-pin-pulse" aria-hidden="true"></span>
                             <span class="occasion-cutout-box">
-                                <img src="images/poster/cutout-party.webp" alt="" aria-hidden="true" decoding="async">
+                                <img src="images/poster/cutout-party.webp" alt="" aria-hidden="true" fetchpriority="high">
                             </span>
                         </a>
 
                         <a class="occasion-hotspot occ-trip" href="wardrobe/?occasion=long-trip" aria-label="Long Trip — explore Long Trip wardrobe kits">
                             <span class="occasion-pin-pulse" aria-hidden="true"></span>
                             <span class="occasion-cutout-box">
-                                <img src="images/poster/cutout-trip.webp" alt="" aria-hidden="true" decoding="async">
+                                <img src="images/poster/cutout-trip.webp" alt="" aria-hidden="true" fetchpriority="high">
                             </span>
                         </a>
 
                         <a class="occasion-hotspot occ-night" href="wardrobe/?occasion=night-out" aria-label="Night Out — explore Night Out wardrobe kits">
                             <span class="occasion-pin-pulse" aria-hidden="true"></span>
                             <span class="occasion-cutout-box">
-                                <img src="images/poster/cutout-night.webp" alt="" aria-hidden="true" decoding="async">
+                                <img src="images/poster/cutout-night.webp" alt="" aria-hidden="true" fetchpriority="high">
                             </span>
                         </a>
 

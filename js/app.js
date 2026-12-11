@@ -923,39 +923,11 @@
             holdTicks = 0;
         });
 
-        /* Scroll reveal helper (re-used after PJAX swaps) */
-        let revealObs = null;
+        /* Keep all sections immediately revealed (zero blank starry gaps on scroll or End jump) */
         function setupReveals() {
-            if (revealObs) {
-                revealObs.disconnect();
-                revealObs = null;
-            }
-            const reveals = document.querySelectorAll(".reveal-unit");
-            if (!reveals.length) return;
-            const vh = window.innerHeight || 800;
-            const remaining = [];
-            reveals.forEach((el) => {
-                if (el.classList.contains("is-revealed")) return;
-                const r = el.getBoundingClientRect();
-                if (r.top < vh * 0.98) {
-                    el.classList.add("is-revealed");
-                } else {
-                    remaining.push(el);
-                }
+            document.querySelectorAll(".reveal-unit").forEach((el) => {
+                el.classList.add("is-revealed");
             });
-            if (remaining.length && "IntersectionObserver" in window) {
-                revealObs = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("is-revealed");
-                            revealObs.unobserve(entry.target);
-                        }
-                    });
-                }, { rootMargin: "180px 0px -2% 0px", threshold: 0.01 });
-                remaining.forEach((el) => revealObs.observe(el));
-            } else {
-                remaining.forEach((el) => el.classList.add("is-revealed"));
-            }
         }
 
         /* Story provenance card flip (cleanly bound once per PJAX render) */
@@ -1217,18 +1189,20 @@
                 new Set(staticImages.concat(catalogImages).map((rel) => new URL(rel, ROOT).href))
             );
 
-            /* Guarantee all 4 tiny route HTMLs finish before background image workers use network slots */
-            const readyPromise = routesPrefetchPromise.then(() => {
-                let cursor = 0;
-                const concurrency = Math.min(3, Math.max(1, uniqueImageUrls.length));
-                const workers = Array.from({ length: concurrency }, async () => {
-                    while (cursor < uniqueImageUrls.length) {
-                        const idx = cursor++;
-                        await warmAndDecodeImage(uniqueImageUrls[idx]);
-                    }
+            /* Yield briefly so above-the-fold DOM images decode first without starving hero cutouts */
+            const readyPromise = routesPrefetchPromise
+                .then(() => new Promise((resolve) => window.setTimeout(resolve, 650)))
+                .then(() => {
+                    let cursor = 0;
+                    const concurrency = Math.min(2, Math.max(1, uniqueImageUrls.length));
+                    const workers = Array.from({ length: concurrency }, async () => {
+                        while (cursor < uniqueImageUrls.length) {
+                            const idx = cursor++;
+                            await warmAndDecodeImage(uniqueImageUrls[idx]);
+                        }
+                    });
+                    return Promise.all(workers);
                 });
-                return Promise.all(workers);
-            });
 
             window.VybePreload = {
                 routesTotal: routeUrls.length,
@@ -1305,7 +1279,14 @@
             }
 
             syncActiveNav(targetUrl);
-            syncSidebarNav();
+            if (floatBagBtn) {
+                floatBagBtn.style.transition = "none";
+                syncSidebarNav();
+                void floatBagBtn.offsetWidth;
+                floatBagBtn.style.transition = "";
+            } else {
+                syncSidebarNav();
+            }
             setupReveals();
 
             if (typeof window.initVybePoster === "function") window.initVybePoster();
