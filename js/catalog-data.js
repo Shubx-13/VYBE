@@ -844,6 +844,7 @@ window.VYBE_CATALOG = [
         occasion: "long-trip",
         category: "accessories",
         price: 799,
+        image: "images/wardrobe/w-lt-acc1.webp",
         art: "backpack",
         accent: "#2c38c6",
         desc: "lightweight carry-on rucksack paired with polarized sun frames."
@@ -854,6 +855,7 @@ window.VYBE_CATALOG = [
         occasion: "long-trip",
         category: "accessories",
         price: 699,
+        image: "images/wardrobe/w-lt-acc2.webp",
         art: "tote",
         accent: "#FF7649",
         desc: "roomy woven day tote styled with a printed silk headscarf."
@@ -864,6 +866,7 @@ window.VYBE_CATALOG = [
         occasion: "long-trip",
         category: "accessories",
         price: 499,
+        image: "images/wardrobe/w-lt-acc3.webp",
         art: "sunhat",
         accent: "#FF7649",
         desc: "crush-resistant natural woven sun hat trimmed with black grosgrain ribbon."
@@ -874,6 +877,7 @@ window.VYBE_CATALOG = [
         occasion: "long-trip",
         category: "accessories",
         price: 650,
+        image: "images/wardrobe/w-lt-acc4.webp",
         art: "heels",
         accent: "#2c38c6",
         desc: "all-day memory-foam footbed travel flat sandals in cognac calfskin."
@@ -898,6 +902,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "full-kits",
         price: 3750,
+        image: "images/wardrobe/w-no-kit2.webp",
         art: "dress-corset",
         accent: "#6739C0",
         desc: "deep plum draped cutout evening dress paired with sculpted chrome heels."
@@ -908,6 +913,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "full-kits",
         price: 3650,
+        image: "images/wardrobe/w-no-kit3.webp",
         art: "blazer",
         accent: "#B757C2",
         desc: "double-breasted black silk-lapel blazer dress with crystal slingbacks."
@@ -918,6 +924,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "full-kits",
         price: 3450,
+        image: "images/wardrobe/w-no-kit4.webp",
         art: "jumpsuit",
         accent: "#6739C0",
         desc: "sculpted flare silhouette jumpsuit with architectural sheer waist panels."
