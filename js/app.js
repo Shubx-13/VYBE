@@ -1189,12 +1189,16 @@
                 new Set(staticImages.concat(catalogImages).map((rel) => new URL(rel, ROOT).href))
             );
 
-            /* Yield briefly so above-the-fold DOM images decode first without starving hero cutouts */
+            /* Warm static hero cutouts first, yield 300ms for active paint, then warm remaining catalog photos */
+            const staticUrls = Array.from(
+                new Set(staticImages.map((rel) => new URL(rel, ROOT).href))
+            );
             const readyPromise = routesPrefetchPromise
-                .then(() => new Promise((resolve) => window.setTimeout(resolve, 650)))
+                .then(() => Promise.all(staticUrls.map((u) => warmAndDecodeImage(u))))
+                .then(() => new Promise((resolve) => window.setTimeout(resolve, 300)))
                 .then(() => {
                     let cursor = 0;
-                    const concurrency = Math.min(2, Math.max(1, uniqueImageUrls.length));
+                    const concurrency = Math.min(3, Math.max(1, uniqueImageUrls.length));
                     const workers = Array.from({ length: concurrency }, async () => {
                         while (cursor < uniqueImageUrls.length) {
                             const idx = cursor++;
@@ -1273,14 +1277,19 @@
                     hashTarget.scrollIntoView({ behavior: "instant" });
                 } else {
                     try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
                 }
             } else {
                 try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
             }
 
             syncActiveNav(targetUrl);
             if (floatBagBtn) {
                 floatBagBtn.style.transition = "none";
+                floatBagBtn.classList.remove("is-visible");
                 syncSidebarNav();
                 void floatBagBtn.offsetWidth;
                 floatBagBtn.style.transition = "";

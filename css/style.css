@@ -253,15 +253,6 @@ button:focus-visible {
 }
 
 /* Resume Right-Side Floating Navigation Dock on Desktop Scroll */
-@media (min-width: 1101px) and (max-width: 1499px) {
-    main,
-    .site-footer {
-        width: min(var(--content-width), calc(100% - 208px));
-        margin-left: max(24px, calc((100vw - var(--content-width) - 168px) / 2));
-        margin-right: auto;
-    }
-}
-
 @media (min-width: 1101px) {
     .site-header.nav-sidebar {
         position: fixed;
@@ -314,10 +305,11 @@ button:focus-visible {
     background: rgba(14, 14, 18, 0.96);
     border-color: rgba(255, 118, 73, 0.58);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-6px);
-    transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s linear 0.14s, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .bag-trigger.floating-bag-corner:hover {
@@ -327,9 +319,11 @@ button:focus-visible {
 }
 
 .bag-trigger.floating-bag-corner.is-visible {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s linear 0s, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 @media (max-width: 1100px) {
@@ -1576,6 +1570,15 @@ h1, h2, h3 {
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 12.5px;
+}
+
+@media (min-width: 1101px) and (max-width: 1499px) {
+    main,
+    .site-footer {
+        width: min(var(--content-width), calc(100% - 208px));
+        margin-left: max(24px, calc((100vw - var(--content-width) - 168px) / 2));
+        margin-right: auto;
+    }
 }
 
 .footer-vybe-btn {
