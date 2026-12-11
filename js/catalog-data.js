@@ -937,6 +937,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "uppers",
         price: 1650,
+        image: "images/wardrobe/w-no-up1.webp",
         art: "blazer",
         accent: "#B757C2",
         desc: "tailored sharp shoulders paired with a sculpted satin corset."
@@ -947,6 +948,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "uppers",
         price: 1550,
+        image: "images/wardrobe/w-no-up2.webp",
         art: "biker",
         accent: "#6739C0",
         desc: "cinched cropped vegan-leather jacket with storm flap collar."
@@ -957,6 +959,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "uppers",
         price: 1299,
+        image: "images/wardrobe/w-no-up3.webp",
         art: "sequin-top",
         accent: "#B757C2",
         desc: "fluid molten-metallic satin camisole with crossed low back straps."
@@ -967,6 +970,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "uppers",
         price: 1399,
+        image: "images/wardrobe/w-no-up4.webp",
         art: "corset",
         accent: "#FF3274",
         desc: "midnight jet velvet sweetheart bustier with hidden waist boning."
@@ -979,6 +983,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "lowers",
         price: 1450,
+        image: "images/wardrobe/w-no-lo1.webp",
         art: "trousers",
         accent: "#B757C2",
         desc: "sleek straight-cut vegan leather trousers with high-shine finish."
@@ -989,6 +994,7 @@ window.VYBE_CATALOG = [
         occasion: "night-out",
         category: "lowers",
         price: 1250,
+        image: "images/wardrobe/w-no-lo2.webp",
         art: "skirt",
         accent: "#FF3274",
         desc: "asymmetrical silver-zippered black faux-leather wrap mini."
